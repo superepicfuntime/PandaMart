@@ -466,7 +466,7 @@ pub fn shut_down() -> bool {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn vise_plugin_init(host: *const Host, info: *mut Info) -> i32 {
     static NAME: &str = "PandaMart";
-    static VERSION: &str = env!("CARGO_PKG_VERSION");
+    static VERSION: &str = "8.1.0";
     if !info.is_null() {
         // SAFETY: VISE's own struct to fill; the texts live as long as the DLL.
         unsafe {
