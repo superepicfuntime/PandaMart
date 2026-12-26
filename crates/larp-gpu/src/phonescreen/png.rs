@@ -67,8 +67,7 @@ pub(crate) fn decode(bytes: &[u8]) -> Result<Image, String> {
     Ok(Image { width, height, pixels })
 }
 
-/// Both VISE icons keep their original alpha channel on PengVIn.
-#[cfg(target_os = "linux")]
+/// The original alpha channel is needed by VISE's native image APIs.
 pub fn icon_rgba(bytes: &[u8]) -> Option<(u32, u32, Vec<u8>)> {
     let (width, height, channels, rows) = decode_rows(bytes).ok()?;
     (channels == 4).then_some((width, height, rows))

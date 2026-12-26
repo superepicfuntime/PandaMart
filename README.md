@@ -109,6 +109,10 @@ Close the game before switching mods on or off. The next launch uses the enabled
 
 For command-line use, `LARP_MODS_DIR` adds a search folder and `LARP_NO_MODS=1` disables native mods. Native loading is based on LarpCity.
 
+PandaMart's phone app uses dark rounded cards, sans-serif labels, a white focus outline and a three-tab window that follows the selected tab. Categories have their own icons in the tabs and list rows; catalogue thumbnails and detail photographs stay available. On the Homes tab, Confirm opens Homes first; Garages remains directly below it. The Windows plugin puts the app on the phone by default; if that cannot work on your loader, it falls back to a window. To opt out of the phone app and keep the text list, set `LARP_SHOP_PHONE=0` in `phonemod.ini`.
+
+With stock VISE 0.9.8 or later, permanent PandaMart markers stay visible in their native stock filters and also in the **PandaMart** filter's nested **Homes**, **Garages**, **Businesses**, **Empire** and **Services** groups. Select the parent or a child to show or hide the corresponding markers. The filter uses VISE's public Game UI API and does not replace stock categories. If the API is unavailable, PandaMart retains its stock-style map markers.
+
 ### PandaMart for PengVIn (Linux)
 
 Use a recent x86-64 PengVIn build with native mod ABI 1, overlay canvases and texture layers. Older host tables are rejected at startup. With the game closed, copy the entire `PandaMart` directory into PengVIn's mods folder and enable PandaMart in the launcher. The library, `mod.toml`, `pandamart.ini` and `catalog` belong together. Keep a backup of your mod save data under `.pengvin/data` when updating.

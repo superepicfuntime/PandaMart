@@ -1,7 +1,7 @@
 //! A page of the shop's phone app drawn into pixels, in the look of the
 //! title's own phone apps (phone-mod\PHONEAPP.md: a dark page, a header
-//! with a back mark and the title in the middle, rounded row cards, the
-//! chosen one ringed in white, round icon badges, dark price chips).
+//! with a back mark and a clear title, rounded row cards, a white focus
+//! outline, and restrained native-style controls).
 //! Text is the system's Segoe UI through GDI (grey-scale smoothing); the
 //! icons are Segoe UI Symbol's; pictures are the catalogue's PNG files.
 //! Lengths are given for a screen 360 units wide and scaled to the
@@ -129,8 +129,10 @@ pub struct Page {
     /// Tabs under the header (none: no tab row), the chosen one marked;
     /// LB and RB at the row's ends say which buttons change it.
     pub tabs: Vec<String>,
+    /// Semantic category symbols, aligned with `tabs`.
+    pub tab_icons: Vec<char>,
     pub tab: usize,
-    /// The small green line above the title ("Listing 3 of 9 · Homes").
+    /// The accent line above the title ("Listing 3 of 9 · Homes").
     pub kicker: Option<String>,
     /// What the back mark goes back to, beside it ("Homes"); none: the mark alone.
     pub back_to: Option<String>,
@@ -362,41 +364,45 @@ pub fn banner_rows(width: u32, height: u32) -> (u32, u32) {
     (0, h)
 }
 
-// The "private broker" look (owner's choice, 2026-12-13; phone-mod\design\ui-rework\mock.html section a):
-// a near-black page, rows split by hairlines, titles in a serif, one green.
-const BACKGROUND: u32 = 0x0b0c0f;
+fn tab_window(count: usize, selected: usize) -> std::ops::Range<usize> {
+    let shown = count.min(3);
+    let start = if shown == 0 { 0 } else { selected.min(count - 1).saturating_sub(1).min(count - shown) };
+    start..start + shown
+}
+
+// Native phone surfaces and focus: near-black, dark cards, a white edge and
+// a single accent for selected controls. Keep the PandaMart icon's own green.
+const BACKGROUND: u32 = 0x08090b;
+const CARD: u32 = 0x101217;
 /// Titles and the chosen row's text.
 const TEXT: u32 = 0xffffff;
 /// Values and names not chosen.
 const VALUE: u32 = 0xeceef2;
-/// The serif sales line.
+/// The sales line.
 const PITCH: u32 = 0xd7dae0;
 /// Labels, the header.
 const SOFT: u32 = 0xb9bec8;
 /// Count lines, the footer, "Yours", disabled rows.
-const DIM: u32 = 0x80868f;
+const DIM: u32 = 0x8c9099;
 /// The one accent: the kicker, the chosen tab's line, the chosen row's edge, the Buy bar.
-const ACCENT: u32 = 0x3fae6a;
-/// Text on the green bar.
-const ON_ACCENT: u32 = 0x03160a;
+const ACCENT: u32 = 0xeb427c;
+/// Text on the accent bar.
+const ON_ACCENT: u32 = 0x160710;
 /// Hairlines: white at this share over the background.
-const HAIR: f32 = 0.16;
+const HAIR: f32 = 0.14;
 /// A photo's place while it loads, and a bar's empty part.
 const BADGE: u32 = 0x1a1c21;
-/// A bar's filled part (not green: the green is for what A does).
+/// A bar's filled part (the accent is for what A does).
 const FILL: u32 = 0x9aa0aa;
-const NOTICE: u32 = 0x15171c;
+const NOTICE: u32 = 0x181b21;
 const SERIF: &str = "Georgia";
 const SANS: &str = "Segoe UI";
 /// The page's side margin, the header's line, the kicker, the title (units).
-const MARGIN: f32 = 20.0;
+const MARGIN: f32 = 17.0;
 const HEAD_Y: f32 = 11.0;
-const KICK_Y: f32 = 31.0;
-const TITLE_Y: f32 = 50.0;
-const TITLE_SIZE: f32 = 27.0;
-/// The panda mark before the first page's title: its centre and radius (units).
-const MARK: (f32, f32, f32) = (MARGIN + 13.0, TITLE_Y + 17.0, 13.0);
-
+const KICK_Y: f32 = 29.0;
+const TITLE_Y: f32 = 39.0;
+const TITLE_SIZE: f32 = 25.0;
 /// The page drawn at `width` x `height`: RGBA rows top to bottom.
 pub fn draw(page: &Page, width: u32, height: u32) -> Vec<[u8; 4]> {
     draw_on(page, width, height, None)
@@ -416,10 +422,6 @@ pub fn draw_on(page: &Page, width: u32, height: u32, base: Option<&[[u8; 4]]>) -
     if page.home_icon {
         let (x, y, rx, ry) = home_icon(page, s);
         panda(&mut px, width, height, (x, y), (rx, ry), badge_colour());
-    } else if page.title_mark && !page.banner {
-        // Before the serif title (units of UNITS across).
-        let u = width as f32 / UNITS;
-        panda(&mut px, width, height, (MARK.0 * u, MARK.1 * u), (MARK.2 * u, MARK.2 * u), badge_colour());
     }
     // The title's ring taken off the slot its cursor stays on: each pixel
     // of the ring's room becomes the picture's pixel just outside it on the
@@ -574,6 +576,137 @@ impl Canvas {
         }
     }
 
+    fn icon_line(&mut self, (x0, y0): (f32, f32), (x1, y1): (f32, f32), width: f32, rgb: u32) {
+        let (left, right) = (x0.min(x1).floor() as i32 - 1, x0.max(x1).ceil() as i32 + 1);
+        let (top, bottom) = (y0.min(y1).floor() as i32 - 1, y0.max(y1).ceil() as i32 + 1);
+        let (dx, dy) = (x1 - x0, y1 - y0);
+        let length = dx * dx + dy * dy;
+        for y in top..=bottom {
+            for x in left..=right {
+                let (px, py) = (x as f32 + 0.5 - x0, y as f32 + 0.5 - y0);
+                let t = if length == 0.0 { 0.0 } else { ((px * dx + py * dy) / length).clamp(0.0, 1.0) };
+                let d = (px - dx * t).hypot(py - dy * t);
+                self.blend(x, y, rgb, width / 2.0 - d + 0.5);
+            }
+        }
+    }
+
+    fn icon_ring(&mut self, cx: f32, cy: f32, r: f32, width: f32, rgb: u32) {
+        let (left, right) = ((cx - r - 1.0) as i32, (cx + r + 1.0) as i32);
+        let (top, bottom) = ((cy - r - 1.0) as i32, (cy + r + 1.0) as i32);
+        for y in top..=bottom {
+            for x in left..=right {
+                let d = (x as f32 + 0.5 - cx).hypot(y as f32 + 0.5 - cy);
+                self.blend(x, y, rgb, width / 2.0 - (d - r).abs() + 0.5);
+            }
+        }
+    }
+
+    /// Small, original line icons: independent of the installed symbol fonts.
+    fn category_icon(&mut self, icon: char, x: f32, y: f32, side: f32, rgb: u32) -> bool {
+        let p = |a: f32, b: f32| (x + a * side, y + b * side);
+        let line = |c: &mut Canvas, a: (f32, f32), b: (f32, f32)| c.icon_line(p(a.0, a.1), p(b.0, b.1), (side * 0.075).max(1.0), rgb);
+        let ring = |c: &mut Canvas, a: f32, b: f32, r: f32| { let (x, y) = p(a, b); c.icon_ring(x, y, r * side, (side * 0.075).max(1.0), rgb); };
+        let poly = |c: &mut Canvas, points: &[(f32, f32)]| { for pair in points.windows(2) { line(c, pair[0], pair[1]); } };
+        match icon {
+            '\u{1f697}' | '\u{1f695}' | '\u{1f69a}' => {
+                poly(self, &[(0.12, 0.65), (0.12, 0.36), (0.28, 0.36), (0.4, 0.17), (0.73, 0.17), (0.86, 0.39), (0.9, 0.65), (0.12, 0.65)]);
+                line(self, (0.3, 0.36), (0.78, 0.36));
+                ring(self, 0.28, 0.7, 0.12); ring(self, 0.74, 0.7, 0.12);
+                if icon == '\u{1f69a}' { line(self, (0.48, 0.17), (0.48, 0.36)); }
+                if icon == '\u{1f695}' { line(self, (0.49, 0.1), (0.65, 0.1)); }
+            }
+            '\u{1f3cd}' => {
+                ring(self, 0.22, 0.68, 0.17); ring(self, 0.78, 0.68, 0.17);
+                poly(self, &[(0.22, 0.68), (0.43, 0.32), (0.65, 0.32), (0.78, 0.68)]);
+                line(self, (0.43, 0.32), (0.48, 0.18)); line(self, (0.38, 0.18), (0.59, 0.18));
+            }
+            '\u{1f6a4}' => {
+                poly(self, &[(0.1, 0.62), (0.88, 0.62), (0.72, 0.83), (0.27, 0.83), (0.1, 0.62)]);
+                line(self, (0.5, 0.1), (0.5, 0.62)); poly(self, &[(0.5, 0.12), (0.78, 0.52), (0.5, 0.52)]);
+            }
+            '\u{1f681}' => {
+                poly(self, &[(0.25, 0.48), (0.61, 0.48), (0.73, 0.65), (0.65, 0.78), (0.27, 0.78), (0.16, 0.63), (0.25, 0.48)]);
+                line(self, (0.12, 0.28), (0.88, 0.28)); line(self, (0.5, 0.28), (0.5, 0.48));
+                line(self, (0.73, 0.61), (0.9, 0.44)); line(self, (0.35, 0.88), (0.68, 0.88));
+            }
+            '\u{2708}' => {
+                poly(self, &[(0.5, 0.08), (0.63, 0.43), (0.88, 0.65), (0.88, 0.75), (0.6, 0.63), (0.56, 0.88), (0.5, 0.78), (0.44, 0.88), (0.4, 0.63), (0.12, 0.75), (0.12, 0.65), (0.37, 0.43), (0.5, 0.08)]);
+            }
+            '\u{1f17f}' => {
+                poly(self, &[(0.25, 0.85), (0.25, 0.15), (0.6, 0.15), (0.77, 0.3), (0.77, 0.43), (0.6, 0.58), (0.25, 0.58)]);
+            }
+            '\u{1f3e0}' => {
+                poly(self, &[(0.12, 0.48), (0.5, 0.15), (0.88, 0.48)]);
+                poly(self, &[(0.22, 0.45), (0.22, 0.85), (0.78, 0.85), (0.78, 0.45)]);
+                line(self, (0.45, 0.85), (0.45, 0.59)); line(self, (0.45, 0.59), (0.6, 0.59)); line(self, (0.6, 0.59), (0.6, 0.85));
+            }
+            '\u{1f3ea}' => {
+                poly(self, &[(0.18, 0.35), (0.18, 0.85), (0.82, 0.85), (0.82, 0.35)]);
+                poly(self, &[(0.12, 0.35), (0.22, 0.15), (0.78, 0.15), (0.88, 0.35), (0.12, 0.35)]);
+                line(self, (0.45, 0.85), (0.45, 0.53)); line(self, (0.45, 0.53), (0.65, 0.53)); line(self, (0.65, 0.53), (0.65, 0.85));
+            }
+            '\u{1f4bc}' => {
+                poly(self, &[(0.15, 0.36), (0.85, 0.36), (0.85, 0.82), (0.15, 0.82), (0.15, 0.36)]);
+                poly(self, &[(0.35, 0.36), (0.35, 0.18), (0.65, 0.18), (0.65, 0.36)]);
+                line(self, (0.15, 0.56), (0.85, 0.56));
+            }
+            '\u{1f6e1}' => {
+                poly(self, &[(0.5, 0.12), (0.82, 0.26), (0.78, 0.62), (0.5, 0.88), (0.22, 0.62), (0.18, 0.26), (0.5, 0.12)]);
+                poly(self, &[(0.33, 0.49), (0.46, 0.62), (0.68, 0.35)]);
+            }
+            '\u{1f46e}' => {
+                poly(self, &[(0.5, 0.12), (0.62, 0.34), (0.86, 0.37), (0.69, 0.55), (0.74, 0.8), (0.5, 0.67), (0.26, 0.8), (0.31, 0.55), (0.14, 0.37), (0.38, 0.34), (0.5, 0.12)]);
+            }
+            '\u{1f52b}' => {
+                poly(self, &[(0.12, 0.3), (0.88, 0.3), (0.88, 0.44), (0.47, 0.44), (0.4, 0.7), (0.25, 0.7), (0.32, 0.44), (0.12, 0.44), (0.12, 0.3)]);
+                line(self, (0.55, 0.44), (0.5, 0.62)); line(self, (0.5, 0.62), (0.64, 0.62));
+            }
+            '\u{1f6e0}' => {
+                line(self, (0.2, 0.8), (0.7, 0.3)); ring(self, 0.75, 0.25, 0.15);
+                line(self, (0.23, 0.73), (0.36, 0.86)); line(self, (0.36, 0.86), (0.48, 0.74));
+            }
+            '\u{2695}' => { line(self, (0.5, 0.15), (0.5, 0.85)); line(self, (0.15, 0.5), (0.85, 0.5)); }
+            '\u{1f4d0}' => { poly(self, &[(0.18, 0.85), (0.18, 0.15), (0.82, 0.85), (0.18, 0.85)]); line(self, (0.32, 0.7), (0.38, 0.7)); line(self, (0.44, 0.56), (0.5, 0.56)); }
+            '\u{1f43e}' => {
+                ring(self, 0.22, 0.32, 0.1); ring(self, 0.48, 0.2, 0.1); ring(self, 0.75, 0.32, 0.1);
+                poly(self, &[(0.25, 0.74), (0.32, 0.5), (0.5, 0.43), (0.68, 0.5), (0.77, 0.74), (0.63, 0.83), (0.5, 0.73), (0.37, 0.83), (0.25, 0.74)]);
+            }
+            '\u{1f99c}' => {
+                poly(self, &[(0.5, 0.12), (0.8, 0.5), (0.5, 0.88), (0.2, 0.5), (0.5, 0.12)]);
+                line(self, (0.5, 0.3), (0.5, 0.7)); line(self, (0.3, 0.5), (0.7, 0.5));
+            }
+            '\u{1f408}' | '\u{1f415}' => {
+                if icon == '\u{1f408}' {
+                    poly(self, &[(0.2, 0.18), (0.4, 0.32), (0.6, 0.32), (0.8, 0.18), (0.77, 0.62), (0.5, 0.82), (0.23, 0.62), (0.2, 0.18)]);
+                    line(self, (0.12, 0.55), (0.33, 0.6)); line(self, (0.67, 0.6), (0.88, 0.55));
+                } else {
+                    poly(self, &[(0.25, 0.23), (0.75, 0.23), (0.75, 0.62), (0.5, 0.8), (0.25, 0.62), (0.25, 0.23)]);
+                    line(self, (0.25, 0.23), (0.1, 0.52)); line(self, (0.1, 0.52), (0.25, 0.65));
+                    line(self, (0.75, 0.23), (0.9, 0.52)); line(self, (0.9, 0.52), (0.75, 0.65));
+                }
+                line(self, (0.39, 0.51), (0.4, 0.51)); line(self, (0.6, 0.51), (0.61, 0.51));
+                line(self, (0.43, 0.66), (0.57, 0.66));
+            }
+            '\u{1f426}' => {
+                poly(self, &[(0.15, 0.72), (0.42, 0.56), (0.48, 0.25), (0.7, 0.16), (0.84, 0.35), (0.7, 0.48), (0.65, 0.72), (0.4, 0.83), (0.15, 0.72)]);
+                line(self, (0.72, 0.31), (0.92, 0.31)); line(self, (0.46, 0.69), (0.67, 0.48));
+            }
+            '\u{1f40d}' => {
+                poly(self, &[(0.15, 0.28), (0.35, 0.16), (0.58, 0.28), (0.38, 0.48), (0.6, 0.67), (0.83, 0.53), (0.88, 0.75), (0.65, 0.88), (0.42, 0.72)]);
+                line(self, (0.15, 0.28), (0.13, 0.18)); line(self, (0.15, 0.28), (0.22, 0.17));
+            }
+            '\u{1f6cd}' => {
+                poly(self, &[(0.2, 0.35), (0.8, 0.35), (0.72, 0.85), (0.28, 0.85), (0.2, 0.35)]);
+                poly(self, &[(0.35, 0.35), (0.35, 0.18), (0.65, 0.18), (0.65, 0.35)]);
+            }
+            '\u{1f4b0}' => { ring(self, 0.5, 0.5, 0.34); line(self, (0.5, 0.2), (0.5, 0.8)); poly(self, &[(0.65, 0.33), (0.4, 0.33), (0.4, 0.5), (0.6, 0.5), (0.6, 0.67), (0.35, 0.67)]); }
+            '\u{1f4cb}' => { poly(self, &[(0.25, 0.2), (0.75, 0.2), (0.75, 0.85), (0.25, 0.85), (0.25, 0.2)]); line(self, (0.38, 0.4), (0.65, 0.4)); line(self, (0.38, 0.58), (0.65, 0.58)); }
+            _ => return false,
+        }
+        true
+    }
+
     fn font(&self, units: f32, weight: i32, face: &str) -> Font {
         let face = if self.lang.unspaced() && matches!(face, SERIF | SANS) {
             self.lang.faces(face == SERIF).first().copied().unwrap_or(face)
@@ -705,6 +838,7 @@ impl Canvas {
         }
         self.round_rect(0, 0, w, h, 0.0, BACKGROUND);
         let margin = self.px(MARGIN);
+        let root = page.title == APP_NAME && page.title_mark;
         // The header line: the back mark and where it goes, the money on the right.
         let money_w = match &page.money {
             Some(m) => {
@@ -715,57 +849,65 @@ impl Canvas {
             }
             None => 0,
         };
-        if page.back {
+        if page.back && !root {
             let back = match &page.back_to {
                 Some(to) => format!("\u{2039}  {to}"),
                 None => "\u{2039}".to_owned(),
             };
             self.text(margin, self.px(HEAD_Y), 14.0, 400, SANS, SOFT, &back, (w - 2 * margin - money_w - self.px(12.0)).max(self.px(30.0)), 0);
         }
-        // The kicker (green) and the title (serif). A long name gets smaller
+        // The kicker (accent) and the title (sans). A long name gets smaller
         // (to 60 %) before it is cut.
         if let Some(k) = &page.kicker {
             // (14 units: at 12 it was hard to read on the tilted phone, run 1089.)
             self.text(margin, self.px(KICK_Y), 14.0, 400, SANS, ACCENT, k, w - 2 * margin, 0);
         }
-        let title_x = if page.title_mark { self.px(MARK.0 + MARK.2 + 9.0) } else { margin };
+        let title_x = margin;
         self.shrink = 0.6;
-        self.text(title_x, self.px(TITLE_Y), TITLE_SIZE, 400, SERIF, TEXT, &page.title, w - margin - title_x, 0);
+        let title_y = if root { self.px(25.0) } else { self.px(TITLE_Y) };
+        self.text(title_x, title_y, TITLE_SIZE, 700, SANS, TEXT, &page.title, w - margin - title_x, 0);
         self.shrink = 0.78;
-        let mut y = self.px(TITLE_Y + TITLE_SIZE + 12.0);
-        // The tabs: plain words, the chosen one white over a green line; LB
+        let mut y = if root { self.px(61.0) } else { self.px(TITLE_Y + TITLE_SIZE + 12.0) };
+        // The tabs: plain words, the chosen one white over an accent line; LB
         // and RB faint at the ends.
         if !page.tabs.is_empty() {
             let row_h = self.px(28.0);
             let top = y - self.px(4.0);
-            // (Run 765: at 11 units with 26 for each hint "Businesses" was cut.)
             let hint = self.px(14.0);
             self.text(self.px(4.0), top + self.px(8.0), 8.5, 400, SANS, DIM, "LB", hint, 0);
             self.text(w - self.px(4.0), top + self.px(8.0), 8.5, 400, SANS, DIM, "RB", hint, 2);
             let (x0, x1) = (self.px(18.0), w - self.px(18.0));
-            // The largest type at which all the names fit with a gap between
-            // them; each name's cell as wide as the name, the room left shared.
-            let gap = self.px(6.0);
-            let mut size = 13.5;
+            let gap = self.px(12.0);
+            let window = tab_window(page.tabs.len(), page.tab);
+            let mut size = 17.0;
             let mut widths: Vec<i32>;
+            let icon_size = self.px(13.0);
+            let icon_gap = self.px(5.0);
+            let icon = |i: usize| page.tab_icons.get(i).copied().filter(|&c| c != ' ');
             loop {
                 let font = self.font(size, 400, SANS);
-                widths = page.tabs.iter().map(|t| self.measure(&font, t)).collect();
-                let used: i32 = widths.iter().sum::<i32>() + gap * (page.tabs.len() as i32 - 1);
+                widths = page.tabs[window.clone()].iter().enumerate().map(|(n, t)| self.measure(&font, t) + if icon(window.start + n).is_some() { icon_size + icon_gap } else { 0 }).collect();
+                let used: i32 = widths.iter().sum::<i32>() + gap * (widths.len() as i32 - 1);
                 if used <= x1 - x0 || size <= 8.0 {
                     break;
                 }
                 size -= 0.5;
             }
-            let spare = ((x1 - x0) - widths.iter().sum::<i32>()).max(0) / page.tabs.len() as i32;
+            let spare = ((x1 - x0) - widths.iter().sum::<i32>()).max(0) / widths.len() as i32;
             let mut x = x0;
-            for (i, name) in page.tabs.iter().enumerate() {
-                let cell = widths[i] + spare;
+            for (n, (i, name)) in page.tabs.iter().enumerate().skip(window.start).take(window.len()).enumerate() {
+                let cell = widths[n] + spare;
                 let cx = x + cell / 2;
                 let chosen = i == page.tab;
-                self.text(cx, top + self.px(14.0 - size * 0.55), size, 400, SANS, if chosen { TEXT } else { DIM }, name, cell + gap, 1);
+                let colour = if chosen { TEXT } else { DIM };
+                if let Some(icon) = icon(i) {
+                    let ix = cx - widths[n] / 2;
+                    self.category_icon(icon, ix as f32, (top + self.px(8.0)) as f32, icon_size as f32, colour);
+                }
+                let text_x = cx + if icon(i).is_some() { (icon_size + icon_gap) / 2 } else { 0 };
+                self.text(text_x, top + self.px(14.0 - size * 0.55), size, if chosen { 700 } else { 400 }, SANS, colour, name, cell + gap, 1);
                 if chosen {
-                    self.round_rect(cx - widths[i] / 2, top + row_h - self.px(2.5), cx + widths[i] / 2, top + row_h, 0.0, ACCENT);
+                    self.round_rect(cx - widths[n] / 2, top + row_h - self.px(2.5), cx + widths[n] / 2, top + row_h, 0.0, ACCENT);
                 }
                 x += cell;
             }
@@ -779,7 +921,7 @@ impl Canvas {
         // long text and the rows under the chosen button with no sign.)
         let top = y;
         // (A clear gap over the footer: run 1092, a faded row ran into it.)
-        let bottom = h - self.px(if page.footer.is_some() { 58.0 } else { 10.0 });
+        let bottom = h - self.px(if page.footer.is_some() { 44.0 } else { 10.0 });
         let room = bottom - top;
         let ph = (w as f32 * 0.5) as i32;
         let photo = page.picture.as_ref().filter(|p| scaled(p, w as u32, ph as u32).is_some());
@@ -790,7 +932,7 @@ impl Canvas {
         } else {
             0
         };
-        self.indent = page.rows.iter().any(|r| r.kind == RowKind::Item && r.thumb.is_some());
+        self.indent = page.rows.iter().any(|r| r.kind == RowKind::Item && (r.thumb.is_some() || r.icon.is_some()));
         let heights: Vec<i32> = page.rows.iter().map(|r| self.row_height(r, w - 2 * margin)).collect();
         let rows_h: i32 = heights.iter().sum();
         // The inside photo under the rows: in view when it fits, else when the
@@ -830,7 +972,7 @@ impl Canvas {
             // The photo's place, plain, saying there is none (the page keeps
             // its siblings' shape).
             self.round_rect(0, y, w, y + ph, 0.0, BADGE);
-            self.text(w / 2, y + ph / 2 - self.px(10.0), 15.0, 400, SERIF, DIM, none, w - 2 * margin, 1);
+            self.text(w / 2, y + ph / 2 - self.px(10.0), 15.0, 400, SANS, DIM, none, w - 2 * margin, 1);
         }
         y += lead;
         let mut last_hair = None;
@@ -839,7 +981,7 @@ impl Canvas {
             if y + rh > top && y < bottom {
                 self.row(row, page.chosen == Some(i), margin, y, w - margin, y + rh);
             }
-            last_hair = matches!(row.kind, RowKind::Item | RowKind::State | RowKind::Bar).then_some(y + rh);
+            last_hair = matches!(row.kind, RowKind::State | RowKind::Bar).then_some(y + rh);
             y += rh;
         }
         // A closing hairline under the last row of a list or of facts.
@@ -886,22 +1028,11 @@ impl Canvas {
             let nh = self.px(22.0 + 19.0 * lines.len().min(4) as f32);
             // (Under the title, so the page's name stays readable.)
             let y0 = self.px(TITLE_Y + TITLE_SIZE + 10.0);
-            self.round_rect(x0, y0, x1, y0 + nh, 0.0, NOTICE);
+            self.round_rect(x0, y0, x1, y0 + nh, self.px(6.0) as f32, NOTICE);
             let edge = if page.notice_refused { 0xd9a441 } else { 0x6a6f78 };
-            self.outline(x0, y0, x1, y0 + nh, self.px(1.0).max(1), edge, 1.0);
+            self.round_ring(x0, y0, x1, y0 + nh, self.px(6.0) as f32, self.px(1.0).max(1) as f32, edge);
             for (n, line) in lines.iter().take(4).enumerate() {
                 self.text(x0 + self.px(12.0), y0 + self.px(10.0 + 19.0 * n as f32), 14.0, 400, SANS, TEXT, line, x1 - x0 - self.px(24.0), 0);
-            }
-        }
-    }
-
-    /// A square outline `t` pixels thick (round_ring with no radius fills).
-    fn outline(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, t: i32, rgb: u32, cover: f32) {
-        for y in y0.max(0)..y1.min(self.h) {
-            for x in x0.max(0)..x1.min(self.w) {
-                if x < x0 + t || x >= x1 - t || y < y0 + t || y >= y1 - t {
-                    self.blend(x, y, rgb, cover);
-                }
             }
         }
     }
@@ -917,7 +1048,7 @@ impl Canvas {
         match row.kind {
             RowKind::Header => self.px(26.0),
             RowKind::Note => {
-                let lines = self.wrap_px(row.detail.as_deref().unwrap_or(""), width, SERIF, 15.0).len().max(1) as f32;
+                let lines = self.wrap_px(row.detail.as_deref().unwrap_or(""), width, SANS, 15.0).len().max(1) as f32;
                 self.px(14.0 + 21.0 * lines + if row.label.is_empty() { 0.0 } else { 24.0 })
             }
             RowKind::Button if row.detail.is_some() => {
@@ -927,8 +1058,8 @@ impl Canvas {
             RowKind::Button => self.px(50.0),
             RowKind::Bar => self.px(44.0),
             RowKind::State => self.px(32.0),
-            RowKind::Item if self.indent || row.thumb.is_some() || row.detail.is_some() => self.px(56.0),
-            RowKind::Item => self.px(44.0),
+            RowKind::Item if self.indent || row.thumb.is_some() || row.detail.is_some() => self.px(48.0),
+            RowKind::Item => self.px(40.0),
         }
     }
 
@@ -973,27 +1104,28 @@ impl Canvas {
                 return;
             }
             RowKind::Note => {
-                // The serif sales line (a heading above it when it has one).
+                // The sales line (a heading above it when it has one).
                 let mut ty = y0 + self.px(8.0);
                 if !row.label.is_empty() {
                     self.text(x0, ty, 12.0, 400, SANS, DIM, &row.label, x1 - x0, 0);
                     ty += self.px(24.0);
                 }
-                for line in self.wrap_px(row.detail.as_deref().unwrap_or(""), x1 - x0, SERIF, 15.0) {
-                    self.text(x0, ty, 15.0, 400, SERIF, PITCH, &line, x1 - x0, 0);
+                for line in self.wrap_px(row.detail.as_deref().unwrap_or(""), x1 - x0, SANS, 15.0) {
+                    self.text(x0, ty, 15.0, 400, SANS, PITCH, &line, x1 - x0, 0);
                     ty += self.px(21.0);
                 }
                 return;
             }
             RowKind::Button => {
-                // An action: a plain box; the chosen one is the flat green bar
+                // An action: a rounded box; the chosen one is the accent bar
                 // (dark text, label left, price right).
                 let (bx0, by0, bx1, by1) = (x0, y0 + self.px(5.0), x1, y1 - self.px(5.0));
                 let (fg, sub) = if chosen {
-                    self.round_rect(bx0, by0, bx1, by1, 0.0, ACCENT);
+                    self.round_rect(bx0, by0, bx1, by1, self.px(6.0) as f32, ACCENT);
                     (ON_ACCENT, ON_ACCENT)
                 } else {
-                    self.outline(bx0, by0, bx1, by1, self.px(1.0).max(1), 0xffffff, 0.35);
+                    self.round_rect(bx0, by0, bx1, by1, self.px(6.0) as f32, CARD);
+                    self.round_ring(bx0, by0, bx1, by1, self.px(6.0) as f32, self.px(1.0).max(1) as f32, 0x515761);
                     (if row.disabled { DIM } else { VALUE }, SOFT)
                 };
                 let pad = self.px(14.0);
@@ -1020,35 +1152,40 @@ impl Canvas {
             }
             RowKind::Item => {}
         }
-        // A list row: hairline above, the square photo, the serif name, a
-        // faint second line, the price right-aligned. The chosen row: a green
-        // edge at the screen's left and its text in white over a faint tint.
-        self.hairline(x0, x1, y0);
+        // List rows are separate dark cards, with a white focus edge.
+        let (cx0, cx1) = (x0 - self.px(5.0), x1 + self.px(5.0));
+        self.round_rect(cx0, y0 + self.px(3.0), cx1, y1 - self.px(3.0), self.px(7.0) as f32, CARD);
         if chosen {
-            // (Run 1088: a 5 % tint and a bar at the screen's very edge did
-            // not show on the phone in a game frame.)
-            let (cx0, cx1) = (x0 - self.px(12.0), x1 + self.px(8.0));
-            for yy in (y0 + 1)..y1 {
-                for x in cx0.max(0)..cx1.min(self.w) {
-                    self.blend(x, yy, 0xffffff, 0.10);
-                }
-            }
-            self.outline(cx0, y0 + 1, cx1, y1, self.px(1.0).max(1), 0xffffff, 0.55);
-            self.round_rect(cx0, y0 + 1, cx0 + self.px(4.0), y1, 0.0, ACCENT);
+            let (cy0, cy1) = (y0 + self.px(3.0), y1 - self.px(3.0));
+            self.round_ring(cx0 - self.px(3.0), cy0 - self.px(3.0), cx1 + self.px(3.0), cy1 + self.px(3.0),
+                self.px(10.0) as f32, self.px(1.5).max(1) as f32, 0xd7d7dc);
         }
         let mut tx = x0;
         if let Some(path) = &row.thumb {
-            let side = (y1 - y0) - 2 * self.px(7.0);
-            let ty = y0 + self.px(7.0);
-            self.round_rect(tx, ty, tx + side, ty + side, 0.0, BADGE);
-            self.picture(path, tx, ty, tx + side, ty + side, 0.0);
+            let side = (y1 - y0) - 2 * self.px(8.0);
+            let ty = y0 + self.px(8.0);
+            self.round_rect(tx, ty, tx + side, ty + side, self.px(4.0) as f32, BADGE);
+            self.picture(path, tx, ty, tx + side, ty + side, self.px(4.0) as f32);
+            if let Some(icon) = row.icon {
+                let badge = self.px(18.0);
+                let (bx, by) = (tx + side - badge / 2, ty + side - badge / 2);
+                self.circle(bx as f32, by as f32, badge as f32 / 2.0, BACKGROUND);
+                self.category_icon(icon, (bx - badge / 3) as f32, (by - badge / 3) as f32, (badge * 2 / 3) as f32, TEXT);
+            }
+            tx += side + self.px(12.0);
+        } else if let Some(icon) = row.icon {
+            let side = (y1 - y0) - 2 * self.px(8.0);
+            let ty = y0 + self.px(8.0);
+            self.round_rect(tx, ty, tx + side, ty + side, self.px(4.0) as f32, BADGE);
+            let inset = self.px(5.0);
+            self.category_icon(icon, (tx + inset) as f32, (ty + inset) as f32, (side - 2 * inset) as f32, if chosen { TEXT } else { SOFT });
             tx += side + self.px(12.0);
         } else if self.indent {
-            tx += (y1 - y0) - 2 * self.px(7.0) + self.px(12.0);
+            tx += (y1 - y0) - 2 * self.px(8.0) + self.px(12.0);
         }
         let name_rgb = if row.disabled { DIM } else if chosen { TEXT } else { 0xd2d6dc };
         let two = row.detail.is_some();
-        let ty = if two { y0 + self.px(9.0) } else { (y0 + y1) / 2 - self.px(12.0) };
+        let ty = if two { y0 + self.px(7.0) } else { (y0 + y1) / 2 - self.px(12.0) };
         let mut right = x1;
         if let Some(value) = &row.value {
             right = self.value_right(x1, ty + self.px(2.0), 14.5, if chosen { TEXT } else { VALUE }, value);
@@ -1066,10 +1203,10 @@ impl Canvas {
         }
         // A long name gets smaller (to 66 %) before it is cut.
         self.shrink = 0.66;
-        self.text(tx, ty, 16.5, 400, SERIF, name_rgb, &row.label, label_max, 0);
+        self.text(tx, ty, 16.5, if chosen { 700 } else { 400 }, SANS, name_rgb, &row.label, label_max, 0);
         self.shrink = 0.78;
         if let Some(detail) = &row.detail {
-            self.text(tx, y0 + self.px(33.0), 12.5, 400, SANS, if chosen { SOFT } else { DIM }, detail, (x1 - tx).max(self.px(40.0)), 0);
+            self.text(tx, y0 + self.px(29.0), 12.5, 400, SANS, if chosen { SOFT } else { DIM }, detail, (x1 - tx).max(self.px(40.0)), 0);
         }
     }
 
@@ -1126,6 +1263,77 @@ mod tests {
         if let Some(dir) = std::env::var_os("LARP_PHONE_PAGE_OUT") {
             std::fs::write(std::path::PathBuf::from(dir).join("pandamart-icon.png"), png).unwrap();
         }
+    }
+
+    #[test]
+    fn stock_cards_keep_a_white_focus_edge_and_accent_actions() {
+        let row = Row::item(None, "Cars");
+        let button = Row::of(RowKind::Button, None, "Buy");
+        for chosen in [false, true] {
+            let mut c = Canvas::new(320, 640);
+            c.row(&row, chosen, 20, 100, 300, 150);
+            c.row(&button, chosen, 20, 200, 300, 250);
+            let px = c.pixels();
+            assert_eq!(px[125 * 320 + 12], if chosen { [0xd7, 0xd7, 0xdc, 255] } else { [0, 0, 0, 255] });
+            assert_eq!(px[125 * 320 + 200], [0x10, 0x12, 0x17, 255]);
+            assert_eq!(px[125 * 320 + 25], [0x10, 0x12, 0x17, 255]);
+            assert_eq!(px[215 * 320 + 160], if chosen { [0xeb, 0x42, 0x7c, 255] } else { [0x10, 0x12, 0x17, 255] });
+        }
+    }
+
+    #[test]
+    fn tab_window_keeps_three_readable_names_and_the_active_tab() {
+        assert_eq!(tab_window(8, 0), 0..3);
+        assert_eq!(tab_window(8, 1), 0..3);
+        assert_eq!(tab_window(8, 4), 3..6);
+        assert_eq!(tab_window(8, 7), 5..8);
+        assert_eq!(tab_window(2, 1), 0..2);
+        assert_eq!(tab_window(0, 0), 0..0);
+    }
+
+    #[test]
+    fn catalogue_thumbnails_and_detail_pictures_remain_visible() {
+        let dir = std::env::temp_dir().join(format!("pandamart-phone-photo-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("photo.png");
+        std::fs::write(&file, super::super::png::encode(4, 4, &[[255, 40, 90, 255]; 16], false)).unwrap();
+        let row = Row { thumb: Some(file.clone()), ..Row::item(None, "Cars") };
+        let mut c = Canvas::new(320, 640);
+        c.row(&row, true, 20, 100, 300, 150);
+        let px = c.pixels();
+        assert_eq!(px[125 * 320 + 35], [255, 40, 90, 255]);
+        let page = Page { title: "Cars".into(), picture: Some(file), ..Page::default() };
+        let px = draw(&page, 320, 640);
+        assert_eq!(px[180 * 320 + 150], [255, 40, 90, 255]);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn category_icons_draw_without_fonts_and_can_overlay_a_photo() {
+        let mut c = Canvas::new(160, 160);
+        assert!(c.category_icon('\u{1f3e0}', 20.0, 20.0, 40.0, 0xffffff));
+        assert!(c.category_icon('\u{1f697}', 80.0, 20.0, 40.0, 0xffffff));
+        assert!(!c.category_icon('?', 20.0, 80.0, 40.0, 0xffffff));
+        let px = c.pixels();
+        assert!((20..60).any(|y| (20..60).any(|x| px[y * 160 + x][0] > 100)));
+        assert!((20..60).any(|y| (80..120).any(|x| px[y * 160 + x][0] > 100)));
+        assert!((80..120).all(|y| (20..60).all(|x| px[y * 160 + x] == [0, 0, 0, 255])));
+        let row = Row { icon: Some('\u{1f3e0}'), ..Row::item(None, "Homes") };
+        let mut c = Canvas::new(320, 160);
+        c.row(&row, false, 20, 20, 300, 70);
+        let px = c.pixels();
+        assert!((30..60).any(|y| (25..50).any(|x| px[y * 320 + x][0] > 100)));
+        let dir = std::env::temp_dir().join(format!("pandamart-icon-photo-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("photo.png");
+        std::fs::write(&file, super::super::png::encode(4, 4, &[[255, 40, 90, 255]; 16], false)).unwrap();
+        let row = Row { thumb: Some(file), ..row };
+        let mut c = Canvas::new(320, 160);
+        c.row(&row, false, 20, 20, 300, 70);
+        let px = c.pixels();
+        assert_eq!(px[35 * 320 + 25], [255, 40, 90, 255]);
+        assert!((47..60).any(|y| (39..52).any(|x| px[y * 320 + x][1] > 150)));
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     /// `LARP_PHONE_PAGE_OUT=<folder>`: the private broker look's page kinds

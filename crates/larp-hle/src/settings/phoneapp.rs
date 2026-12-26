@@ -46,7 +46,7 @@ const NOTICE_FOR: Duration = Duration::from_secs(7);
 /// them goes on the first. LB/RB or left/right on the home page change tab.
 const TABS: [(&str, &[&str]); 8] = [
     ("Vehicles", &["Cars", "Motorcycles & bicycles", "Trucks, vans & service", "Boats", "Helicopters", "Planes", "Other", "My Vehicles"]),
-    ("Homes", &["Garages", "Homes"]),
+    ("Homes", &["Homes", "Garages"]),
     ("Businesses", &["Businesses"]),
     ("Drugs", &["Empire"]),
     ("Bribes", &["Bribes"]),
@@ -62,7 +62,13 @@ fn tab_of(name: &str) -> usize {
 
 /// The groups (indices into [`groups`]) on tab `tab`.
 fn on_tab(groups: &[Group], tab: usize) -> Vec<usize> {
-    (0..groups.len()).filter(|&i| tab_of(&groups[i].name) == tab).collect()
+    let mut shown: Vec<usize> = (0..groups.len()).filter(|&i| tab_of(&groups[i].name) == tab).collect();
+    if TABS.get(tab).is_some_and(|t| t.0 == "Homes") {
+        // The tab is named Homes; A on arrival must open that group, not
+        // the garage group which happens to come earlier in the catalogue.
+        shown.sort_by_key(|&i| groups[i].name != "Homes");
+    }
+    shown
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Default, Debug)]
@@ -159,6 +165,38 @@ struct Group {
     items: Vec<(u32, String)>,
 }
 
+fn category_icon(name: &str) -> Option<char> {
+    match name {
+        "Vehicles" | "Cars" | "My Vehicles" => Some('\u{1f697}'),
+        "Motorcycles & bicycles" => Some('\u{1f3cd}'),
+        "Trucks, vans & service" => Some('\u{1f69a}'),
+        "Boats" => Some('\u{1f6a4}'),
+        "Helicopters" => Some('\u{1f681}'),
+        "Planes" => Some('\u{2708}'),
+        "Garages" => Some('\u{1f17f}'),
+        "Homes" => Some('\u{1f3e0}'),
+        "Businesses" => Some('\u{1f3ea}'),
+        "Drugs" | "Empire" | "Private office" => Some('\u{1f4bc}'),
+        "Guards" | "Bodyguards" => Some('\u{1f6e1}'),
+        "Bribes" => Some('\u{1f46e}'),
+        "Services" => Some('\u{1f6e0}'),
+        "Private transport" => Some('\u{1f695}'),
+        "Medical cover" => Some('\u{2695}'),
+        "Arms dealer" => Some('\u{1f52b}'),
+        "Design office" => Some('\u{1f4d0}'),
+        "Pets" | "Predators" => Some('\u{1f43e}'),
+        "Cats" => Some('\u{1f408}'),
+        "Dogs" => Some('\u{1f415}'),
+        "Birds" => Some('\u{1f426}'),
+        "Reptiles" => Some('\u{1f40d}'),
+        "Exotics" => Some('\u{1f99c}'),
+        "Other" => Some('\u{1f6cd}'),
+        "Price" => Some('\u{1f4b0}'),
+        "The full list" => Some('\u{1f4cb}'),
+        _ => None,
+    }
+}
+
 /// The listed entries in their groups, in the order of the details given;
 /// an entry that is another's action is not listed (its button is on that
 /// entry's page).
@@ -171,6 +209,7 @@ fn groups(by_price: bool) -> Vec<Group> {
             continue;
         }
         let (name, icon) = d.map_or(("Other".to_owned(), '\u{1F6CD}'), |d: &Detail| (d.group.clone(), d.icon));
+        let icon = category_icon(&name).unwrap_or(icon);
         let at = match groups.iter().position(|g| g.name == name) {
             Some(at) => at,
             None => {
@@ -1017,6 +1056,30 @@ mod navigation_tests {
     }
 
     #[test]
+    fn homes_tab_opens_homes_first_and_keeps_garages_reachable() {
+        let group = |name: &str| Group { name: name.into(), icon: ' ', items: vec![(1, name.into())] };
+        let groups = [group("Cars"), group("Garages"), group("Homes"), group("Businesses")];
+        let tab = tab_of("Homes");
+        assert_eq!(TABS[tab].0, "Homes");
+        assert_eq!(on_tab(&groups, tab), [2, 1]);
+        assert_eq!(groups[on_tab(&groups, tab)[0]].name, "Homes");
+        assert_eq!(groups[on_tab(&groups, tab)[1]].name, "Garages");
+        assert_eq!(on_tab(&groups, tab_of("Cars")), [0]);
+        assert_eq!(on_tab(&[group("Garages")], tab), [0]);
+    }
+
+    #[test]
+    fn phone_categories_have_distinct_icons_even_without_catalogue_symbols() {
+        for name in ["Vehicles", "Homes", "Businesses", "Drugs", "Bribes", "Guards", "Services", "Pets"] {
+            assert!(category_icon(name).is_some(), "{name}");
+        }
+        assert_ne!(category_icon("Homes"), category_icon("Garages"));
+        assert_ne!(category_icon("Cars"), category_icon("Boats"));
+        assert_ne!(category_icon("Medical cover"), category_icon("Arms dealer"));
+        assert_eq!(category_icon("unknown"), None);
+    }
+
+    #[test]
     fn animals_are_in_pets_and_never_in_the_homes_or_vehicle_groups() {
         let pets = tab_of("Predators");
         assert_eq!(TABS[pets].0, "Pets");
@@ -1330,7 +1393,7 @@ fn redraw() {
                 let mut rows: Vec<Row> = shown
                     .iter()
                     .map(|&i| &groups[i])
-                    .map(|g| Row { detail: Some(count_line(&g.name, g.items.len())), more: true, thumb: photo(g), ..Row::item(None, group_word(&g.name)) })
+                    .map(|g| Row { detail: Some(count_line(&g.name, g.items.len())), more: true, thumb: photo(g), ..Row::item(category_icon(&g.name).or_else(|| (g.icon != ' ').then_some(g.icon)), group_word(&g.name)) })
                     .collect();
                 // An empty tab says why (the operations show once a business is owned).
                 let empty = rows.is_empty();
@@ -1360,28 +1423,25 @@ fn redraw() {
                     rows.push(Row {
                         detail: Some(tr("Press A to switch")),
                         value: Some(if shop::free() { tr("Free") } else { tr("Game's price") }),
-                        ..Row::item(None, tr("Price"))
+                        ..Row::item(category_icon("Price"), tr("Price"))
                     });
-                    rows.push(Row { detail: Some(tr("Every listing on one plain page")), more: true, ..Row::item(None, tr("The full list")) });
+                    rows.push(Row { detail: Some(tr("Every listing on one plain page")), more: true, ..Row::item(category_icon("The full list"), tr("The full list")) });
                 }
                 let chosen = a.home_at + usize::from(empty);
                 Page {
                     title: "PandaMart".into(),
                     title_mark: true,
-                    back: true,
-                    back_to: Some(tr("Phone")),
-                    kicker: Some(tr(if shop::live(shop::PANDAMART).tag.as_deref() == Some(shop::CHAIRMAN) {
-                        "Welcome back, Chairman."
-                    } else {
-                        "Private Clients"
-                    })),
-                    footer: Some(tr(FOOT)),
+                    back: false,
+                    back_to: None,
+                    kicker: None,
+                    footer: None,
                     chosen: Some(chosen.min(rows.len() - 1)),
                     rows,
                     notice,
                     notice_refused,
                     money: cash,
                     tabs: TABS.iter().map(|t| tr(t.0)).collect(),
+                    tab_icons: TABS.iter().map(|t| category_icon(t.0).unwrap_or(' ')).collect(),
                     tab: a.tab,
                     picture: hero,
                     ..Page::default()

@@ -11,7 +11,6 @@ mod text;
 pub mod text;
 #[cfg(target_os = "linux")]
 pub use page::{draw, region};
-#[cfg(target_os = "linux")]
 pub use png::icon_rgba;
 pub use page::{Offer, Page, Row, RowKind, Showroom, panda_icon_png};
 

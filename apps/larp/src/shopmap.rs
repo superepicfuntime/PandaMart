@@ -67,6 +67,11 @@ pub(crate) const HOME_SPRITE: u32 = 0x9386_a142;
 // Use the stock property category for all listings and nearby buyers.
 const PROPERTY_STYLE: u32 = crate::shop::joaat(b"blip_style_safehouse");
 const OBJECTIVE_STYLE: u32 = crate::shop::joaat(b"blip_style_objective");
+// The native garage styles select different map and radar behaviour for a
+// sale and for an owned garage; both use the same garage sprite.
+const GARAGE_SALE_STYLE: u32 = 0xe87f_c040;
+const GARAGE_OWNED_STYLE: u32 = 0x493f_e1fe;
+const GARAGE_SPRITE: u32 = 0x79b2_3f08;
 
 // Map blips have a separate pool. Never create props or script entities
 // for a marker. Leave room for the game's own missions and spawn in batches.
@@ -162,6 +167,7 @@ impl Marker {
         let name = match (pin.key, status) {
             // The named vacation home uses the exact title on the deed.
             (crate::shopentry::BELVILLE, _) | (_, Status::Destination) => name.to_owned(),
+            (crate::shoprooms::gallery::KEY, _) => name.to_owned(),
             (_, Status::Owned) => format!("{name} (Owned)"),
             (_, Status::ForSale) => format!("{name} (For sale)"),
             (_, Status::Locked) => format!("{name} (Locked)"),
@@ -170,10 +176,18 @@ impl Marker {
     }
 
     fn same_pin(&self, other: &Self) -> bool {
-        self.pin.key == other.pin.key && self.pin.at == other.pin.at && self.pin.sprite == other.pin.sprite && self.style() == other.style()
+        self.pin.key == other.pin.key && self.pin.at == other.pin.at && self.pin.sprite == other.pin.sprite
+            && ((self.garage() && other.garage()) || self.style() == other.style())
     }
 
     fn style(&self) -> u32 {
+        if self.garage() {
+            return match self.status {
+                Status::Owned => GARAGE_OWNED_STYLE,
+                Status::ForSale => GARAGE_SALE_STYLE,
+                _ => PROPERTY_STYLE,
+            };
+        }
         // The marked bay is a single explicit selection. The six possible
         // buyers shown while carrying a load are alternatives, not six goals.
         if self.status == Status::Destination && (self.pin.key == crate::shoprooms::lot::LOT || pickup(self.pin.key)) {
@@ -183,8 +197,15 @@ impl Marker {
         }
     }
 
+    fn garage(&self) -> bool {
+        self.pin.sprite == GARAGE_SPRITE && self.pin.key != crate::shoprooms::lot::LOT
+    }
+
     fn visibility(&self) -> Option<u32> {
         match self.status {
+            // Permanent markers must stay visible when the pause map is
+            // zoomed out. The native parent and filter govern their range.
+            Status::ForSale | Status::Owned if self.category().is_some() => None,
             Status::Locked | Status::ForSale => Some(crate::shop::joaat(b"blip_modifier_pause_map_only")),
             Status::Destination if self.style() == OBJECTIVE_STYLE => None,
             Status::Owned | Status::Destination => Some(crate::shop::joaat(b"blip_modifier_short_range")),
@@ -194,6 +215,37 @@ impl Marker {
     fn coordinate_args(&self) -> [u64; 3] {
         let [xy, z] = place(self.pin.at);
         [u64::from(self.style()), xy, z]
+    }
+
+    fn sprite_args(&self, handle: u32) -> [u64; 3] {
+        [u64::from(handle), u64::from(self.pin.sprite), u64::from(!self.garage())]
+    }
+
+    fn category(&self) -> Option<crate::shopphonepage::MapCategory> {
+        use crate::shopphonepage::MapCategory as C;
+        let key = self.pin.key;
+        if pickup(key) { return Some(C::Services); }
+        if key == crate::shoprooms::lot::LOT || key == crate::shoprooms::gallery::KEY || key == crate::shoprooms::hangar::AIRFIELD { return Some(C::Garages); }
+        if crate::shopempire::is_ours(key) { return Some(C::Empire); }
+        if crate::business::BUSINESSES.iter().any(|b| b.key == key) { return Some(C::Businesses); }
+        if self.pin.sprite == HOME_SPRITE { return Some(C::Homes); }
+        None
+    }
+
+    fn registered_style(&self, image: usize) -> Option<u32> {
+        crate::shopphonepage::map_style(self.category()?, self.pin.sprite, self.parent(image))
+    }
+
+    fn parent(&self, image: usize) -> u32 {
+        if self.category() == Some(crate::shopphonepage::MapCategory::Businesses)
+            || self.category() == Some(crate::shopphonepage::MapCategory::Empire)
+        {
+            if let Some(style) = stock_style(image, self.pin.label, self.pin.sprite) { return style; }
+        }
+        if self.pin.key == crate::shoprooms::hangar::AIRFIELD {
+            return if self.status == Status::Owned { GARAGE_OWNED_STYLE } else { GARAGE_SALE_STYLE };
+        }
+        self.style()
     }
 }
 
@@ -235,8 +287,14 @@ fn home_markers(owned: &[Want]) -> Vec<Marker> {
 
 fn airfield_marker(owned: bool) -> Marker {
     use crate::shoprooms::hangar::{AIRFIELD, PICKUP};
-    let pin = Want { key: AIRFIELD, at: PICKUP, sprite: crate::business::SPRITE, label: 0 };
+    let pin = Want { key: AIRFIELD, at: PICKUP, sprite: crate::shop::joaat(b"blip_plane"), label: 0 };
     Marker::new(pin, "Northern Airfield & Hangar", if owned { Status::Owned } else { Status::ForSale })
+}
+
+fn gallery_marker(owned: bool) -> Marker {
+    use crate::shoprooms::gallery::{ENTRANCE, KEY, NAME};
+    let pin = Want { key: KEY, at: ENTRANCE, sprite: GARAGE_SPRITE, label: 0 };
+    Marker::new(pin, NAME, if owned { Status::Owned } else { Status::ForSale })
 }
 
 // Keep the island pin distinct from the pilot's waypoint. Only read the deed
@@ -298,6 +356,7 @@ struct Live {
     handle: u32,
     thread: u32,
     moved_at: u64,
+    style: u32,
 }
 
 /// A script thread seen calling the hook: id, script name hash, first and
@@ -325,6 +384,7 @@ struct State {
     /// The load (modsave generation) the bad hosts were found in.
     bad_generation: u64,
     checked: u64,
+    filter_checked: u64,
     wanted_at: u64,
     pickup_at: u64,
     wanted: Vec<Marker>,
@@ -341,6 +401,7 @@ static STATE: Mutex<State> = Mutex::new(State {
     pool_warning_at: 0,
     bad_generation: 0,
     checked: 0,
+    filter_checked: 0,
     wanted_at: 0,
     pickup_at: 0,
     wanted: Vec::new(),
@@ -395,6 +456,51 @@ fn u32_at(b: &[u8], at: usize) -> u32 {
 }
 fn u64_at(b: &[u8], at: usize) -> u64 {
     b.get(at..at + 8).map_or(0, |c| u64::from_le_bytes(c.try_into().unwrap_or_default()))
+}
+
+struct StockStyles {
+    at: u64,
+    labels: std::collections::HashMap<u32, u32>,
+    sprites: std::collections::HashMap<u32, u32>,
+}
+
+static STOCK_STYLES: std::sync::LazyLock<Mutex<StockStyles>> = std::sync::LazyLock::new(|| Mutex::new(StockStyles { at: 0, labels: std::collections::HashMap::new(), sprites: std::collections::HashMap::new() }));
+
+fn stock_style(image: usize, label: u32, sprite: u32) -> Option<u32> {
+    let now = crate::shop::now_ms();
+    let mut cache = STOCK_STYLES.lock().unwrap_or_else(|e| e.into_inner());
+    if now.saturating_sub(cache.at) < 5000 && cache.at != 0 {
+        return cache.labels.get(&label).or_else(|| cache.sprites.get(&sprite)).copied();
+    }
+    if let Some((labels, sprites)) = stock_styles(image) {
+        cache.labels = labels;
+        cache.sprites = sprites;
+        cache.at = now.max(1);
+    }
+    cache.labels.get(&label).or_else(|| cache.sprites.get(&sprite)).copied()
+}
+
+fn stock_styles(image: usize) -> Option<(std::collections::HashMap<u32, u32>, std::collections::HashMap<u32, u32>)> {
+    let pool = u64_at(&read(image + BLIP_POOL, 8)?, 0) as usize;
+    let head = read(pool, 0x38)?;
+    let (base, stride, capacity) = (u64_at(&head, 0) as usize, u32_at(&head, 8) as usize, u32_at(&head, 0xc) as usize);
+    let (flags, mask) = (u64_at(&head, 0x28) as usize, u32_at(&head, 0x30));
+    if !(0x150..=0x1000).contains(&stride) || capacity == 0 || capacity > 20_000 || mask == 0 { return None; }
+    let flags = read(flags, capacity * 4)?;
+    let (mut labels, mut sprites) = (std::collections::HashMap::new(), std::collections::HashMap::new());
+    for i in 0..capacity {
+        if u32_at(&flags, i * 4) & mask != mask { continue; }
+        let Some(b) = read(base + i * stride, 0x150) else { continue };
+        let style = u32_at(&b, 0x88);
+        if style == 0 || (0x4d53_544c..0x4d53_548c).contains(&style) { continue; }
+        if let Some(label) = read(u64_at(&b, 0x130) as usize, 0x18).map(|v| u32_at(&v, 0x10)).filter(|&v| v != 0) {
+            labels.entry(label).or_insert(style);
+        }
+        if let Some(sprite) = read(u64_at(&b, 0x128) as usize, 0x10).map(|v| u32_at(&v, 8)).filter(|&v| v != 0) {
+            sprites.entry(sprite).or_insert(style);
+        }
+    }
+    Some((labels, sprites))
 }
 
 /// Whether blip `h` is in the title's blip pool: its slot is live and
@@ -489,6 +595,11 @@ fn new_world(s: &mut State, generation: u64) {
     s.wanted_at = 0;
     s.pickup_at = 0;
     s.checked = 0;
+    s.filter_checked = 0;
+}
+
+fn native_style_change(old: &Marker, new: &Marker) -> bool {
+    old.style() != new.style() && old.garage() && new.garage()
 }
 
 fn cool_host(s: &mut State, now: u64) {
@@ -582,12 +693,7 @@ unsafe fn step(image: usize, s: &mut State, now: u64) -> u64 {
             wanted.extend(island_marker(crate::shopentry::owned));
             wanted.extend(plot_markers(crate::shoprooms::house::pins()));
             wanted.push(airfield_marker(crate::shoprooms::hangar::owned()));
-            {
-                use crate::shoprooms::gallery::{KEY, ENTRANCE, NAME};
-                let pin = Want { key: KEY, at: ENTRANCE, sprite: 0x79b2_3f08, label: 0 };
-                let status = if crate::shopentry::owned(KEY) { Status::Owned } else { Status::ForSale };
-                wanted.push(Marker::new(pin, NAME, status));
-            }
+            wanted.push(gallery_marker(crate::shopentry::owned(crate::shoprooms::gallery::KEY)));
             wanted.extend(crate::business::wanted_blips());
             wanted.extend(crate::shopempire::wanted_blips());
             if let Some(pin) = crate::shoprooms::lot::marked_bay() {
@@ -625,14 +731,18 @@ unsafe fn step(image: usize, s: &mut State, now: u64) -> u64 {
                 return 100;
             }
         }
-        if s.have.len() == s.wanted.len() && s.have.iter().all(|live| s.wanted.contains(&live.marker)) {
+        let check_filters = now >= s.filter_checked;
+        if check_filters { s.filter_checked = now + 2000; }
+        if s.have.len() == s.wanted.len() && s.have.iter().all(|live| s.wanted.contains(&live.marker))
+            && (!check_filters || !s.have.iter().any(|live| live.marker.registered_style(image).is_some_and(|style| style != live.style))) {
             return 100;
         }
         // Only the creating script may rename or release one of its own.
         // Verify the slot and generation first, including during a save switch.
         for i in (0..s.have.len()).rev() {
             let live = &mut s.have[i];
-            if live.thread != thread || s.wanted.contains(&live.marker) {
+            let same_style = live.marker.registered_style(image).is_none_or(|style| style == live.style);
+            if live.thread != thread || (s.wanted.contains(&live.marker) && same_style) {
                 continue;
             }
             let h = live.handle;
@@ -658,6 +768,23 @@ unsafe fn step(image: usize, s: &mut State, now: u64) -> u64 {
                 if now.saturating_sub(live.moved_at) < 1000 { continue; }
             }
             if let Some(next) = s.wanted.iter().find(|m| m.same_pin(&live.marker)) {
+                if let Some(style) = next.registered_style(image).filter(|&style| style != live.style) {
+                    let mut cell = u64::from(h);
+                    call(image + REMOVE_BLIP, &[&mut cell as *mut u64 as u64]);
+                    if cell == 0 { s.have.swap_remove(i); }
+                    tracing::info!("shop map: replacing {h:#x} for {key:08x} with VISE filter style {style:08x}");
+                    continue;
+                }
+                if next.registered_style(image).is_none() && native_style_change(&live.marker, next) {
+                    // The style is an argument to creation, not a modifier.
+                    // Release it here, and let the same host recreate it below.
+                    let mut cell = u64::from(h);
+                    call(image + REMOVE_BLIP, &[&mut cell as *mut u64 as u64]);
+                    if cell == 0 {
+                        s.have.swap_remove(i);
+                    }
+                    continue;
+                }
                 visibility(image, h, live.marker.visibility(), next.visibility());
                 crate::shophud::name_blip(image, h, &next.name);
                 live.marker = next.clone();
@@ -698,7 +825,9 @@ unsafe fn step(image: usize, s: &mut State, now: u64) -> u64 {
         let batch: Vec<_> = pending.take(limit).cloned().collect();
         for marker in batch {
             let w = marker.pin;
-            let args = marker.coordinate_args();
+            let mut args = marker.coordinate_args();
+            let style = marker.registered_style(image).unwrap_or(marker.style());
+            args[0] = u64::from(style);
             let h = call(image + BLIP_ADD_FOR_COORDS, &args)[0] as u32;
             if h == 0 {
                 tracing::warn!("shop map: no blip made for {:08x} at ({:.2} {:.2} {:.2})", w.key, w.at[0], w.at[1], w.at[2]);
@@ -706,14 +835,14 @@ unsafe fn step(image: usize, s: &mut State, now: u64) -> u64 {
                 return 500;
             }
             s.failed_batches = 0;
-            call(image + SET_BLIP_SPRITE, &[u64::from(h), u64::from(w.sprite), 1]);
+            call(image + SET_BLIP_SPRITE, &marker.sprite_args(h));
             visibility(image, h, None, marker.visibility());
             if w.label != 0 {
                 call(image + SET_BLIP_LABEL, &[u64::from(h), u64::from(w.label)]);
             }
             crate::shophud::name_blip(image, h, &marker.name);
             tracing::info!("shop map: blip {h:#x} made for {:08x} at ({:.2} {:.2} {:.2}), sprite {:08x} label {:08x}; pool before batch {pool:?}, style {:08x}", w.key, w.at[0], w.at[1], w.at[2], w.sprite, w.label, args[0]);
-            s.have.push(Live { marker, handle: h, thread, moved_at: now });
+            s.have.push(Live { marker, handle: h, thread, moved_at: now, style });
         }
         s.checked = now + 1000;
         100
@@ -723,6 +852,55 @@ unsafe fn step(image: usize, s: &mut State, now: u64) -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn garage_uses_native_sale_and_owned_styles_and_recreates_only_on_change() {
+        let sale = gallery_marker(false);
+        let owned = gallery_marker(true);
+        assert_eq!(sale.name, crate::shoprooms::gallery::NAME);
+        assert_eq!(owned.name, sale.name);
+        assert!(sale.same_pin(&owned));
+        assert_eq!(sale.coordinate_args()[0], 0xe87f_c040);
+        assert_eq!(owned.coordinate_args()[0], 0x493f_e1fe);
+        assert_eq!(sale.sprite_args(23), [23, 0x79b2_3f08, 0]);
+        assert_eq!(owned.sprite_args(23), [23, 0x79b2_3f08, 0]);
+        assert_eq!((sale.visibility(), owned.visibility()), (None, None));
+        assert!(native_style_change(&sale, &owned));
+        assert!(native_style_change(&owned, &sale));
+        assert!(!native_style_change(&owned, &owned));
+        assert_eq!(catalog(vec![sale, owned.clone()]), [owned]);
+        let home = home_markers(&[]).remove(0);
+        assert_eq!(home.sprite_args(23)[2], 1);
+        let air = airfield_marker(false);
+        assert_eq!(air.pin.sprite, crate::shop::joaat(b"blip_plane"));
+        assert_eq!(air.coordinate_args()[0], u64::from(PROPERTY_STYLE));
+    }
+
+    #[test]
+    fn every_permanent_marker_gets_a_native_filter_category() {
+        use crate::shopphonepage::MapCategory as C;
+        let home = home_markers(&[]).remove(0);
+        assert_eq!(home.category(), Some(C::Homes));
+        assert_eq!(gallery_marker(false).category(), Some(C::Garages));
+        assert_eq!(airfield_marker(false).category(), Some(C::Garages));
+        let business = crate::business::business_markers(&vec![false; crate::business::BUSINESSES.len()]).remove(0);
+        assert_eq!(business.category(), Some(C::Businesses));
+        let empire = crate::shopempire::empire_markers(true, true, |_| false);
+        assert!(empire.iter().all(|m| m.category() == Some(C::Empire)));
+        let pickup = pickup_markers(Some(([1., 2., 3.], false)), None, None, None, None).remove(0);
+        assert_eq!(pickup.category(), Some(C::Services));
+    }
+
+    #[test]
+    fn custom_categories_keep_their_native_filter_parent() {
+        assert_eq!(gallery_marker(false).parent(0), GARAGE_SALE_STYLE);
+        assert_eq!(gallery_marker(true).parent(0), GARAGE_OWNED_STYLE);
+        assert_eq!(airfield_marker(false).parent(0), GARAGE_SALE_STYLE);
+        assert_eq!(airfield_marker(true).parent(0), GARAGE_OWNED_STYLE);
+        assert_eq!(home_markers(&[])[0].parent(0), PROPERTY_STYLE);
+        let pickup = pickup_markers(Some(([1., 2., 3.], false)), None, None, None, None).remove(0);
+        assert_eq!(pickup.parent(0), OBJECTIVE_STYLE);
+    }
 
     #[test]
     fn requested_services_are_single_named_radar_objectives() {
@@ -780,7 +958,7 @@ mod tests {
         let mut s = State::default();
         let deed = airfield_marker(true);
         s.wanted.push(deed.clone());
-        s.have.push(Live { marker: pins(at[0]).remove(0), handle: 3, thread: 7, moved_at: 10 });
+        s.have.push(Live { marker: pins(at[0]).remove(0), handle: 3, thread: 7, moved_at: 10, style: OBJECTIVE_STYLE });
         update_pickups(&mut s, pins(11.4));
         assert_eq!(s.wanted[0], s.have[0].marker);
         update_pickups(&mut s, pins(11.6));
@@ -796,7 +974,8 @@ mod tests {
         let sale = airfield_marker(false);
         let owned = airfield_marker(true);
         assert!(sale.same_pin(&owned));
-        assert_ne!(sale.visibility(), owned.visibility());
+        assert_eq!(sale.visibility(), None);
+        assert_eq!(owned.visibility(), None);
         let pins = catalog(vec![sale, owned.clone()]);
         assert_eq!(pins, vec![owned]);
     }
@@ -813,7 +992,8 @@ mod tests {
         assert_eq!(sale.name, format!("{} (For sale)", shopisland::NAME));
         assert_eq!(owned.name, format!("{} (Owned)", shopisland::NAME));
         assert!(sale.same_pin(&owned));
-        assert_ne!(sale.visibility(), owned.visibility());
+        assert_eq!(sale.visibility(), None);
+        assert_eq!(owned.visibility(), None);
         assert_eq!(catalog(vec![sale, owned.clone()]), [owned]);
     }
 
@@ -849,16 +1029,16 @@ mod tests {
     }
 
     #[test]
-    fn new_deeds_have_distinct_map_pins_and_only_appear_nearby_once_owned() {
+    fn new_deeds_keep_distinct_map_pins_and_stay_visible_after_purchase() {
         let homes = home_markers(&[]);
         for key in crate::shopentry::DEED_KEYS {
             assert_eq!(homes.iter().filter(|m| m.pin.key == key).count(), 1);
             let listing = homes.iter().find(|m| m.pin.key == key).unwrap();
-            assert_eq!(listing.visibility(), Some(crate::shop::joaat(b"blip_modifier_pause_map_only")));
+            assert_eq!(listing.visibility(), None);
             let updated = home_markers(&[listing.pin]);
             let owned = updated.iter().find(|m| m.pin.key == key).unwrap();
             assert!(owned.same_pin(listing));
-            assert_eq!(owned.visibility(), Some(crate::shop::joaat(b"blip_modifier_short_range")));
+            assert_eq!(owned.visibility(), None);
             assert_eq!(updated.iter().filter(|m| m.status == Status::Owned).count(), 1);
         }
     }
@@ -914,8 +1094,8 @@ mod tests {
             let owned = Marker::new(m.pin, "Purchased", Status::Owned);
             assert!(m.same_pin(&owned));
             assert_eq!(owned.coordinate_args(), m.coordinate_args());
-            assert_eq!(owned.visibility(), Some(0x5252_1b55));
-            assert_eq!(m.visibility(), Some(0xb170_e8af));
+            assert_eq!(owned.visibility(), None);
+            assert_eq!(m.visibility(), if m.status == Status::Locked { Some(0xb170_e8af) } else { None });
         }
     }
 
@@ -925,7 +1105,8 @@ mod tests {
         assert!(alternatives.iter().all(|m| m.coordinate_args()[0] == 0xfa79_d23f));
         let bay = Want { key: crate::shoprooms::lot::LOT, at: [1., 2., 3.], sprite: 0x79b2_3f08, label: 0 };
         assert_eq!(Marker::new(bay, "Bay 4", Status::Destination).visibility(), None);
-        assert!(alternatives.iter().all(|m| m.visibility() == Some(0x5252_1b55)));
+        assert!(alternatives.iter().filter(|m| m.status == Status::Destination).all(|m| m.visibility() == Some(0x5252_1b55)));
+        assert!(alternatives.iter().filter(|m| m.status == Status::Owned).all(|m| m.visibility().is_none()));
         assert_eq!(Marker::new(bay, "Bay 4", Status::Destination).coordinate_args()[0], 0x1857_a152);
     }
 

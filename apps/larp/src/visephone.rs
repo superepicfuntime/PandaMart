@@ -54,6 +54,20 @@ type PictureRgba = unsafe extern "C" fn(*mut c_void, *const c_char, u32, u32, *c
 type ReleasePicture = unsafe extern "C" fn(*mut c_void, u64) -> i32;
 type IsOpen = unsafe extern "C" fn(*mut c_void, *mut i32) -> i32;
 type Poll = unsafe extern "C" fn(*mut c_void, u32, *mut u32) -> i32;
+type MapStyle = unsafe extern "C" fn(*mut c_void, *const MapStyleDesc, *mut u32) -> i32;
+type MapRow = unsafe extern "C" fn(*mut c_void, *const MapRowDesc, *mut u32) -> i32;
+
+#[repr(C)]
+struct MapStyleDesc {
+    size: u32, flags: u32, name: *const c_char, parent: u32, sprite: u32,
+    sprite_color: u32, frame_color: u32, scale: f32, category: u32,
+}
+
+#[repr(C)]
+struct MapRowDesc {
+    size: u32, flags: u32, name: *const c_char, label: *const c_char, parent: u32, reserved: u32,
+    image: *const c_char, rgba: *const u8, width: u32, height: u32,
+}
 
 // The getter returns a size-tagged prefix. Slots before phone_app_poll
 // are stable in v1. Keep unused function pointers opaque.
@@ -75,7 +89,14 @@ struct GameUi {
     is_open: Option<IsOpen>,
     rect_through_contact_poll: [usize; 5],
     poll: Option<Poll>,
-    mission_flag_get_through_messages: [usize; 25],
+    mission_flag_get_through_phone_call_state: [usize; 15],
+    map_style_add: Option<MapStyle>,
+    map_style_remove: usize,
+    map_sprite_add: usize,
+    map_sprite_remove: usize,
+    map_row_add: Option<MapRow>,
+    map_row_remove: usize,
+    phone_home_through_messages: [usize; 4],
     picture_rgba: Option<PictureRgba>,
     after_rgba_through_text_clear: [usize; 4],
     phone_screen_state: Option<lifecycle::ReadState>,
@@ -84,7 +105,7 @@ struct GameUi {
 
 impl GameUi {
     fn supported(&self) -> bool {
-        self.size as usize >= std::mem::offset_of!(Self, mission_flag_get_through_messages)
+        self.size as usize >= std::mem::offset_of!(Self, mission_flag_get_through_phone_call_state)
             && self.version == 1
             && self.available != 0
             && !self.ctx.is_null()
@@ -93,6 +114,84 @@ impl GameUi {
             && self.is_open.is_some()
             && self.poll.is_some()
     }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum MapCategory { Homes, Garages, Businesses, Empire, Services }
+
+impl MapCategory {
+    fn index(self) -> usize {
+        match self { Self::Homes => 0, Self::Garages => 1, Self::Businesses => 2, Self::Empire => 3, Self::Services => 4 }
+    }
+
+    fn row(self) -> (&'static CStr, &'static CStr) {
+        match self {
+            Self::Homes => (c"pandamart.map.homes", c"Homes"),
+            Self::Garages => (c"pandamart.map.garages", c"Garages"),
+            Self::Businesses => (c"pandamart.map.businesses", c"Businesses"),
+            Self::Empire => (c"pandamart.map.empire", c"Empire"),
+            Self::Services => (c"pandamart.map.services", c"Services"),
+        }
+    }
+}
+
+#[derive(Default)]
+struct MapRows {
+    core: usize,
+    root: Option<u32>,
+    categories: [Option<u32>; 5],
+    styles: Vec<(usize, u32, u32, u32)>,
+    warned: bool,
+}
+
+impl MapRows {
+    fn register(&mut self, api: &GameUi, category: MapCategory, sprite: u32, parent: u32) -> Option<u32> {
+        if self.core != api.ctx as usize { *self = Self { core: api.ctx as usize, ..Self::default() }; }
+        let at = category.index();
+        if let Some(style) = self.styles.iter().find(|s| s.0 == at && s.1 == sprite && s.2 == parent) { return Some(style.3); }
+        if (api.size as usize) < std::mem::offset_of!(GameUi, map_row_remove) + size_of::<usize>() { return None; }
+        let (Some(add_row), Some(add_style)) = (api.map_row_add, api.map_style_add) else { return None };
+        let mut row = |name: &CStr, label: &CStr, parent, icon: Option<(u32, u32, &[u8])>| {
+            let (width, height, rgba) = icon.map_or((0, 0, std::ptr::null()), |(w, h, p)| (w, h, p.as_ptr()));
+            let desc = MapRowDesc { size: size_of::<MapRowDesc>() as u32, flags: 0, name: name.as_ptr(), label: label.as_ptr(), parent, reserved: 0,
+                image: std::ptr::null(), rgba, width, height };
+            let mut id = 0;
+            // SAFETY: the size-checked VISE C API; strings and optional RGBA live through this call.
+            let status = unsafe { add_row(api.ctx, &desc, &mut id) };
+            if status == OK && id != 0 { Some(id) } else {
+                if !self.warned { tracing::warn!("shop map: VISE map filter registration status {status}; keeping stock styles"); self.warned = true; }
+                None
+            }
+        };
+        if self.root.is_none() {
+            let icon = larp_gpu::phonescreen::icon_rgba(larp_gpu::phonescreen::panda_icon_png());
+            self.root = row(c"pandamart.map", c"PandaMart", 0, icon.as_ref().map(|(w, h, p)| (*w, *h, p.as_slice())));
+        }
+        let root = self.root?;
+        if self.categories[at].is_none() {
+            let (name, label) = category.row();
+            self.categories[at] = row(name, label, root, None);
+        }
+        let id = self.categories[at]?;
+        let name = std::ffi::CString::new(format!("pandamart.map.{}.{sprite:08x}.{parent:08x}", at)).ok()?;
+        let desc = MapStyleDesc { size: size_of::<MapStyleDesc>() as u32, flags: 8, name: name.as_ptr(), parent, sprite, sprite_color: 0, frame_color: 0, scale: 1.0, category: id };
+        let mut style = 0;
+        // SAFETY: name and descriptor live through the C call; VISE copies the name.
+        let status = unsafe { add_style(api.ctx, &desc, &mut style) };
+        if status != OK || style == 0 {
+            if !self.warned { tracing::warn!("shop map: VISE map style registration status {status}; keeping stock styles"); self.warned = true; }
+            return None;
+        }
+        self.styles.push((at, sprite, parent, style));
+        Some(style)
+    }
+}
+
+static MAP_ROWS: Mutex<MapRows> = Mutex::new(MapRows { core: 0, root: None, categories: [None; 5], styles: Vec::new(), warned: false });
+
+pub(super) fn map_style(category: MapCategory, sprite: u32, parent: u32) -> Option<u32> {
+    if sprite == 0 { return None; }
+    with_api(|api, _, _| MAP_ROWS.lock().unwrap_or_else(|e| e.into_inner()).register(api, category, sprite, parent)).flatten()
 }
 
 #[cfg(target_os = "linux")]
@@ -626,6 +725,41 @@ fn poll_apps(apps: &mut Apps, now: u64, observed: Screen) -> (Screen, Option<u32
 mod tests {
     use super::*;
 
+    #[test]
+    fn custom_map_rows_reuse_the_root_and_link_every_style_to_its_filter() {
+        unsafe extern "C" fn row(_: *mut c_void, desc: *const MapRowDesc, id: *mut u32) -> i32 {
+            let desc = unsafe { &*desc };
+            assert_eq!(desc.size as usize, size_of::<MapRowDesc>());
+            let name = unsafe { CStr::from_ptr(desc.name) }.to_str().unwrap();
+            if name == "pandamart.map" {
+                assert_eq!(desc.parent, 0);
+                assert!(!desc.rgba.is_null() && desc.width == 128 && desc.height == 128);
+                unsafe { *id = 100 };
+            } else {
+                assert_eq!(desc.parent, 100);
+                unsafe { *id = 101 + name.bytes().last().unwrap() as u32 };
+            }
+            OK
+        }
+        unsafe extern "C" fn style(_: *mut c_void, desc: *const MapStyleDesc, id: *mut u32) -> i32 {
+            let desc = unsafe { &*desc };
+            assert_eq!(desc.size as usize, size_of::<MapStyleDesc>());
+            assert_eq!(desc.flags, 8);
+            assert!(desc.parent != 0);
+            assert!(desc.category > 100 && desc.sprite != 0);
+            unsafe { *id = 900 + desc.sprite + (desc.parent & 0xff) };
+            OK
+        }
+        let api = GameUi { size: size_of::<GameUi>() as u32, ctx: 1usize as *mut c_void, map_row_add: Some(row), map_style_add: Some(style), ..GameUi::default() };
+        let mut rows = MapRows::default();
+        assert_eq!(rows.register(&api, MapCategory::Homes, 42, 0xfa79_d23f), Some(1005));
+        assert_eq!(rows.register(&api, MapCategory::Homes, 42, 0xfa79_d23f), Some(1005));
+        assert_eq!(rows.register(&api, MapCategory::Garages, 43, 0xe87f_c040), Some(1007));
+        assert_eq!(rows.register(&api, MapCategory::Garages, 43, 0x493f_e1fe), Some(1197));
+        assert_eq!(rows.root, Some(100));
+        assert_eq!(rows.styles.len(), 3);
+    }
+
     const ID: u32 = 0x4c41_5003;
     const KEA_ID: u32 = ID + 1;
     const KEA_PICTURE: u64 = 0x3456_789a_bcde_f099;
@@ -756,7 +890,9 @@ mod tests {
         assert_eq!(offset_of!(GameUi, picture_release), 296);
         assert_eq!(offset_of!(GameUi, is_open), 336);
         assert_eq!(offset_of!(GameUi, poll), 384);
-        assert_eq!(offset_of!(GameUi, mission_flag_get_through_messages), 392);
+        assert_eq!(offset_of!(GameUi, mission_flag_get_through_phone_call_state), 392);
+        assert_eq!(offset_of!(GameUi, map_style_add), 512);
+        assert_eq!(offset_of!(GameUi, map_row_add), 544);
         assert_eq!(offset_of!(GameUi, picture_rgba), 592);
         assert_eq!(offset_of!(GameUi, after_rgba_through_text_clear), 600);
         assert_eq!(offset_of!(GameUi, phone_screen_state), 632);

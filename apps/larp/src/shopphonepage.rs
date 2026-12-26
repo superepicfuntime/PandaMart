@@ -20,6 +20,11 @@ use larp_hle::settings::shop::{self as menu, Screen};
 
 #[path = "visephone.rs"]
 mod visephone;
+pub(crate) use visephone::MapCategory;
+
+pub(crate) fn map_style(category: MapCategory, sprite: u32, parent: u32) -> Option<u32> {
+    visephone::map_style(category, sprite, parent)
+}
 
 const OPEN_SCREEN: Addr = vise::DATABINDING::_REGISTER_OBJECT;
 const CLOSE_VIEW: Addr = vise::DATABINDING::_DATABINDING_UNREGISTER_OBJECT;
@@ -276,18 +281,20 @@ pub(crate) fn install_shared(image: usize) {
         text: image + phonegrid::CREATE_TEXT,
         peek: image + shop::PHONE_PEEK_AT,
     };
-    if [calls.open, calls.close, calls.clear, calls.text, calls.peek].contains(&0)
-        || !phonegrid::prepare(image, true) || SHARED.set(calls).is_err()
-    {
+    if [calls.open, calls.close, calls.clear, calls.text, calls.peek].contains(&0) || SHARED.set(calls).is_err() {
         tracing::warn!("phone grid: observer unavailable on this build, trying the VISE phone API alone");
         visephone::enable(false);
         return;
+    }
+    let grid = phonegrid::prepare(image, true);
+    if !grid {
+        tracing::warn!("phone grid: legacy tile helpers unavailable; VISE owns the tiles, keeping the shared screen observer");
     }
     // SAFETY: before gameplay, on the verified build. This observer uses
     // the same context and handler ABI as shoprooms' existing observer.
     match unsafe { shoprooms::observe_scripts(image, phone_event as *const () as usize) } {
         Ok(()) => {
-            phonegrid::enable_shared();
+            if grid { phonegrid::enable_shared(); }
             visephone::enable(true);
         }
         Err(e) => {

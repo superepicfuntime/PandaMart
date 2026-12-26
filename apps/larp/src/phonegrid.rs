@@ -138,14 +138,14 @@ pub(crate) fn install(image: usize) {
     install_direct(image);
 }
 
-/// The functions that do not start as this build's do. The lock is only
-/// called, so it may start with another module's hook; the first two are
-/// detoured here, and the rest tell the build.
+/// The functions that do not start as this build's do. The lock and, in
+/// shared mode, the field notifier are only called; VISE may hook either.
+/// The first two handlers are VISE's in shared mode.
 fn differing(image: usize, shared: bool) -> Vec<String> {
     PROLOGUES
         .iter()
         .skip(if shared { 2 } else { 0 })
-        .filter(|(rva, bytes)| !if *rva == LOCK { crate::titlecode::callable(image, *rva, bytes) } else { crate::titlecode::original(image + *rva, bytes) })
+        .filter(|(rva, bytes)| !if *rva == LOCK || (shared && *rva == FIELD_NOTIFY) { crate::titlecode::callable(image, *rva, bytes) } else { crate::titlecode::original(image + *rva, bytes) })
         .map(|(rva, _)| format!("{rva:#x}"))
         .collect()
 }
@@ -163,8 +163,8 @@ fn a_hook_is_taken_on_the_lock_and_refused_on_every_other_function() {
         t.hook(rva.key(), bytes, 5, hook as *const () as usize);
         let bad = if rva == LOCK { vec![] } else { vec![format!("{rva:#x}")] };
         assert_eq!(differing(t.0, false), bad);
-        // In shared mode the two detoured handlers are VISE's and not checked.
-        assert_eq!(differing(t.0, true), if i < 2 { vec![] } else { bad });
+        // VISE owns the two handlers and may also hook its field notifier.
+        assert_eq!(differing(t.0, true), if i < 2 || rva == FIELD_NOTIFY { vec![] } else { bad });
         t.put(rva.key(), bytes);
     }
 }
