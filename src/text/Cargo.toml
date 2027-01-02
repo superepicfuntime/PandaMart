@@ -1,0 +1,16 @@
+[package]
+name = "pandamart-text"
+description = "PandaMart English text, plural forms, dollar formatting and line wrapping."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+
+[lints]
+workspace = true

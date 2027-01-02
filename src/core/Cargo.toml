@@ -1,0 +1,18 @@
+[package]
+name = "larp-core"
+description = "PandaMart's shared configuration, settings and data-path guard."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

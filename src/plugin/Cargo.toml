@@ -1,0 +1,38 @@
+[package]
+name = "phonemod"
+description = "Windows VISE plugin for PandaMart and Pandakea phone apps."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+larp-core.workspace = true
+pandamart-text.workspace = true
+modsig = { path = "../modsig" }
+# The mod's shared files call these names; the DLL gives its own.
+larp_hle = { path = "../host/hle", package = "phonemod-hle" }
+larp_loader = { path = "../host/loader", package = "phonemod-loader" }
+larp_gpu = { path = "../host/gpu", package = "phonemod-gpu" }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zlib-rs.workspace = true
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemServices",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_Memory"] }
+
+[lints]
+workspace = true

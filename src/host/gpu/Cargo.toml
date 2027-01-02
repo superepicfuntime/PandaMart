@@ -1,0 +1,20 @@
+[package]
+name = "phonemod-gpu"
+description = "PandaMart phone-page data, artwork, and offer timing for the VISE shell."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+windows = { workspace = true, features = ["Win32_Graphics_Gdi"] }
+pandamart-text.workspace = true
+tracing.workspace = true
+zlib-rs.workspace = true
+
+[lints]
+workspace = true

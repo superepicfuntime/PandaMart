@@ -1,6 +1,11 @@
 name: Windows checks
 
 on:
+  push:
+    paths-ignore:
+      - '**/*.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/assets/**'
   pull_request:
     paths-ignore:
       - '**/*.md'
@@ -12,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: windows-checks-${{ github.event.pull_request.number || github.ref }}
+  group: windows-checks-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -26,14 +31,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check packaging with temporary release files
-        run: .\scripts\tests\build-release.ps1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Check issue attachment handling offline
-        run: node --test scripts/tests/issue-logs.test.mjs
-      - name: Install pnpm
-        run: npm install --global pnpm@11.21.0
-      - name: Check runtime and launcher
-        run: .\scripts\check.ps1
+      - name: Check PandaMart plugin staging offline
+        run: .\scripts\tests\build-pandamart.ps1
+      - name: Check Python catalog and release tooling
+        run: python -m unittest discover -s scripts/tests -p "test_*.py"
+      - name: Check Windows plugin and native map
+        run: |
+          cargo test --locked -p phonemod --lib vise --target x86_64-pc-windows-msvc
+          cargo test --locked -p phonemod --lib shopmap::tests --target x86_64-pc-windows-msvc
+          cargo test --locked -p modsig --lib --target x86_64-pc-windows-msvc
+      - name: Build Windows plugin
+        run: cargo build --locked --release -p phonemod --target x86_64-pc-windows-msvc

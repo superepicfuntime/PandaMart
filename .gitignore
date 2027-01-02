@@ -1,12 +1,11 @@
 /target/
-/pengvin/target/
 /dist/
+/release/
+/.pandamart-release-*.part/
 /Run-Bench.ps1
 node_modules/
-/apps/launcher/src-tauri/target/
-/apps/launcher/dist/
-/launcher/src-tauri/target/
-/launcher/dist/
+__pycache__/
+*.pyc
 
 *.log
 *.part

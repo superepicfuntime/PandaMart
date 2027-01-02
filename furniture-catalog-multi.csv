@@ -1,0 +1,663 @@
+﻿kind_id,name,model,current_department,current_merged_department,current_category,default_price,config_key,slots,proposed_category,proposed_department,proposed_additional_placements
+0,Sofa,prop_am_sofa_01a_3s,Seating,Seating,Living & seating,899,furniture_sofa,1,Living & Seating,Sofas & Loveseats,
+1,Yacht sofa,mint_yacht_seat_01a,Seating,Seating,Living & seating,3499,furniture_yacht_sofa,1,Living & Seating,Sofas & Loveseats,
+2,Wooden chair,prop_am_chair_wood_01a,Seating,Seating,Living & seating,79,furniture_wooden_chair,1,Living & Seating,Chairs & Stools,Kitchen & Dining > Dining Chairs & Stools
+3,Coffee table,prop_am_table_coffee_01a,Tables,Tables,Kitchen & dining,179,furniture_coffee_table,1,Living & Seating,Coffee & Side Tables,
+4,Narrow table,mint_yacht_coffee_table_01d,Tables,Tables,Kitchen & dining,129,furniture_narrow_table,1,Living & Seating,Coffee & Side Tables,
+5,Square table,mint_yacht_coffee_table_01c,Tables,Tables,Kitchen & dining,249,furniture_round_table,1,Living & Seating,Coffee & Side Tables,
+6,Side table,prop_am_table_side_02a,Tables,Tables,Kitchen & dining,49,furniture_side_table,1,Living & Seating,Coffee & Side Tables,
+7,Night light set,prop_am_table_side_02a,Lighting & TV,Lighting & TV,Decor & lighting,99,furniture_bedside_lamp,2,Decor & Lighting,Table & Accent Lamps,Living & Seating > Coffee & Side Tables | Bedroom & Bathroom > Nightstands & Vanities
+8,Floor lamp,prop_am_light_floor_lamp_03a,Lighting & TV,Lighting & TV,Decor & lighting,89,furniture_floor_lamp,1,Decor & Lighting,Floor & Standing Lamps,
+9,TV and stand,prop_am_tv_stand_01a,Lighting & TV,Lighting & TV,Decor & lighting,1299,furniture_tv_and_stand,2,Entertainment & Hobbies,TV & Audio,
+10,Large planter,veg_pot_plantmix_lrg_01,Plants,Plants,Outdoor & garden,299,furniture_large_planter,1,Outdoor & Garden,Plants & Flowers,Outdoor & Garden > Garden Tools & Care
+11,Snake plant,veg_pot_snakeplant_int_02,Plants,Plants,Outdoor & garden,125,furniture_snake_plant,1,Outdoor & Garden,Plants & Flowers,
+12,King bed,prop_am_bed_king_02a,Bedroom,Bedroom,Bedroom & bathroom,1499,furniture_king_bed,1,Bedroom & Bathroom,Beds & Cribs,
+13,Double bed,prop_am_bed_double_02a,Bedroom,Bedroom,Bedroom & bathroom,699,furniture_double_bed,1,Bedroom & Bathroom,Beds & Cribs,
+14,Wardrobe,prop_am_wardrobe_01a,Bedroom,Bedroom,Bedroom & bathroom,599,furniture_wardrobe,1,Bedroom & Bathroom,Dressers & Wardrobes,Storage & Utility > Entryway & Clothing Storage
+15,Drawers,prop_am_drawers_unit_01b,Bedroom,Bedroom,Bedroom & bathroom,199,furniture_drawers,1,Bedroom & Bathroom,Dressers & Wardrobes,Storage & Utility > General Storage & Utility
+16,Striped rug,mint_rug_03b,Rugs,Rugs,Decor & lighting,249,furniture_striped_rug,1,Decor & Lighting,Rugs & Mats,
+17,Round rug,mint_rug_19a,Rugs,Rugs,Decor & lighting,79,furniture_square_rug,1,Decor & Lighting,Rugs & Mats,
+18,Sunbed,mint_yacht_sunbed_01a,Outdoor,Outdoor,Kitchen & dining,349,furniture_sunbed,1,Outdoor & Garden,Patio & Pool Furniture,
+19,Hot tub,prefab_am_garden_hottub_01a,Outdoor,Outdoor,Kitchen & dining,8999,furniture_hot_tub,1,Outdoor & Garden,Patio & Pool Furniture,Bedroom & Bathroom > Bathroom Fixtures & Accessories
+20,Club armchair,prop_am_chair_arm_01a,Chairs,Chairs,Living & seating,349,furniture_club_armchair,1,Living & Seating,Armchairs & Lounge Chairs,
+21,Wicker chair,prop_am_chair_wicker_02a,Chairs,Chairs,Living & seating,129,furniture_wicker_chair,1,Living & Seating,Chairs & Stools,Outdoor & Garden > Patio & Pool Furniture
+22,Lyre chair,prop_am_chair_wood_20a,Chairs,Chairs,Living & seating,59,furniture_slat_chair,1,Living & Seating,Chairs & Stools,Kitchen & Dining > Dining Chairs & Stools
+23,Steel chair,prop_am_chair_metal_07a,Chairs,Chairs,Living & seating,69,furniture_steel_chair,1,Living & Seating,Chairs & Stools,Kitchen & Dining > Dining Chairs & Stools
+24,Rocking chair,prop_am_chair_rocking_01a,Chairs,Chairs,Living & seating,199,furniture_rocking_chair,1,Living & Seating,Chairs & Stools,Outdoor & Garden > Patio & Pool Furniture
+25,Leather chair,prop_am_chair_leather_01a,Chairs,Chairs,Living & seating,499,furniture_leather_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+26,Gaming chair,prop_am_chair_gaming_01a,Chairs,Chairs,Living & seating,249,furniture_gaming_chair,1,Entertainment & Hobbies,Games & Arcades,Office & Studio > Office Chairs & Seating
+27,Woven stool,prop_am_chair_stool_39a,Chairs,Chairs,Living & seating,89,furniture_bar_stool,1,Living & Seating,Chairs & Stools,Kitchen & Dining > Dining Chairs & Stools
+28,Loveseat,prop_am_sofa_01a_2s,Lounge,Lounge,Living & seating,649,furniture_loveseat,1,Living & Seating,Sofas & Loveseats,
+29,Deep sofa,prop_am_sofa_02a_3s,Lounge,Lounge,Living & seating,1099,furniture_deep_sofa,1,Living & Seating,Sofas & Loveseats,
+30,Modern sofa,prop_am_sofa_modern_01a,Lounge,Lounge,Living & seating,1299,furniture_modern_sofa,1,Living & Seating,Sofas & Loveseats,
+31,Reading seat,prop_am_sofa_03a_1s,Lounge,Lounge,Living & seating,399,furniture_reading_seat,1,Living & Seating,Armchairs & Lounge Chairs,
+32,Petal ottoman,mint_footstool_01a,Lounge,Lounge,Living & seating,79,furniture_footstool,1,Living & Seating,Benches & Ottomans,
+33,Hall bench,prop_am_bench_int_01a,Lounge,Lounge,Living & seating,179,furniture_hall_bench,1,Living & Seating,Benches & Ottomans,
+34,Wooden bench,prop_am_bench_wood_01a,Lounge,Lounge,Living & seating,149,furniture_wooden_bench,1,Living & Seating,Benches & Ottomans,
+35,Folding chair,prop_am_chair_fold_01a,Lounge,Lounge,Living & seating,29,furniture_folding_chair,1,Living & Seating,Chairs & Stools,Kitchen & Dining > Dining Chairs & Stools
+36,Linen table,prop_am_table_dining_01a,Dining,Dining,Kitchen & dining,399,furniture_dining_table,1,Kitchen & Dining,Dining Tables & Sets,
+37,Bistro table,prop_am_table_dining_02a,Dining,Dining,Kitchen & dining,549,furniture_family_table,1,Kitchen & Dining,Dining Tables & Sets,
+38,Gilded console,prop_am_table_console_louisxv_01a,Dining,Dining,Kitchen & dining,749,furniture_louis_console,1,Living & Seating,Console & Entry Tables,
+39,Cafe table,prop_am_table_wood_cafe_01a,Dining,Dining,Kitchen & dining,149,furniture_cafe_table,1,Kitchen & Dining,Dining Tables & Sets,
+40,Carved table,prop_am_table_ornate_01a,Dining,Dining,Kitchen & dining,899,furniture_carved_table,1,Kitchen & Dining,Dining Tables & Sets,
+41,Glass table,prop_am_table_glass_01a,Dining,Dining,Kitchen & dining,349,furniture_glass_table,1,Kitchen & Dining,Dining Tables & Sets,
+42,Round side table,prop_am_table_side_small_07a,Dining,Dining,Kitchen & dining,39,furniture_petite_table,1,Living & Seating,Coffee & Side Tables,
+43,Low table,prop_am_table_coffee_19a,Dining,Dining,Kitchen & dining,159,furniture_low_table,1,Living & Seating,Coffee & Side Tables,
+44,Writing desk,prop_am_desk_wood_01a,Study,Study,Office & studio,199,furniture_writing_desk,1,Office & Studio,Desks & Worktables,
+45,Metal desk,prop_am_desk_metal_01a,Study,Study,Office & studio,229,furniture_metal_desk,1,Office & Studio,Desks & Worktables,
+46,Corner desk,prop_am_desk_office_01a,Study,Study,Office & studio,329,furniture_office_desk,1,Office & Studio,Desks & Worktables,
+47,Office chair,prop_am_chair_office_01a,Study,Study,Office & studio,129,furniture_office_chair,1,Office & Studio,Office Chairs & Seating,
+48,Executive chair,prop_am_chair_manager_01a,Study,Study,Office & studio,349,furniture_executive_chair,1,Office & Studio,Office Chairs & Seating,
+49,Office cart,prop_am_cabinet_office_09b,Study,Study,Office & studio,249,furniture_office_cabinet,1,Office & Studio,Office Storage & Supplies,Storage & Utility > General Storage & Utility
+50,Filing cabinet,prop_am_cabinet_filing_01a,Study,Study,Office & studio,149,furniture_filing_cabinet,1,Office & Studio,Office Storage & Supplies,Storage & Utility > General Storage & Utility
+51,Paper basket,prop_am_bin_paper_04a,Study,Study,Office & studio,9,furniture_paper_basket,1,Office & Studio,Office Storage & Supplies,Storage & Utility > Bins & Baskets
+52,Bookcase,prop_am_shelf_book_01a,Storage,Storage,Bedroom & bathroom,149,furniture_bookcase,1,Storage & Utility,General Storage & Utility,Office & Studio > Books & Reading Accessories
+53,Cube shelves,mint_shelf_cubes_01a,Storage,Storage,Bedroom & bathroom,179,furniture_cube_shelves,1,Storage & Utility,General Storage & Utility,Decor & Lighting > Display & Collectibles
+54,Bamboo shelves,prop_am_shelf_bamboo_01a,Storage,Storage,Bedroom & bathroom,139,furniture_bamboo_shelves,1,Storage & Utility,General Storage & Utility,Decor & Lighting > Display & Collectibles
+55,Metal shelves,prop_am_shelf_metal_01a,Storage,Storage,Bedroom & bathroom,119,furniture_metal_shelves,1,Storage & Utility,General Storage & Utility,Storage & Utility > Workshop & Tools
+56,Storage rack,prop_am_shelf_storage_01a,Storage,Storage,Bedroom & bathroom,169,furniture_storage_rack,1,Storage & Utility,General Storage & Utility,Storage & Utility > Workshop & Tools
+57,Oak shelves,prop_am_shelf_wood_02a,Storage,Storage,Bedroom & bathroom,329,furniture_oak_shelves,1,Storage & Utility,General Storage & Utility,Decor & Lighting > Display & Collectibles
+58,Drinks cabinet,prop_am_cabinet_drinks_01a,Storage,Storage,Bedroom & bathroom,549,furniture_drinks_cabinet,1,Kitchen & Dining,Home Bar & Drinks,Storage & Utility > General Storage & Utility
+59,Display case,prop_am_cabinet_display_01a,Storage,Storage,Bedroom & bathroom,399,furniture_display_case,1,Decor & Lighting,Display & Collectibles,Storage & Utility > General Storage & Utility
+60,Twin bed,prop_am_bed_twin_02a,Beds & dressers,Beds & dressers,Bedroom & bathroom,399,furniture_twin_bed,1,Bedroom & Bathroom,Beds & Cribs,
+61,Low queen bed,prop_am_bed_queen_01a,Beds & dressers,Beds & dressers,Bedroom & bathroom,799,furniture_low_queen_bed,1,Bedroom & Bathroom,Beds & Cribs,
+62,Queen bed,prop_am_bed_queen_02a,Beds & dressers,Beds & dressers,Bedroom & bathroom,999,furniture_queen_bed,1,Bedroom & Bathroom,Beds & Cribs,
+63,Folding bed,prop_am_bed_fold_01a,Beds & dressers,Beds & dressers,Bedroom & bathroom,189,furniture_folding_bed,1,Bedroom & Bathroom,Beds & Cribs,
+64,Crib,prop_am_bed_crib_01a,Beds & dressers,Beds & dressers,Bedroom & bathroom,249,furniture_crib,1,Bedroom & Bathroom,Beds & Cribs,Entertainment & Hobbies > Kids & Toys
+65,Nightstand,prop_am_drawers_unit_01a,Beds & dressers,Beds & dressers,Bedroom & bathroom,329,furniture_chest_of_drawers,1,Bedroom & Bathroom,Nightstands & Vanities,Living & Seating > Coffee & Side Tables
+66,Vanity table,prop_am_table_dressing_01a,Beds & dressers,Beds & dressers,Bedroom & bathroom,399,furniture_vanity_table,1,Bedroom & Bathroom,Nightstands & Vanities,Bedroom & Bathroom > Salon & Spa Equipment
+67,Coat stand,prop_am_coatrack_01a,Beds & dressers,Beds & dressers,Bedroom & bathroom,69,furniture_coat_stand,1,Storage & Utility,Entryway & Clothing Storage,Bedroom & Bathroom > Bedroom Accessories
+68,Refrigerator,prop_am_fridge_01a,Kitchen,Kitchen,Kitchen & dining,999,furniture_refrigerator,1,Kitchen & Dining,Kitchen Appliances,
+69,Mini fridge,prop_am_fridge_half_01a,Kitchen,Kitchen,Kitchen & dining,219,furniture_mini_fridge,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Home Bar & Drinks
+70,Chest freezer,prop_am_fridge_chest_01a,Kitchen,Kitchen,Kitchen & dining,449,furniture_chest_freezer,1,Kitchen & Dining,Kitchen Appliances,
+71,Kitchen range,prop_am_cooker_01a,Kitchen,Kitchen,Kitchen & dining,899,furniture_kitchen_range,1,Kitchen & Dining,Kitchen Appliances,
+72,Portable stovetop,prop_am_stove_electric_01a,Kitchen,Kitchen,Kitchen & dining,699,furniture_electric_stove,1,Kitchen & Dining,Kitchen Appliances,
+73,Microwave,prop_am_microwave_01a,Kitchen,Kitchen,Kitchen & dining,129,furniture_microwave,1,Kitchen & Dining,Kitchen Appliances,
+74,Toaster,prop_am_toaster_01a,Kitchen,Kitchen,Kitchen & dining,39,furniture_toaster,1,Kitchen & Dining,Kitchen Appliances,
+75,Coffee maker,prop_am_coffee_machine_01a,Kitchen,Kitchen,Kitchen & dining,149,furniture_coffee_maker,1,Kitchen & Dining,Coffee & Tea,Kitchen & Dining > Kitchen Appliances
+76,Clothes dryer,prop_am_dryer_01a,Utility,Utility,Office & studio,649,furniture_clothes_dryer,1,Storage & Utility,Laundry & Cleaning,
+77,Washing machine,prop_am_washing_machine_01a,Utility,Utility,Office & studio,749,furniture_washing_machine,1,Storage & Utility,Laundry & Cleaning,
+78,Indoor bin,prop_am_bin_int_01a,Utility,Utility,Office & studio,29,furniture_indoor_bin,1,Storage & Utility,Bins & Baskets,
+79,Recycling bin,prop_am_bin_recycle_01a,Utility,Utility,Office & studio,69,furniture_recycling_bin,1,Storage & Utility,Bins & Baskets,
+80,Vacuum cleaner,prop_am_vacuum_01a,Utility,Utility,Office & studio,169,furniture_vacuum_cleaner,1,Storage & Utility,Laundry & Cleaning,Storage & Utility > Workshop & Tools
+81,Tower fan,prop_am_fan_tower_01a,Utility,Utility,Office & studio,99,furniture_tower_fan,1,Storage & Utility,Heating & Cooling,
+82,Pedestal fan,prop_am_fan_stand_01a,Utility,Utility,Office & studio,59,furniture_pedestal_fan,1,Storage & Utility,Heating & Cooling,
+83,Floor fan,prop_am_fan_floor_01a,Utility,Utility,Office & studio,49,furniture_floor_fan,1,Storage & Utility,Heating & Cooling,Storage & Utility > Workshop & Tools
+84,Hi-fi speaker,prop_am_speaker_04a,Music & games,Music room,Living & seating,349,furniture_hi_fi_speaker,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+85,Speaker dock,prop_am_speaker_dock_01a,Music & games,Music room,Living & seating,99,furniture_speaker_dock,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+86,Record player,prop_am_turntable_01a,Music & games,Music room,Living & seating,249,furniture_record_player,1,Entertainment & Hobbies,Music & Instruments,Entertainment & Hobbies > TV & Audio
+87,Boombox,prop_am_stereo_01a,Music & games,Music room,Living & seating,299,furniture_stereo,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+88,Guitar amp,prop_am_guitar_amp_01a,Music & games,Music room,Living & seating,449,furniture_guitar_amp,1,Entertainment & Hobbies,Music & Instruments,
+89,Jukebox,prop_am_jukebox_01a,Music & games,Music room,Living & seating,2999,furniture_jukebox,1,Entertainment & Hobbies,Music & Instruments,
+90,Arcade cabinet,prop_am_arcade_game_01a,Music & games,Music room,Living & seating,1799,furniture_arcade_cabinet,1,Entertainment & Hobbies,Games & Arcades,
+91,Ping pong table,prop_am_table_tennis_01a,Music & games,Music room,Living & seating,549,furniture_ping_pong_table,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Fitness & Sports
+92,Barbecue,prop_am_bbq_01a,Garden,Garden,Outdoor & garden,499,furniture_barbecue,1,Outdoor & Garden,Grills & Outdoor Cooking,Kitchen & Dining > Kitchen Appliances
+93,Smoker,prop_am_bbq_smoker_01a,Garden,Garden,Outdoor & garden,849,furniture_smoker,1,Outdoor & Garden,Grills & Outdoor Cooking,Kitchen & Dining > Kitchen Appliances
+94,Garden bench,prop_am_bench_garden_01a,Garden,Garden,Outdoor & garden,249,furniture_garden_bench,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Benches & Ottomans
+95,Picnic table,prop_am_table_picnic_01a,Garden,Garden,Outdoor & garden,349,furniture_picnic_table,1,Outdoor & Garden,Outdoor Tables,Kitchen & Dining > Dining Tables & Sets
+96,Wicker table,prop_am_table_wicker_01a,Garden,Garden,Outdoor & garden,199,furniture_wicker_table,1,Outdoor & Garden,Outdoor Tables,
+97,Camping chair,prop_am_chair_camping_01a,Garden,Garden,Outdoor & garden,49,furniture_camping_chair,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Chairs & Stools
+98,Lawn flamingo,prop_am_garden_ornament_flamingo_01a,Garden,Garden,Outdoor & garden,19,furniture_lawn_flamingo,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+99,Garden fountain,prop_am_garden_fountain_01a,Garden,Garden,Outdoor & garden,1499,furniture_garden_fountain,1,Outdoor & Garden,Garden Decor & Water Features,
+100,Slatted lamp,prop_am_light_floor_lamp_01a,Decor,Decor,Decor & lighting,39,furniture_paper_lamp,1,Decor & Lighting,Floor & Standing Lamps,
+101,Globe lamp,prop_am_light_globe_lamp_01b,Decor,Decor,Decor & lighting,49,furniture_globe_lamp,1,Decor & Lighting,Table & Accent Lamps,
+102,Table lamp,prop_am_light_table_02a,Decor,Decor,Decor & lighting,59,furniture_table_lamp,1,Decor & Lighting,Table & Accent Lamps,
+103,Ribbed vase,prop_am_vase_01a,Decor,Decor,Decor & lighting,29,furniture_glass_vase,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Plants & Flowers
+104,Bamboo vase,prop_am_vase_bamboo_01a,Decor,Decor,Decor & lighting,49,furniture_bamboo_vase,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Plants & Flowers
+105,Book stack,prop_am_book_art_stack_01a,Decor,Decor,Decor & lighting,19,furniture_book_stack,1,Office & Studio,Books & Reading Accessories,Decor & Lighting > Decorative Accents & Sculptures
+106,Fruit bowl,prop_am_con_bowl_fruit_01a,Decor,Decor,Decor & lighting,25,furniture_fruit_bowl,1,Kitchen & Dining,Tableware & Serving,Decor & Lighting > Decorative Accents & Sculptures
+107,Flower bouquet,veg_pot_bouquet_int_15,Decor,Decor,Decor & lighting,39,furniture_flower_bouquet,1,Outdoor & Garden,Plants & Flowers,Decor & Lighting > Decorative Accents & Sculptures
+108,Studio drum kit,prop_am_drum_kit_01a,Club room,Club room,Living & seating,899,furniture_studio_drum_kit,1,Entertainment & Hobbies,Music & Instruments,Office & Studio > Art & Studio Equipment
+109,DJ booth,prop_am_dj_desk_01a,Club room,Club room,Living & seating,1499,furniture_dj_booth,1,Entertainment & Hobbies,Music & Instruments,Office & Studio > Art & Studio Equipment
+110,Hunting arcade,prop_am_arcade_game_hunting_01a,Club room,Club room,Living & seating,1299,furniture_hunting_arcade,1,Entertainment & Hobbies,Games & Arcades,
+111,Checkers table,prop_am_table_checkers_01a,Club room,Club room,Living & seating,189,furniture_checkers_table,1,Entertainment & Hobbies,Games & Arcades,
+112,Conga drum,prop_am_drum_conga_01a,Club room,Club room,Living & seating,249,furniture_conga_drum,1,Entertainment & Hobbies,Music & Instruments,
+113,Tabletop arcade,prop_am_desktop_arcade_01a,Club room,Club room,Living & seating,149,furniture_tabletop_arcade,1,Entertainment & Hobbies,Games & Arcades,
+114,Tour amplifier,prop_am_guitar_amp_02a,Club room,Club room,Living & seating,349,furniture_tour_amplifier,1,Entertainment & Hobbies,Music & Instruments,
+115,Bamboo sofa,prop_am_sofa_bamboo_01a_3s,Relax,Relax,Decor & lighting,999,furniture_bamboo_sofa,1,Living & Seating,Sofas & Loveseats,Outdoor & Garden > Patio & Pool Furniture
+116,Rattan loveseat,prop_am_sofa_ratan_01a_2s,Relax,Relax,Decor & lighting,599,furniture_rattan_loveseat,1,Living & Seating,Sofas & Loveseats,Outdoor & Garden > Patio & Pool Furniture
+117,Harbor armchair,prop_am_chair_arm_04a,Relax,Relax,Decor & lighting,449,furniture_harbor_armchair,1,Living & Seating,Armchairs & Lounge Chairs,
+118,Lagoon armchair,prop_am_chair_arm_11a,Relax,Relax,Decor & lighting,499,furniture_lagoon_armchair,1,Living & Seating,Armchairs & Lounge Chairs,
+119,Bay armchair,prop_am_chair_arm_18a,Relax,Relax,Decor & lighting,399,furniture_bay_armchair,1,Living & Seating,Armchairs & Lounge Chairs,
+120,Club chair,prop_am_chair_club_01a,Relax,Relax,Decor & lighting,349,furniture_club_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+121,Four-seat sofa,prop_am_sofa_39a_4s,Relax,Relax,Decor & lighting,1699,furniture_four_seat_sofa,1,Living & Seating,Sofas & Loveseats,
+122,Sunset sofa,prop_am_sofa_34a_3s,Relax,Relax,Decor & lighting,1199,furniture_sunset_sofa,1,Living & Seating,Sofas & Loveseats,
+123,Palm lamp,prop_am_light_floor_palm_lamp_01a,Statement lights,Statement lights,Decor & lighting,169,furniture_palm_lamp,1,Decor & Lighting,Floor & Standing Lamps,
+124,Tower light,prop_am_light_floor_tower_01a,Statement lights,Statement lights,Decor & lighting,119,furniture_tower_light,1,Decor & Lighting,Floor & Standing Lamps,
+125,Uplighter,prop_am_light_floor_torchiere_02a,Statement lights,Statement lights,Decor & lighting,89,furniture_uplighter,1,Decor & Lighting,Floor & Standing Lamps,
+126,Lava lamp,prop_am_light_table_liquid_lamp_01a,Statement lights,Statement lights,Decor & lighting,39,furniture_lava_lamp,1,Decor & Lighting,Table & Accent Lamps,Decor & Lighting > Decorative Accents & Sculptures
+127,Banker lamp,prop_am_light_table_task_banker_01a,Statement lights,Statement lights,Decor & lighting,59,furniture_banker_lamp,1,Decor & Lighting,Table & Accent Lamps,Office & Studio > Desks & Worktables
+128,Salt lamp,prop_am_lamp_salt_01a,Statement lights,Statement lights,Decor & lighting,29,furniture_salt_lamp,1,Decor & Lighting,Table & Accent Lamps,
+129,Cube light,prop_am_light_table_cube_01a,Statement lights,Statement lights,Decor & lighting,39,furniture_cube_light,1,Decor & Lighting,Table & Accent Lamps,
+130,Deck chair,prop_am_chair_deck_01a,Patio,Patio,Kitchen & dining,129,furniture_deck_chair,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Chairs & Stools
+131,Patio chair,prop_am_chair_metalpatio_01a,Patio,Patio,Kitchen & dining,89,furniture_patio_chair,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Chairs & Stools
+132,Patio table,prop_am_table_metalpatio_01a,Patio,Patio,Kitchen & dining,179,furniture_patio_table,1,Outdoor & Garden,Outdoor Tables,Kitchen & Dining > Dining Tables & Sets
+133,Orchard table,prop_am_table_garden_03a,Patio,Patio,Kitchen & dining,249,furniture_orchard_table,1,Outdoor & Garden,Outdoor Tables,Kitchen & Dining > Dining Tables & Sets
+134,Barrel table,prop_am_table_barrel_01a,Patio,Patio,Kitchen & dining,179,furniture_barrel_table,1,Outdoor & Garden,Outdoor Tables,Kitchen & Dining > Home Bar & Drinks
+135,Courtyard bench,prop_am_bench_garden_02a,Patio,Patio,Kitchen & dining,269,furniture_courtyard_bench,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Benches & Ottomans
+136,Boardwalk bench,prop_am_bench_wood_03a,Patio,Patio,Kitchen & dining,219,furniture_boardwalk_bench,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Benches & Ottomans
+137,Canvas chair,prop_am_chair_canvas_01a,Patio,Patio,Kitchen & dining,69,furniture_canvas_chair,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Chairs & Stools
+138,River table,prop_am_table_river_01a,Entry hall,Entry hall,Bedroom & bathroom,549,furniture_river_table,1,Kitchen & Dining,Dining Tables & Sets,
+139,Cocktail table,prop_am_table_cocktail_01a,Entry hall,Entry hall,Bedroom & bathroom,159,furniture_cocktail_table,1,Kitchen & Dining,Home Bar & Drinks,Kitchen & Dining > Dining Tables & Sets
+140,Hall console,prop_am_table_console_04a,Entry hall,Entry hall,Bedroom & bathroom,249,furniture_hall_console,1,Living & Seating,Console & Entry Tables,Storage & Utility > Entryway & Clothing Storage
+141,Library shelves,prop_am_shelf_book_res_01a,Entry hall,Entry hall,Bedroom & bathroom,299,furniture_library_shelves,1,Storage & Utility,General Storage & Utility,Office & Studio > Books & Reading Accessories
+142,Showcase,prop_am_cabinet_display_02a,Entry hall,Entry hall,Bedroom & bathroom,399,furniture_showcase,1,Decor & Lighting,Display & Collectibles,Storage & Utility > General Storage & Utility
+143,Drawer cabinet,prop_am_cabinet_drawers_01a,Entry hall,Entry hall,Bedroom & bathroom,189,furniture_drawer_cabinet,1,Storage & Utility,General Storage & Utility,Bedroom & Bathroom > Dressers & Wardrobes
+144,Bamboo rack,prop_am_shelf_bamboo_02a,Entry hall,Entry hall,Bedroom & bathroom,159,furniture_bamboo_rack,1,Storage & Utility,General Storage & Utility,
+145,Entry bench,prop_am_bench_int_04a,Entry hall,Entry hall,Bedroom & bathroom,229,furniture_entry_bench,1,Living & Seating,Benches & Ottomans,Storage & Utility > Entryway & Clothing Storage
+146,Starter desk,prop_am_desk_cheap_01a,Studio,Studio,Office & studio,89,furniture_starter_desk,1,Office & Studio,Desks & Worktables,
+147,Manager desk,prop_am_desk_office_07a,Studio,Studio,Office & studio,349,furniture_manager_desk,1,Office & Studio,Desks & Worktables,
+148,Drafting table,prop_am_table_drawing_01a,Studio,Studio,Office & studio,279,furniture_drafting_table,1,Office & Studio,Desks & Worktables,Office & Studio > Art & Studio Equipment
+149,Task chair,prop_am_chair_office_06a,Studio,Studio,Office & studio,149,furniture_task_chair,1,Office & Studio,Office Chairs & Seating,
+150,Conference chair,prop_am_chair_office_10a,Studio,Studio,Office & studio,229,furniture_conference_chair,1,Office & Studio,Office Chairs & Seating,
+151,Swing arm lamp,prop_am_light_table_task_swing_01a,Studio,Studio,Office & studio,49,furniture_swing_arm_lamp,1,Decor & Lighting,Table & Accent Lamps,Office & Studio > Desks & Worktables
+152,Archive cabinet,prop_am_cabinet_filing_04a,Studio,Studio,Office & studio,189,furniture_archive_cabinet,1,Office & Studio,Office Storage & Supplies,Storage & Utility > General Storage & Utility
+153,Water cooler,prop_am_watercooler_01a,Studio,Studio,Office & studio,179,furniture_water_cooler,1,Office & Studio,Computers & Office Equipment,Kitchen & Dining > Kitchen Appliances
+154,Parlor piano,prop_am_piano_01a,Music room,Music room,Living & seating,4999,furniture_parlor_piano,1,Entertainment & Hobbies,Music & Instruments,
+155,Piano bench,prop_am_piano_bench_01a,Music room,Music room,Living & seating,139,furniture_piano_bench,1,Entertainment & Hobbies,Music & Instruments,Living & Seating > Benches & Ottomans
+156,Electric keyboard,prop_am_piano_keyboard_01a,Music room,Music room,Living & seating,349,furniture_electric_keyboard,1,Entertainment & Hobbies,Music & Instruments,
+157,Microphone stand,prop_am_microphone_stand_01a,Music room,Music room,Living & seating,69,furniture_microphone_stand,1,Entertainment & Hobbies,Music & Instruments,Office & Studio > Art & Studio Equipment
+158,Stage speaker,prop_am_speaker_stage_01a,Music room,Music room,Living & seating,449,furniture_stage_speaker,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+159,Guitar case,prop_am_guitar_case_01a,Music room,Music room,Living & seating,119,furniture_guitar_case,1,Entertainment & Hobbies,Music & Instruments,
+160,Party speaker,prop_am_speaker_portable_01a,Music room,Music room,Living & seating,179,furniture_party_speaker,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+161,Mixing desk,prop_am_analoguemixer_01a,Music room,Music room,Living & seating,499,furniture_mixing_desk,1,Entertainment & Hobbies,Music & Instruments,Office & Studio > Art & Studio Equipment
+162,Pool table,prop_am_pool_table_01a,Rec room,Rec room,Living & seating,1899,furniture_pool_table,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Fitness & Sports
+163,Retro arcade,prop_am_arcade_game_faile_01a,Rec room,Rec room,Living & seating,1199,furniture_retro_arcade,1,Entertainment & Hobbies,Games & Arcades,
+164,Game console,prop_am_game_console_01a,Rec room,Rec room,Living & seating,499,furniture_game_console,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > TV & Audio
+165,Game controller,prop_am_game_controller_01a,Rec room,Rec room,Living & seating,59,furniture_game_controller,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > TV & Audio
+166,Chess set,prop_am_chess_01a,Rec room,Rec room,Living & seating,49,furniture_chess_set,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Kids & Toys
+167,Conspiracy game,prop_am_boardgame_conspiracy_01a,Rec room,Rec room,Living & seating,29,furniture_conspiracy_game,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Kids & Toys
+168,Movie projector,prop_am_projector_s_01a,Rec room,Rec room,Living & seating,389,furniture_movie_projector,1,Entertainment & Hobbies,TV & Audio,
+169,Table radio,prop_am_radio_01a,Rec room,Rec room,Living & seating,49,furniture_table_radio,1,Entertainment & Hobbies,TV & Audio,Bedroom & Bathroom > Bedroom Accessories
+170,Dog bed,prop_am_dog_bed_01a,Pet corner,Pet corner,Decor & lighting,59,furniture_dog_bed,1,Pets & Animals,Pet Beds & Housing,
+171,Pet bed,prop_am_bed_animal_m_01a,Pet corner,Pet corner,Decor & lighting,49,furniture_pet_bed,1,Pets & Animals,Pet Beds & Housing,
+172,Feeding tray,prop_am_dog_foodtray_01a,Pet corner,Pet corner,Decor & lighting,29,furniture_feeding_tray,1,Pets & Animals,Pet Feeding & Toys,
+173,Birdcage,prop_am_birdcage_01a,Pet corner,Pet corner,Decor & lighting,89,furniture_birdcage,1,Pets & Animals,Pet Beds & Housing,Decor & Lighting > Decorative Accents & Sculptures
+174,Tea kettle,prop_am_kettle_01a,Breakfast bar,Breakfast bar,Kitchen & dining,29,furniture_tea_kettle,1,Kitchen & Dining,Coffee & Tea,Kitchen & Dining > Cookware & Prep
+175,Cafe machine,prop_am_coffee_machine_03a,Breakfast bar,Breakfast bar,Kitchen & dining,189,furniture_cafe_machine,1,Kitchen & Dining,Coffee & Tea,Kitchen & Dining > Kitchen Appliances
+176,Blender,prop_am_blender_01a,Breakfast bar,Breakfast bar,Kitchen & dining,59,furniture_blender,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Cookware & Prep
+177,Sandwich press,prop_am_grill_sandwich_01a,Breakfast bar,Breakfast bar,Kitchen & dining,49,furniture_sandwich_press,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Cookware & Prep
+178,Convection oven,prop_am_oven_convection_01a,Breakfast bar,Breakfast bar,Kitchen & dining,199,furniture_convection_oven,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Cookware & Prep
+179,Bar fridge,prop_am_bar_fridge_01a,Breakfast bar,Breakfast bar,Kitchen & dining,429,furniture_bar_fridge,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Home Bar & Drinks
+180,Kitchen cabinet,prop_am_cabinet_kitchen_01a,Breakfast bar,Breakfast bar,Kitchen & dining,189,furniture_kitchen_cabinet,1,Kitchen & Dining,Kitchen Storage & Fixtures,
+181,Serving dome,prop_am_plate_cloche_01a,Breakfast bar,Breakfast bar,Kitchen & dining,39,furniture_serving_dome,1,Kitchen & Dining,Tableware & Serving,Kitchen & Dining > Vending & Commercial Equipment
+182,Drying rack,prop_am_clothes_horse_01a,Laundry room,Laundry room,Bedroom & bathroom,49,furniture_drying_rack,1,Storage & Utility,Laundry & Cleaning,
+183,Laundry cart,prop_am_laundry_cart_01a,Laundry room,Laundry room,Bedroom & bathroom,119,furniture_laundry_cart,1,Storage & Utility,Laundry & Cleaning,Storage & Utility > General Storage & Utility
+184,Laundry basket,prop_am_washing_basket_01a,Laundry room,Laundry room,Bedroom & bathroom,19,furniture_laundry_basket,1,Storage & Utility,Laundry & Cleaning,Storage & Utility > Bins & Baskets
+185,Plastic drawers,prop_am_drawer_plastic_01a,Laundry room,Laundry room,Bedroom & bathroom,39,furniture_plastic_drawers,1,Storage & Utility,General Storage & Utility,Bedroom & Bathroom > Dressers & Wardrobes
+186,Wet and dry vac,prop_am_vacuum_industrial_01a,Laundry room,Laundry room,Bedroom & bathroom,149,furniture_wet_and_dry_vac,1,Storage & Utility,Laundry & Cleaning,Storage & Utility > Workshop & Tools
+187,Portable AC,prop_am_aircon_portable_01a,Laundry room,Laundry room,Bedroom & bathroom,379,furniture_portable_ac,1,Storage & Utility,Heating & Cooling,
+188,Desk fan,prop_am_fan_desk_02a,Laundry room,Laundry room,Bedroom & bathroom,29,furniture_desk_fan,1,Storage & Utility,Heating & Cooling,Office & Studio > Computers & Office Equipment
+189,Wood workbench,prop_am_workbench_wood_01a,Workshop,Workshop,Office & studio,349,furniture_wood_workbench,1,Storage & Utility,Workshop & Tools,Office & Studio > Desks & Worktables
+190,Steel workbench,prop_am_workbench_metal_01a,Workshop,Workshop,Office & studio,429,furniture_steel_workbench,1,Storage & Utility,Workshop & Tools,Office & Studio > Desks & Worktables
+191,Tool cabinet,prop_am_tool_cabinet_01a,Workshop,Workshop,Office & studio,389,furniture_tool_cabinet,1,Storage & Utility,Workshop & Tools,Storage & Utility > General Storage & Utility
+192,Tool chest,prop_am_tool_topchest_01a,Workshop,Workshop,Office & studio,179,furniture_tool_chest,1,Storage & Utility,Workshop & Tools,Storage & Utility > General Storage & Utility
+193,Tool cart,prop_am_tool_trolley_01a,Workshop,Workshop,Office & studio,149,furniture_tool_cart,1,Storage & Utility,Workshop & Tools,Storage & Utility > General Storage & Utility
+194,Bench grinder,prop_am_tool_bench_grinder_01a,Workshop,Workshop,Office & studio,99,furniture_bench_grinder,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment
+195,Drill press,prop_am_tool_drillpress_01a,Workshop,Workshop,Office & studio,299,furniture_drill_press,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment
+196,Toolbox,prop_am_toolbox_01a,Workshop,Workshop,Office & studio,39,furniture_toolbox,1,Storage & Utility,Workshop & Tools,Storage & Utility > General Storage & Utility
+197,Lounge jukebox,prop_am_jukebox_03a,Club room 2,Club room,Living & seating,1999,furniture_lounge_jukebox,1,Entertainment & Hobbies,Music & Instruments,Kitchen & Dining > Home Bar & Drinks
+198,Arc lamp,prop_am_light_floor_arc_01a,Statement lights 2,Statement lights,Decor & lighting,189,furniture_arc_lamp,1,Decor & Lighting,Floor & Standing Lamps,
+199,Dog bowl,prop_am_dog_bowl_01a,Pet corner 2,Pet corner,Decor & lighting,12,furniture_dog_bowl,1,Pets & Animals,Pet Feeding & Toys,
+200,Chew toy,prop_am_dog_toy_04a,Pet corner 2,Pet corner,Decor & lighting,9,furniture_chew_toy,1,Pets & Animals,Pet Feeding & Toys,
+201,Cat toy,prop_am_cat_toy_01a,Pet corner 2,Pet corner,Decor & lighting,9,furniture_cat_toy,1,Pets & Animals,Pet Feeding & Toys,
+202,Wicker basket,prop_am_basket_wicker_02a,Laundry room 2,Laundry room,Bedroom & bathroom,39,furniture_wicker_basket,1,Storage & Utility,Bins & Baskets,Storage & Utility > Laundry & Cleaning
+203,Fire pit,prop_am_firepit_01a,Courtyard,Courtyard,Outdoor & garden,239,furniture_fire_pit,1,Outdoor & Garden,Outdoor Lighting & Heating,Outdoor & Garden > Grills & Outdoor Cooking
+204,Patio grill,prop_am_bbq_04a,Courtyard,Courtyard,Outdoor & garden,399,furniture_patio_grill,1,Outdoor & Garden,Grills & Outdoor Cooking,Kitchen & Dining > Kitchen Appliances
+205,Outdoor sink,prop_am_bbq_sink_01a,Courtyard,Courtyard,Outdoor & garden,379,furniture_outdoor_sink,1,Outdoor & Garden,Grills & Outdoor Cooking,Kitchen & Dining > Kitchen Storage & Fixtures
+206,Beach umbrella,prop_am_parasol_beach_01a,Courtyard,Courtyard,Outdoor & garden,79,furniture_beach_umbrella,1,Outdoor & Garden,Beach & Fishing Gear,Outdoor & Garden > Patio & Pool Furniture
+207,Birdbath,prop_am_birdbath_01a,Courtyard,Courtyard,Outdoor & garden,99,furniture_birdbath,1,Outdoor & Garden,Garden Decor & Water Features,
+208,Garden gnome,prop_am_gnome_01a,Courtyard,Courtyard,Outdoor & garden,25,furniture_garden_gnome,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+209,Wheelbarrow,prop_am_wheelbarrow_01a,Courtyard,Courtyard,Outdoor & garden,99,furniture_wheelbarrow,1,Outdoor & Garden,Garden Tools & Care,
+210,Misting fan,prop_am_fan_misting_01a,Courtyard,Courtyard,Outdoor & garden,149,furniture_misting_fan,1,Outdoor & Garden,Outdoor Lighting & Heating,Storage & Utility > Heating & Cooling
+211,Cove dining table,prop_am_table_dining_08a,Dining room,Dining,Kitchen & dining,439,furniture_cove_dining_table,1,Kitchen & Dining,Dining Tables & Sets,
+212,Cove chair,prop_am_chair_wood_08a,Dining room,Dining,Kitchen & dining,99,furniture_cove_chair,1,Kitchen & Dining,Dining Chairs & Stools,Living & Seating > Chairs & Stools
+213,Palms dining table,prop_am_table_dining_20a,Dining room,Dining,Kitchen & dining,649,furniture_palms_dining_table,1,Kitchen & Dining,Dining Tables & Sets,
+214,Carved chair,prop_am_chair_ornate_01a,Dining room,Dining,Kitchen & dining,189,furniture_carved_chair,1,Kitchen & Dining,Dining Chairs & Stools,Living & Seating > Chairs & Stools
+215,Modern table,prop_am_table_modern_03a,Dining room,Dining,Kitchen & dining,469,furniture_modern_table,1,Kitchen & Dining,Dining Tables & Sets,
+216,Modern chair,prop_am_chair_modern_14a,Dining room,Dining,Kitchen & dining,139,furniture_modern_chair,1,Kitchen & Dining,Dining Chairs & Stools,Living & Seating > Chairs & Stools
+217,Counter stool,prop_am_chair_stool_02a,Dining room,Dining,Kitchen & dining,69,furniture_counter_stool,1,Kitchen & Dining,Dining Chairs & Stools,Living & Seating > Chairs & Stools | Kitchen & Dining > Home Bar & Drinks
+218,Folding table,prop_am_table_plastic_folding_01a,Dining room,Dining,Kitchen & dining,79,furniture_folding_table,1,Kitchen & Dining,Dining Tables & Sets,Outdoor & Garden > Outdoor Tables
+219,Ornate double bed,prop_am_bed_double_ornate_01a,Guest room,Guest room,Bedroom & bathroom,1399,furniture_ornate_double_bed,1,Bedroom & Bathroom,Beds & Cribs,
+220,Guest twin bed,prop_am_bed_twin_03a,Guest room,Guest room,Bedroom & bathroom,349,furniture_guest_twin_bed,1,Bedroom & Bathroom,Beds & Cribs,
+221,Guest queen bed,prop_am_bed_queen_04a,Guest room,Guest room,Bedroom & bathroom,849,furniture_guest_queen_bed,1,Bedroom & Bathroom,Beds & Cribs,
+222,Bedside table,prop_am_table_side_12a,Guest room,Guest room,Bedroom & bathroom,109,furniture_bedside_table,1,Living & Seating,Coffee & Side Tables,Bedroom & Bathroom > Nightstands & Vanities
+223,Guest dresser,prop_am_drawers_unit_03a,Guest room,Guest room,Bedroom & bathroom,299,furniture_guest_dresser,1,Bedroom & Bathroom,Dressers & Wardrobes,Storage & Utility > General Storage & Utility
+224,Dressing table,prop_am_table_makeup_01a,Guest room,Guest room,Bedroom & bathroom,299,furniture_dressing_table,1,Bedroom & Bathroom,Nightstands & Vanities,Bedroom & Bathroom > Salon & Spa Equipment
+225,Vanity stool,prop_am_table_makeup_stool_01a,Guest room,Guest room,Bedroom & bathroom,69,furniture_vanity_stool,1,Bedroom & Bathroom,Nightstands & Vanities,Living & Seating > Chairs & Stools | Bedroom & Bathroom > Salon & Spa Equipment
+226,Clock radio,prop_am_radio_alarm_01a,Guest room,Guest room,Bedroom & bathroom,29,furniture_clock_radio,1,Entertainment & Hobbies,TV & Audio,Bedroom & Bathroom > Bedroom Accessories
+227,Notebook computer,prop_am_laptop_01a,Home office,Home office,Office & studio,799,furniture_notebook_computer,1,Office & Studio,Computers & Office Equipment,
+228,Computer tower,prop_am_pc_tower_02a,Home office,Home office,Office & studio,899,furniture_computer_tower,1,Office & Studio,Computers & Office Equipment,
+229,LCD monitor,prop_am_monitor_lcd_01a,Home office,Home office,Office & studio,229,furniture_lcd_monitor,1,Office & Studio,Computers & Office Equipment,Entertainment & Hobbies > TV & Audio
+230,Printer,prop_am_printer_01a,Home office,Home office,Office & studio,139,furniture_printer,1,Office & Studio,Computers & Office Equipment,
+231,Vintage telephone,prop_am_phone_vintage_01a,Home office,Home office,Office & studio,79,furniture_vintage_telephone,1,Office & Studio,Computers & Office Equipment,Decor & Lighting > Decorative Accents & Sculptures
+232,Globe,prop_am_globe_01a,Home office,Home office,Office & studio,89,furniture_globe,1,Office & Studio,Books & Reading Accessories,Decor & Lighting > Decorative Accents & Sculptures
+233,Nautical books,prop_am_books_nautical_01a,Home office,Home office,Office & studio,39,furniture_nautical_books,1,Office & Studio,Books & Reading Accessories,
+234,Art books,prop_am_books_artisan_01a,Home office,Home office,Office & studio,49,furniture_art_books,1,Office & Studio,Books & Reading Accessories,Office & Studio > Art & Studio Equipment
+235,Corner sofa,prop_am_sofa_corner_02a,Living room,Living room,Living & seating,1399,furniture_corner_sofa,1,Living & Seating,Sofas & Loveseats,
+236,Dockside loveseat,prop_am_sofa_07a_2s,Living room,Living room,Living & seating,649,furniture_dockside_loveseat,1,Living & Seating,Sofas & Loveseats,
+237,Gallery chair,prop_am_chair_modern_23a,Living room,Living room,Living & seating,179,furniture_gallery_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+238,Porch chair,prop_am_chair_wicker_07a,Living room,Living room,Living & seating,129,furniture_porch_chair,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Chairs & Stools
+239,Bay coffee table,prop_am_table_coffee_12a,Living room,Living room,Living & seating,199,furniture_bay_coffee_table,1,Living & Seating,Coffee & Side Tables,
+240,Loft coffee table,prop_am_table_coffee_31a,Living room,Living room,Living & seating,279,furniture_loft_coffee_table,1,Living & Seating,Coffee & Side Tables,
+241,Accent table,prop_am_table_side_small_04a,Living room,Living room,Living & seating,79,furniture_accent_table,1,Living & Seating,Coffee & Side Tables,
+242,Grandfather clock,prop_am_clock_grandfather_01a,Gallery,Gallery,Living & seating,1499,furniture_grandfather_clock,1,Decor & Lighting,Decorative Accents & Sculptures,
+243,Art sculpture,prop_am_art_sculpture_01a,Gallery,Gallery,Living & seating,399,furniture_art_sculpture,1,Decor & Lighting,Decorative Accents & Sculptures,Decor & Lighting > Display & Collectibles
+244,Gallery vase,prop_am_art_vase_01a,Gallery,Gallery,Living & seating,79,furniture_gallery_vase,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Plants & Flowers | Decor & Lighting > Display & Collectibles
+245,Roman urn,prop_am_pot_roman_01a,Gallery,Gallery,Living & seating,129,furniture_roman_urn,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Garden Decor & Water Features
+246,Bud vase,prop_am_vase_06a,Gallery,Gallery,Living & seating,25,furniture_bud_vase,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Plants & Flowers
+247,Candle lantern,prop_am_lamp_candle_01a,Gallery,Gallery,Living & seating,29,furniture_candle_lantern,1,Decor & Lighting,Table & Accent Lamps,Decor & Lighting > Decorative Accents & Sculptures
+248,Bird statue,prop_am_statue_bird_01a,Gallery,Gallery,Living & seating,179,furniture_bird_statue,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Garden Decor & Water Features
+249,Print rack,prop_am_art_browser_01a,Gallery,Gallery,Living & seating,139,furniture_print_rack,1,Decor & Lighting,Display & Collectibles,Office & Studio > Books & Reading Accessories
+250,Doghouse,prop_am_doghouse_01a,Pet corner 3,Pet corner,Decor & lighting,229,furniture_doghouse,1,Pets & Animals,Pet Beds & Housing,
+251,Garden windmill,prop_am_garden_ornament_windmill_01a,Lawn art,Lawn art,Outdoor & garden,89,furniture_lawn_windmill,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+252,Mushroom ornament,prop_am_garden_ornament_mushroom_01a,Lawn art,Lawn art,Outdoor & garden,24,furniture_lawn_mushroom,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+253,Seahorse ornament,prop_am_garden_ornament_seahorse_01a,Lawn art,Lawn art,Outdoor & garden,49,furniture_lawn_seahorse,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+254,Soaking tub,mint_bath_low_01a,Bathroom,Bathroom,Bedroom & bathroom,649,furniture_soaking_tub,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+255,Vanity sink,mint_sink_unit_05a,Bathroom,Bathroom,Bedroom & bathroom,289,furniture_vanity_sink,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+256,Toilet,mint_toilet_01a,Bathroom,Bathroom,Bedroom & bathroom,159,furniture_toilet,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+257,Bamboo mat,prop_am_mat_bamboo_01a,Bathroom,Bathroom,Bedroom & bathroom,26,furniture_bamboo_mat,1,Decor & Lighting,Rugs & Mats,Bedroom & Bathroom > Bathroom Fixtures & Accessories
+258,Bathroom scale,prop_am_scales_bathroom_01a,Bathroom,Bathroom,Bedroom & bathroom,22,furniture_bathroom_scale,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+259,Globe bar,prop_am_drinks_globe_01a,Home bar,Home bar,Living & seating,349,furniture_globe_bar,1,Kitchen & Dining,Home Bar & Drinks,
+260,Bar cart,prop_am_drinks_trolley_01a,Home bar,Home bar,Living & seating,149,furniture_bar_cart,1,Kitchen & Dining,Home Bar & Drinks,Storage & Utility > General Storage & Utility
+261,Wine rack,prop_am_wine_displayrack_01a,Home bar,Home bar,Living & seating,119,furniture_wine_rack,1,Kitchen & Dining,Home Bar & Drinks,Storage & Utility > General Storage & Utility
+262,Party keg,prop_am_keg_01a,Home bar,Home bar,Living & seating,89,furniture_party_keg,1,Kitchen & Dining,Home Bar & Drinks,
+263,Painting easel,prop_am_painting_easel_01a,Creative space,Creative space,Office & studio,69,furniture_art_easel,1,Office & Studio,Art & Studio Equipment,Decor & Lighting > Display & Collectibles
+264,Studio softbox,prop_am_light_studio_softbox_01a,Creative space,Creative space,Office & studio,109,furniture_softbox,1,Office & Studio,Art & Studio Equipment,Decor & Lighting > Floor & Standing Lamps
+265,Music stand,prop_am_music_stand_01a,Creative space,Creative space,Office & studio,35,furniture_music_stand,1,Entertainment & Hobbies,Music & Instruments,
+266,Garment rack,prop_am_rack_clothes_01a,Creative space,Creative space,Office & studio,59,furniture_garment_rack,1,Storage & Utility,Entryway & Clothing Storage,Bedroom & Bathroom > Salon & Spa Equipment | Office & Studio > Art & Studio Equipment
+267,Guitar stand,prop_am_guitar_stand_01a,Creative space,Creative space,Office & studio,159,furniture_guitar_stand,1,Entertainment & Hobbies,Music & Instruments,
+268,Studio gear cart,prop_am_studio_equipmentcart_01a,Creative space,Creative space,Office & studio,1499,furniture_studio_cart,1,Office & Studio,Art & Studio Equipment,Storage & Utility > General Storage & Utility
+269,Exercise bike,prop_am_exercise_bike_01a,Gym decor,Decor,Decor & lighting,449,furniture_exercise_bike,1,Entertainment & Hobbies,Fitness & Sports,
+270,Power rack,prop_am_gym_rack_power_01a,Gym decor,Decor,Decor & lighting,599,furniture_power_rack,1,Entertainment & Hobbies,Fitness & Sports,
+271,Training tire,prop_am_gym_tyre_01a,Gym decor,Decor,Decor & lighting,119,furniture_training_tire,1,Entertainment & Hobbies,Fitness & Sports,
+272,Yoga mat,prop_am_yogamat_01a,Gym decor,Decor,Decor & lighting,28,furniture_yoga_mat,1,Entertainment & Hobbies,Fitness & Sports,Decor & Lighting > Rugs & Mats
+273,Gym locker,prop_am_locker_changing_01a,Gym decor,Decor,Decor & lighting,159,furniture_gym_locker,1,Entertainment & Hobbies,Fitness & Sports,Storage & Utility > General Storage & Utility
+274,Foam chair,prop_am_sofa_foam_01a_1s,Den seating,Den seating,Living & seating,119,furniture_foam_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+275,Rattan corner seat,prop_am_sofa_ratan_corner_01a,Den seating,Den seating,Living & seating,359,furniture_rattan_corner_seat,1,Living & Seating,Sofas & Loveseats,Outdoor & Garden > Patio & Pool Furniture
+276,Retro chair,prop_am_chair_dated_02a,Den seating,Den seating,Living & seating,89,furniture_retro_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+277,Barber chair,prop_am_chair_barber_01a,Den seating,Den seating,Living & seating,679,furniture_barber_chair,1,Bedroom & Bathroom,Salon & Spa Equipment,Living & Seating > Armchairs & Lounge Chairs
+278,Marina loveseat,prop_am_sofa_34a_2s,Den seating,Den seating,Living & seating,569,furniture_marina_loveseat,1,Living & Seating,Sofas & Loveseats,
+279,Parlor bench,prop_am_bench_int_08a,Den seating,Den seating,Living & seating,209,furniture_parlor_bench,1,Living & Seating,Benches & Ottomans,
+280,Wire shelving,prop_am_shelf_metal_wire_01a,Tidy up,Tidy up,Bedroom & bathroom,95,furniture_wire_shelving,1,Storage & Utility,General Storage & Utility,
+281,Linen shelves,prop_am_shelf_clothes_01a,Tidy up,Tidy up,Bedroom & bathroom,139,furniture_linen_shelves,1,Storage & Utility,General Storage & Utility,Storage & Utility > Laundry & Cleaning
+282,Utility cupboard,prop_am_storage_cabinet_01a,Tidy up,Tidy up,Bedroom & bathroom,219,furniture_utility_cupboard,1,Storage & Utility,General Storage & Utility,Storage & Utility > Laundry & Cleaning
+283,Rolling shelves,prop_am_shelf_trolley_01a,Tidy up,Tidy up,Bedroom & bathroom,109,furniture_rolling_shelves,1,Storage & Utility,General Storage & Utility,
+284,Magazine rack,prop_am_shelf_magazine_01a,Tidy up,Tidy up,Bedroom & bathroom,79,furniture_magazine_rack,1,Office & Studio,Books & Reading Accessories,
+285,Storage tote,prop_am_storage_tub_01a,Tidy up,Tidy up,Bedroom & bathroom,18,furniture_storage_tote,1,Storage & Utility,Bins & Baskets,Storage & Utility > General Storage & Utility
+286,Patio heater,prop_am_patio_heater_01a,Poolside,Poolside,Outdoor & garden,199,furniture_patio_heater,1,Outdoor & Garden,Outdoor Lighting & Heating,Storage & Utility > Heating & Cooling
+287,Pool daybed,prop_am_lounger_bed_01a,Poolside,Poolside,Outdoor & garden,799,furniture_pool_daybed,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Sofas & Loveseats
+288,Ice chest,prop_am_coolbox_03a,Poolside,Poolside,Outdoor & garden,65,furniture_ice_chest,1,Outdoor & Garden,Grills & Outdoor Cooking,Kitchen & Dining > Home Bar & Drinks | Outdoor & Garden > Beach & Fishing Gear
+289,Garden light,prop_am_garden_light_01a,Poolside,Poolside,Outdoor & garden,34,furniture_garden_light,1,Outdoor & Garden,Outdoor Lighting & Heating,Decor & Lighting > Floor & Standing Lamps
+290,Potting shelves,prop_am_garden_shelves_01a,Poolside,Poolside,Outdoor & garden,129,furniture_potting_shelves,1,Outdoor & Garden,Garden Tools & Care,
+291,Sprinkler,prop_am_garden_sprinkler_01a,Poolside,Poolside,Outdoor & garden,21,furniture_sprinkler,1,Outdoor & Garden,Garden Tools & Care,
+292,Potted yucca,veg_pot_yucca_int_02,Houseplants,Houseplants,Outdoor & garden,69,furniture_potted_yucca,1,Outdoor & Garden,Plants & Flowers,
+293,ZZ plant,veg_pot_zamioculous_int_01,Houseplants,Houseplants,Outdoor & garden,49,furniture_zz_plant,1,Outdoor & Garden,Plants & Flowers,
+294,Majesty palm,veg_pot_majesty_palm_int_02,Houseplants,Houseplants,Outdoor & garden,129,furniture_majesty_palm,1,Outdoor & Garden,Plants & Flowers,
+295,Money tree,veg_pot_moneytree_lrg_01,Houseplants,Houseplants,Outdoor & garden,119,furniture_money_tree,1,Outdoor & Garden,Plants & Flowers,
+296,Monstera,veg_pot_monstera_lrg_01,Houseplants,Houseplants,Outdoor & garden,139,furniture_monstera,1,Outdoor & Garden,Plants & Flowers,
+297,Hall runner,mint_rug_runner_01a,Rugs and mats,Rugs,Decor & lighting,59,furniture_hall_runner,1,Decor & Lighting,Rugs & Mats,Storage & Utility > Entryway & Clothing Storage
+298,Artisan rug,mint_rug_artisan_01a,Rugs and mats,Rugs,Decor & lighting,229,furniture_artisan_rug,1,Decor & Lighting,Rugs & Mats,
+299,Flamingo mat,mint_mat_flamingo_01a,Rugs and mats,Rugs,Decor & lighting,25,furniture_flamingo_mat,1,Decor & Lighting,Rugs & Mats,
+300,Peacock mat,mint_mat_peacock_01a,Rugs and mats,Rugs,Decor & lighting,29,furniture_peacock_mat,1,Decor & Lighting,Rugs & Mats,
+301,Hotel double bed,prop_am_bed_double_nb15b_hotel_01a,Hotel suite,Hotel suite,Bedroom & bathroom,899,furniture_hotel_double_bed,1,Bedroom & Bathroom,Beds & Cribs,
+302,Suite wardrobe,prop_am_furnset02_wardrobe_01a,Hotel suite,Hotel suite,Bedroom & bathroom,539,furniture_suite_wardrobe,1,Bedroom & Bathroom,Dressers & Wardrobes,Storage & Utility > Entryway & Clothing Storage
+303,Marble side table,mint_table_side_marble_01a,Hotel suite,Hotel suite,Bedroom & bathroom,219,furniture_marble_side_table,1,Living & Seating,Coffee & Side Tables,Bedroom & Bathroom > Nightstands & Vanities
+304,Hotel cabinet,mint_hotel_cabinet_01a,Hotel suite,Hotel suite,Bedroom & bathroom,299,furniture_hotel_cabinet,1,Storage & Utility,General Storage & Utility,
+305,Reading lamp,prop_am_light_floor_task_01a,Hotel suite,Hotel suite,Bedroom & bathroom,79,furniture_reading_lamp,1,Decor & Lighting,Floor & Standing Lamps,Office & Studio > Books & Reading Accessories
+306,Suite armchair,prop_am_chair_arm_15a,Hotel suite,Hotel suite,Bedroom & bathroom,349,furniture_suite_armchair,1,Living & Seating,Armchairs & Lounge Chairs,
+307,Terrace chair,prop_am_chair_metalpatio_02a,Garden dining,Garden dining,Kitchen & dining,69,furniture_terrace_chair,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Chairs & Stools
+308,Tree stump table,mint_table_side_stump_01a,Garden dining,Garden dining,Kitchen & dining,85,furniture_tree_stump_table,1,Outdoor & Garden,Outdoor Tables,Living & Seating > Coffee & Side Tables
+309,Beach barbecue,prop_am_beach_bbq_01a,Garden dining,Garden dining,Kitchen & dining,14,furniture_beach_barbecue,1,Outdoor & Garden,Grills & Outdoor Cooking,Outdoor & Garden > Beach & Fishing Gear
+310,Lion statue,prop_am_statue_lion_01a,Sculpture garden,Sculpture garden,Outdoor & garden,529,furniture_lion_statue,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+311,Mermaid statue,prop_am_statue_mermaid_02a,Sculpture garden,Sculpture garden,Outdoor & garden,469,furniture_mermaid_statue,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+312,Garden sphere,prop_am_garden_ornament_ball_02a,Sculpture garden,Sculpture garden,Outdoor & garden,59,furniture_garden_sphere,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+313,Ball chair,mint_lounge_ball_chair_01a_1s,Reading nook,Reading nook,Living & seating,649,furniture_ball_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+314,Wire table,mint_table_wire_01a,Reading nook,Reading nook,Living & seating,89,furniture_wire_table,1,Living & Seating,Coffee & Side Tables,
+315,Club floor lamp,prop_am_light_floor_club_shade_01a,Reading nook,Reading nook,Living & seating,159,furniture_club_floor_lamp,1,Decor & Lighting,Floor & Standing Lamps,Kitchen & Dining > Home Bar & Drinks
+316,Artisan cabinet,mint_artisan_cabinet_01a,Reading nook,Reading nook,Living & seating,329,furniture_artisan_cabinet,1,Storage & Utility,General Storage & Utility,Decor & Lighting > Display & Collectibles
+317,Lectern,prop_am_lectern_01a,Reading nook,Reading nook,Living & seating,169,furniture_lectern,1,Office & Studio,Books & Reading Accessories,
+318,Privacy screen,prop_am_screen_privacy_01a,Dressing room,Dressing room,Bedroom & bathroom,159,furniture_privacy_screen,1,Bedroom & Bathroom,Bedroom Accessories,Bedroom & Bathroom > Salon & Spa Equipment
+319,Dress mannequin,prop_am_mannequin_01a,Dressing room,Dressing room,Bedroom & bathroom,119,furniture_dress_mannequin,1,Bedroom & Bathroom,Bedroom Accessories,Bedroom & Bathroom > Salon & Spa Equipment | Office & Studio > Art & Studio Equipment
+320,Vanity floor lamp,prop_am_light_floor_vanity_01a,Dressing room,Dressing room,Bedroom & bathroom,129,furniture_vanity_floor_lamp,1,Decor & Lighting,Floor & Standing Lamps,
+321,Roller cart,prop_am_trolley_hairroller_01a,Dressing room,Dressing room,Bedroom & bathroom,89,furniture_roller_cart,1,Bedroom & Bathroom,Salon & Spa Equipment,Storage & Utility > General Storage & Utility
+322,Massage table,prop_am_table_massage_01a,Dressing room,Dressing room,Bedroom & bathroom,279,furniture_massage_table,1,Bedroom & Bathroom,Salon & Spa Equipment,Bedroom & Bathroom > Medical & Care Equipment
+323,Diner table,mint_table_diner_01a,Home diner,Home diner,Kitchen & dining,219,furniture_diner_table,1,Kitchen & Dining,Dining Tables & Sets,
+324,Host stand,prop_am_maitre_stand_01a,Home diner,Home diner,Kitchen & dining,189,furniture_host_stand,1,Kitchen & Dining,Vending & Commercial Equipment,
+325,Ice cream freezer,mint_fridge_icecream_01a,Home diner,Home diner,Kitchen & dining,749,furniture_ice_cream_freezer,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Vending & Commercial Equipment
+326,Snack dispenser,prop_am_vending_snacks_01a,Home diner,Home diner,Kitchen & dining,899,furniture_snack_dispenser,1,Kitchen & Dining,Vending & Commercial Equipment,Entertainment & Hobbies > Games & Arcades
+327,Tray stand,prop_am_waiter_tray_stand_01a,Home diner,Home diner,Kitchen & dining,45,furniture_tray_stand,1,Kitchen & Dining,Tableware & Serving,Kitchen & Dining > Vending & Commercial Equipment
+328,Dishwasher,prop_am_dishwasher_01a,Pantry,Pantry,Kitchen & dining,469,furniture_dishwasher,1,Kitchen & Dining,Kitchen Appliances,
+329,Pantry cupboard,prop_am_cupboard_01a,Pantry,Pantry,Kitchen & dining,249,furniture_pantry_cupboard,1,Kitchen & Dining,Kitchen Storage & Fixtures,Storage & Utility > General Storage & Utility
+330,Produce rack,prop_am_shelf_fruit_02a,Pantry,Pantry,Kitchen & dining,119,furniture_produce_rack,1,Kitchen & Dining,Kitchen Storage & Fixtures,Kitchen & Dining > Vending & Commercial Equipment
+331,Storage table,prop_am_table_storage_01a,Pantry,Pantry,Kitchen & dining,179,furniture_storage_table,1,Kitchen & Dining,Kitchen Storage & Fixtures,Storage & Utility > General Storage & Utility
+332,Vintage crate,prop_am_crate_wood_vintage_01a,Pantry,Pantry,Kitchen & dining,39,furniture_vintage_crate,1,Kitchen & Dining,Kitchen Storage & Fixtures,Storage & Utility > General Storage & Utility
+333,Utility sink,mint_sink_utility_01a,Mudroom,Mudroom,Bedroom & bathroom,199,furniture_utility_sink,1,Storage & Utility,Laundry & Cleaning,Bedroom & Bathroom > Bathroom Fixtures & Accessories
+334,Shoe stool,prop_am_stool_shoe_01a,Mudroom,Mudroom,Bedroom & bathroom,49,furniture_shoe_stool,1,Storage & Utility,Entryway & Clothing Storage,Living & Seating > Chairs & Stools
+335,Cleaning cart,prop_am_cleaning_trolley_01a,Mudroom,Mudroom,Bedroom & bathroom,139,furniture_cleaning_cart,1,Storage & Utility,Laundry & Cleaning,Storage & Utility > General Storage & Utility
+336,Suitcase,prop_am_luggage_06a,Mudroom,Mudroom,Bedroom & bathroom,79,furniture_suitcase,1,Storage & Utility,Entryway & Clothing Storage,
+337,Entry mat,mint_mat_door_res_01a,Mudroom,Mudroom,Bedroom & bathroom,19,furniture_entry_mat,1,Decor & Lighting,Rugs & Mats,Storage & Utility > Entryway & Clothing Storage
+338,Peace lily,veg_pot_peacelily_int_01,Winter garden,Winter garden,Outdoor & garden,49,furniture_peace_lily,1,Outdoor & Garden,Plants & Flowers,
+339,Croton,veg_pot_croton_int_01,Winter garden,Winter garden,Outdoor & garden,59,furniture_croton,1,Outdoor & Garden,Plants & Flowers,
+340,Floor fern,veg_pot_fern_med_02,Winter garden,Winter garden,Outdoor & garden,39,furniture_floor_fern,1,Outdoor & Garden,Plants & Flowers,
+341,Dracaena,veg_pot_dracaena_med_01,Winter garden,Winter garden,Outdoor & garden,79,furniture_dracaena,1,Outdoor & Garden,Plants & Flowers,
+342,Elephant ear,veg_pot_ear_med_01,Winter garden,Winter garden,Outdoor & garden,89,furniture_elephant_ear,1,Outdoor & Garden,Plants & Flowers,
+343,Variegated ficus,veg_pot_ficus_vari_med_01,Winter garden,Winter garden,Outdoor & garden,99,furniture_variegated_ficus,1,Outdoor & Garden,Plants & Flowers,
+344,Paint table,prop_am_table_paints_01a,Artist loft,Artist loft,Office & studio,169,furniture_paint_table,1,Office & Studio,Desks & Worktables,Office & Studio > Art & Studio Equipment
+345,Artist cart,prop_am_trolley_painting_01a,Artist loft,Artist loft,Office & studio,119,furniture_artist_cart,1,Office & Studio,Art & Studio Equipment,Storage & Utility > General Storage & Utility
+346,Studio stool,prop_am_chair_stool_26a,Artist loft,Artist loft,Office & studio,69,furniture_studio_stool,1,Office & Studio,Office Chairs & Seating,Living & Seating > Chairs & Stools
+347,Studio tube light,mint_light_floor_mod_tube_01a,Artist loft,Artist loft,Office & studio,149,furniture_studio_tube_light,1,Office & Studio,Art & Studio Equipment,Decor & Lighting > Floor & Standing Lamps
+348,Jazz loveseat,prop_am_sofa_21a_2s,Jazz lounge,Jazz lounge,Living & seating,749,furniture_jazz_loveseat,1,Living & Seating,Sofas & Loveseats,
+349,Record crate,prop_am_crate_plastic_vinyl_01a,Jazz lounge,Jazz lounge,Living & seating,45,furniture_record_crate,1,Entertainment & Hobbies,Music & Instruments,Storage & Utility > General Storage & Utility
+350,Saxophone stand,prop_am_saxophone_stand_01a,Jazz lounge,Jazz lounge,Living & seating,59,furniture_sax_stand,1,Entertainment & Hobbies,Music & Instruments,
+351,Encore table,prop_am_table_hipster_01a,Jazz lounge,Jazz lounge,Living & seating,189,furniture_encore_table,1,Living & Seating,Coffee & Side Tables,Kitchen & Dining > Home Bar & Drinks
+352,Lounge sideboard,mint_sideboard_wood_01a,Jazz lounge,Jazz lounge,Living & seating,379,furniture_lounge_sideboard,1,Storage & Utility,General Storage & Utility,Kitchen & Dining > Home Bar & Drinks
+353,Box floor lamp,prop_am_light_floor_club_box_01a,Jazz lounge,Jazz lounge,Living & seating,129,furniture_box_floor_lamp,1,Decor & Lighting,Floor & Standing Lamps,
+354,Museum bench,prop_am_bench_int_11a,Collector suite,Gallery,Living & seating,279,furniture_museum_bench,1,Living & Seating,Benches & Ottomans,
+355,Display stand,mint_display_stand_01a,Collector suite,Gallery,Living & seating,149,furniture_display_stand,1,Decor & Lighting,Display & Collectibles,
+356,Heirloom cabinet,mint_oldcabinet_wood_01a,Collector suite,Gallery,Living & seating,349,furniture_heirloom_cabinet,1,Storage & Utility,General Storage & Utility,Decor & Lighting > Display & Collectibles
+357,Mail sorting desk,mint_desk_mail_sorting_01a,Back office,Home office,Office & studio,329,furniture_sorting_desk,1,Office & Studio,Desks & Worktables,
+358,Visitor chair,prop_am_chair_waiting_02a,Back office,Home office,Office & studio,99,furniture_visitor_chair,1,Office & Studio,Office Chairs & Seating,
+359,Office copier,prop_am_copier_01a,Back office,Home office,Office & studio,849,furniture_office_copier,1,Office & Studio,Computers & Office Equipment,
+360,Paper shredder,prop_am_shredder_01a,Back office,Home office,Office & studio,119,furniture_shredder,1,Office & Studio,Computers & Office Equipment,
+361,Archive box,prop_am_box_filing_01a,Back office,Home office,Office & studio,15,furniture_archive_box,1,Office & Studio,Office Storage & Supplies,Storage & Utility > General Storage & Utility
+362,Surf shop bench,prop_am_bench_shop_surf_01a,Boathouse,Boathouse,Living & seating,199,furniture_surf_bench,1,Outdoor & Garden,Beach & Fishing Gear,Living & Seating > Benches & Ottomans
+363,Fishing rod rack,prop_am_fish_rod_display_01a,Boathouse,Boathouse,Living & seating,139,furniture_rod_display,1,Outdoor & Garden,Beach & Fishing Gear,
+364,Tackle box,prop_am_fishing_tacklebox_01a,Boathouse,Boathouse,Living & seating,39,furniture_tackle_box,1,Outdoor & Garden,Beach & Fishing Gear,Storage & Utility > General Storage & Utility
+365,Fishing net crate,prop_am_fishingnet_crate_01a,Boathouse,Boathouse,Living & seating,69,furniture_net_crate,1,Outdoor & Garden,Beach & Fishing Gear,
+366,Dock storage box,prop_am_marina_storebox_01a,Boathouse,Boathouse,Living & seating,219,furniture_deck_box,1,Outdoor & Garden,Beach & Fishing Gear,Storage & Utility > General Storage & Utility
+367,Beach tote,prop_am_beach_bag_02a,Boathouse,Boathouse,Living & seating,35,furniture_beach_tote,1,Outdoor & Garden,Beach & Fishing Gear,Storage & Utility > Bins & Baskets
+368,Custom shop table,prop_am_table_coffee_modshop_01a,Motor lounge,Motor lounge,Living & seating,249,furniture_customs_table,1,Living & Seating,Coffee & Side Tables,Storage & Utility > Garage & Auto Equipment
+369,Work light,prop_am_worklight_01a,Motor lounge,Motor lounge,Living & seating,79,furniture_work_light,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment | Decor & Lighting > Floor & Standing Lamps
+370,Floor jack,prop_am_car_jack_01a,Motor lounge,Motor lounge,Living & seating,129,furniture_floor_jack,1,Storage & Utility,Garage & Auto Equipment,Storage & Utility > Workshop & Tools
+371,Air compressor,prop_am_compressor_01a,Motor lounge,Motor lounge,Living & seating,279,furniture_air_compressor,1,Storage & Utility,Garage & Auto Equipment,Storage & Utility > Workshop & Tools
+372,Parts shelves,prop_am_modshop_shelf_carparts_03a,Motor lounge,Motor lounge,Living & seating,259,furniture_parts_shelves,1,Storage & Utility,Garage & Auto Equipment,Storage & Utility > General Storage & Utility
+373,Stylist chair,prop_am_chair_hair_01a,Home salon,Home salon,Living & seating,429,furniture_stylist_chair,1,Bedroom & Bathroom,Salon & Spa Equipment,Living & Seating > Armchairs & Lounge Chairs
+374,Hood dryer,prop_am_hairhood_01a,Home salon,Home salon,Living & seating,219,furniture_hood_dryer,1,Bedroom & Bathroom,Salon & Spa Equipment,
+375,Rolling drawers,prop_am_trolley_drawers_01a,Home salon,Home salon,Living & seating,109,furniture_salon_drawers,1,Bedroom & Bathroom,Salon & Spa Equipment,Office & Studio > Office Storage & Supplies | Storage & Utility > General Storage & Utility
+376,Brass clothes rail,gmt_rail_stand_high_01a_brass,Home salon,Home salon,Living & seating,169,furniture_brass_rail,1,Storage & Utility,Entryway & Clothing Storage,Bedroom & Bathroom > Salon & Spa Equipment | Office & Studio > Art & Studio Equipment
+377,Lobby bench,prop_am_bench_wait_02a,Home salon,Home salon,Living & seating,189,furniture_lobby_bench,1,Living & Seating,Benches & Ottomans,Office & Studio > Office Chairs & Seating
+378,Tattoo chair,prop_am_chair_tattoo_01a,Home salon,Home salon,Living & seating,549,furniture_ink_chair,1,Bedroom & Bathroom,Salon & Spa Equipment,Living & Seating > Armchairs & Lounge Chairs
+379,Block table,prop_am_table_blocks_01a,Playroom,Playroom,Living & seating,109,furniture_block_table,1,Entertainment & Hobbies,Kids & Toys,
+380,Plastic chair,prop_am_chair_plastic_05a,Playroom,Playroom,Living & seating,29,furniture_play_chair,1,Entertainment & Hobbies,Kids & Toys,Living & Seating > Chairs & Stools
+381,Gumball machine,prop_am_gumball_01a,Playroom,Playroom,Living & seating,139,furniture_gumball_machine,1,Kitchen & Dining,Vending & Commercial Equipment,Entertainment & Hobbies > Games & Arcades | Entertainment & Hobbies > Kids & Toys
+382,Toy helicopter,prop_am_toy_helicopter_01a,Playroom,Playroom,Living & seating,39,furniture_toy_helicopter,1,Entertainment & Hobbies,Kids & Toys,
+383,Floor cushion,prop_am_cushion_06a,Playroom,Playroom,Living & seating,35,furniture_floor_cushion,1,Entertainment & Hobbies,Kids & Toys,Bedroom & Bathroom > Bedroom Accessories
+384,Minibar,prop_am_hotel_fridge_01a,Hotel getaway,Hotel suite,Bedroom & bathroom,289,furniture_minibar,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Home Bar & Drinks
+385,Bellhop cart,prop_am_trolley_porter_01a,Hotel getaway,Hotel suite,Bedroom & bathroom,399,furniture_bell_cart,1,Storage & Utility,Entryway & Clothing Storage,Storage & Utility > General Storage & Utility
+386,Lobby lamp,prop_am_light_floor_lamp_07a,Hotel getaway,Hotel suite,Bedroom & bathroom,139,furniture_lobby_lamp,1,Decor & Lighting,Floor & Standing Lamps,
+387,Welcome console,prop_am_table_console_10a,Hotel getaway,Hotel suite,Bedroom & bathroom,249,furniture_welcome_console,1,Living & Seating,Console & Entry Tables,Office & Studio > Office Storage & Supplies
+388,Plaza seat,prop_am_sofa_11a_1s,Hotel getaway,Hotel suite,Bedroom & bathroom,429,furniture_plaza_seat,1,Living & Seating,Armchairs & Lounge Chairs,
+389,Yacht dining table,mint_yacht_dining_table_01a,Island terrace,Island terrace,Outdoor & garden,699,furniture_yacht_table,1,Outdoor & Garden,Outdoor Tables,Kitchen & Dining > Dining Tables & Sets
+390,Resort lounger,prop_am_lounger_22a,Island terrace,Island terrace,Outdoor & garden,249,furniture_resort_lounger,1,Outdoor & Garden,Patio & Pool Furniture,Living & Seating > Sofas & Loveseats
+391,Fan palm,veg_pot_fan_palm_med_01,Island terrace,Island terrace,Outdoor & garden,89,furniture_fan_palm,1,Outdoor & Garden,Plants & Flowers,
+392,Terrace light,prop_am_floorlight_patio_01a,Island terrace,Island terrace,Outdoor & garden,89,furniture_terrace_light,1,Outdoor & Garden,Outdoor Lighting & Heating,Decor & Lighting > Floor & Standing Lamps
+393,Tiki statue,prop_am_tikiman_01a,Island terrace,Island terrace,Outdoor & garden,159,furniture_tiki_statue,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+394,Potting table,prop_am_table_garden_06a,Potting corner,Potting corner,Outdoor & garden,169,furniture_potting_table,1,Outdoor & Garden,Garden Tools & Care,Outdoor & Garden > Outdoor Tables
+395,Watering can,prop_am_wateringcan_01a,Potting corner,Potting corner,Outdoor & garden,19,furniture_watering_can,1,Outdoor & Garden,Garden Tools & Care,Outdoor & Garden > Plants & Flowers
+396,Potted sunflower,veg_pot_sunflower_lrg_01,Potting corner,Potting corner,Outdoor & garden,59,furniture_sunflowers,1,Outdoor & Garden,Plants & Flowers,Outdoor & Garden > Garden Decor & Water Features
+397,Ball topiary,veg_pot_topiary_ball_med_02,Potting corner,Potting corner,Outdoor & garden,99,furniture_ball_topiary,1,Outdoor & Garden,Plants & Flowers,Outdoor & Garden > Garden Decor & Water Features
+398,Insect ornament,prop_am_garden_ornament_insect_01a,Potting corner,Potting corner,Outdoor & garden,29,furniture_garden_bug,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+399,Garden hose stand,prop_am_hose_stand_01,Potting corner,Potting corner,Outdoor & garden,59,furniture_hose_stand,1,Outdoor & Garden,Garden Tools & Care,
+400,Wheel display,mint_rack_tyre_rim_01a,Collectibles,Gallery,Living & seating,349,furniture_rim_rack,1,Decor & Lighting,Display & Collectibles,Storage & Utility > Garage & Auto Equipment
+401,Giant teddy bear,mint_toy_teddy_large_01a,Collectibles,Gallery,Living & seating,99,furniture_big_teddy,1,Entertainment & Hobbies,Kids & Toys,
+402,Brunch counter,mint_kitchen_table_01a,Brunch club,Brunch club,Living & seating,169,furniture_brunch_table,1,Kitchen & Dining,Dining Tables & Sets,
+403,Waffle iron,mint_waffle_maker_01a,Brunch club,Brunch club,Living & seating,49,furniture_waffle_iron,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Cookware & Prep
+404,Coffee grinder,prop_am_coffee_grinder_01a,Brunch club,Brunch club,Living & seating,59,furniture_coffee_grinder,1,Kitchen & Dining,Coffee & Tea,Kitchen & Dining > Kitchen Appliances
+405,Moka pot,prop_am_coffee_mokka_pot_01a,Brunch club,Brunch club,Living & seating,29,furniture_moka_pot,1,Kitchen & Dining,Coffee & Tea,
+406,Juicer,prop_am_juicer_01a,Brunch club,Brunch club,Living & seating,89,furniture_juicer,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Cookware & Prep
+407,Bread bin,prop_am_breadbin_01a,Brunch club,Brunch club,Living & seating,24,furniture_bread_bin,1,Kitchen & Dining,Kitchen Storage & Fixtures,
+408,Cinema sofa,prop_am_sofa_33a_3s,Movie night,Home theater,Living & seating,799,furniture_movie_sofa,1,Living & Seating,Sofas & Loveseats,Entertainment & Hobbies > TV & Audio
+409,Snack table,prop_am_table_coffee_ky35_01a,Movie night,Home theater,Living & seating,129,furniture_snack_table,1,Living & Seating,Coffee & Side Tables,Entertainment & Hobbies > TV & Audio
+410,VHS player,prop_am_vcr_01a,Movie night,Home theater,Living & seating,69,furniture_video_deck,1,Entertainment & Hobbies,TV & Audio,
+411,Stereo amplifier,prop_am_stereo_amp_01a,Movie night,Home theater,Living & seating,199,furniture_stereo_amp,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+412,Lounge rug,prop_am_rug_ky35_01a,Movie night,Home theater,Living & seating,149,furniture_cinema_rug,1,Decor & Lighting,Rugs & Mats,Entertainment & Hobbies > TV & Audio
+413,Pineapple lamp,prop_am_light_pineapple_lamp_01a,Movie night,Home theater,Living & seating,39,furniture_pineapple_lamp,1,Decor & Lighting,Table & Accent Lamps,Decor & Lighting > Decorative Accents & Sculptures
+414,Sewing desk,mint_desk_wood_01a,Craft room,Craft room,Office & studio,189,furniture_sewing_desk,1,Office & Studio,Desks & Worktables,Office & Studio > Art & Studio Equipment
+415,Craft chair,prop_am_chair_bk04_01a,Craft room,Craft room,Office & studio,69,furniture_craft_chair,1,Office & Studio,Office Chairs & Seating,Office & Studio > Art & Studio Equipment
+416,Magnifying lamp,prop_am_lamp_magnifying_01a,Craft room,Craft room,Office & studio,59,furniture_magnifier,1,Office & Studio,Art & Studio Equipment,Decor & Lighting > Table & Accent Lamps
+417,Wire basket,prop_am_wire_basket_01a,Craft room,Craft room,Office & studio,16,furniture_wire_basket,1,Storage & Utility,Bins & Baskets,Office & Studio > Art & Studio Equipment
+418,Wooden bar,mint_bar_wood_01a,Speakeasy,Speakeasy,Living & seating,899,furniture_pub_counter,1,Kitchen & Dining,Home Bar & Drinks,Kitchen & Dining > Vending & Commercial Equipment
+419,Beer tap,prop_am_bar_pump_01a,Speakeasy,Speakeasy,Living & seating,119,furniture_beer_tap,1,Kitchen & Dining,Home Bar & Drinks,
+420,Round pub table,mint_wood_roundtable_01a,Speakeasy,Speakeasy,Living & seating,199,furniture_pub_table,1,Kitchen & Dining,Dining Tables & Sets,Kitchen & Dining > Home Bar & Drinks
+421,Backroom seat,prop_am_sofa_10a_1s,Speakeasy,Speakeasy,Living & seating,349,furniture_club_seat,1,Living & Seating,Sofas & Loveseats,Living & Seating > Armchairs & Lounge Chairs
+422,Spirits display,prop_am_bar_display_spirits_01a,Speakeasy,Speakeasy,Living & seating,99,furniture_spirits_display,1,Kitchen & Dining,Home Bar & Drinks,Decor & Lighting > Display & Collectibles
+423,CEO desk,mint_dn10_desk_ornate_01a,Panda HQ,Panda HQ,Living & seating,1199,furniture_ceo_desk,1,Office & Studio,Desks & Worktables,
+424,Boardroom table,prop_am_table_conference_01a,Panda HQ,Panda HQ,Living & seating,799,furniture_board_table,1,Office & Studio,Desks & Worktables,
+425,Mail cubbies,mint_office_pigeonhole_01a,Panda HQ,Panda HQ,Living & seating,139,furniture_mail_cubbies,1,Office & Studio,Office Storage & Supplies,
+426,Whiteboard,prop_am_whiteboard_02a,Panda HQ,Panda HQ,Living & seating,109,furniture_whiteboard,1,Office & Studio,Office Storage & Supplies,
+427,Desk intercom,prop_am_intercom_desktop_01a,Panda HQ,Panda HQ,Living & seating,49,furniture_intercom,1,Office & Studio,Computers & Office Equipment,
+428,Bill counter,prop_am_cash_counter_01a,Panda HQ,Panda HQ,Living & seating,179,furniture_bill_counter,1,Office & Studio,Computers & Office Equipment,Kitchen & Dining > Vending & Commercial Equipment
+429,Broadcast desk,prop_am_bk04_apt1b_desk_01a,Radio booth,Listening room,Living & seating,249,furniture_broadcast_desk,1,Office & Studio,Desks & Worktables,Entertainment & Hobbies > Music & Instruments
+430,Host chair,prop_am_chair_office_sn42_01a,Radio booth,Listening room,Living & seating,139,furniture_host_chair,1,Office & Studio,Office Chairs & Seating,Entertainment & Hobbies > Music & Instruments
+431,Desk microphone,prop_am_mic_recording_desk_01a,Radio booth,Listening room,Living & seating,89,furniture_desk_mic,1,Entertainment & Hobbies,Music & Instruments,Office & Studio > Art & Studio Equipment
+432,CRT monitor,prop_am_monitor_crt_01a,Radio booth,Listening room,Living & seating,79,furniture_crt_monitor,1,Office & Studio,Computers & Office Equipment,Entertainment & Hobbies > TV & Audio
+433,Flight case,prop_am_flightcase_01a,Radio booth,Listening room,Living & seating,129,furniture_flight_case,1,Entertainment & Hobbies,Music & Instruments,Storage & Utility > General Storage & Utility
+434,Team bench,mint_padded_bench_seat_01a_5s,Game day,Game night,Living & seating,399,furniture_team_bench,1,Entertainment & Hobbies,Fitness & Sports,Living & Seating > Benches & Ottomans
+435,Basketball rack,prop_am_basketball_rack_01a,Game day,Game night,Living & seating,119,furniture_ball_rack,1,Entertainment & Hobbies,Fitness & Sports,
+436,Wooden bike stand,mint_wood_bike_stand_01a,Game day,Game night,Living & seating,69,furniture_bike_stand,1,Entertainment & Hobbies,Fitness & Sports,Storage & Utility > Garage & Auto Equipment
+437,Football helmet,prop_am_football_helmet_01a,Game day,Game night,Living & seating,99,furniture_football_helmet,1,Entertainment & Hobbies,Fitness & Sports,Decor & Lighting > Display & Collectibles
+438,Team trophy,prop_am_trophy_generic_01a,Game day,Game night,Living & seating,45,furniture_winners_cup,1,Entertainment & Hobbies,Fitness & Sports,Decor & Lighting > Display & Collectibles
+439,Gym vending machine,prop_am_gym_vending_machine_01a,Game day,Game night,Living & seating,1099,furniture_gym_vending,1,Kitchen & Dining,Vending & Commercial Equipment,Entertainment & Hobbies > Fitness & Sports
+440,Houseboat rug,mint_rug_raulhouseboat_01,Coastal den,Den seating,Living & seating,89,furniture_houseboat_rug,1,Decor & Lighting,Rugs & Mats,Outdoor & Garden > Beach & Fishing Gear
+441,Oil lamp,prop_am_light_oil_lamp_01a,Coastal den,Den seating,Living & seating,39,furniture_oil_lamp,1,Decor & Lighting,Table & Accent Lamps,Decor & Lighting > Decorative Accents & Sculptures
+442,Boat ornament,prop_am_boat_decoration_01a,Coastal den,Den seating,Living & seating,59,furniture_model_boat,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Beach & Fishing Gear | Decor & Lighting > Display & Collectibles
+443,Seashell bowl,prop_am_decor_bowl_shells_01a,Coastal den,Den seating,Living & seating,24,furniture_shell_bowl,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Beach & Fishing Gear
+444,Wooden alligator,prop_am_wooden_alligator_01a,Coastal den,Den seating,Living & seating,79,furniture_wood_gator,1,Decor & Lighting,Decorative Accents & Sculptures,Outdoor & Garden > Garden Decor & Water Features
+445,Craft shelves,mint_shelves_wooden_01a,Display shelves,Gallery,Living & seating,129,furniture_craft_shelves,1,Storage & Utility,General Storage & Utility,Office & Studio > Art & Studio Equipment
+446,Cabin cabinet,mint_cabinet_wood_01a,Display shelves,Gallery,Living & seating,229,furniture_coast_cabinet,1,Storage & Utility,General Storage & Utility,Decor & Lighting > Display & Collectibles
+447,Weekend queen bed,prop_am_bed_queen_nb13b_01a,Sunday morning,Sunday morning,Kitchen & dining,699,furniture_sunday_queen,1,Bedroom & Bathroom,Beds & Cribs,
+448,Wooden armoire,mint_wardrobe_wooden_01a,Sunday morning,Sunday morning,Kitchen & dining,399,furniture_wood_armoire,1,Bedroom & Bathroom,Dressers & Wardrobes,Storage & Utility > Entryway & Clothing Storage
+449,Bedside stand,mint_table_side_01a,Sunday morning,Sunday morning,Kitchen & dining,79,furniture_sleep_table,1,Living & Seating,Coffee & Side Tables,Bedroom & Bathroom > Nightstands & Vanities
+450,Bedroom armchair,prop_am_sofa_35a_1s,Sunday morning,Sunday morning,Kitchen & dining,289,furniture_sunday_seat,1,Living & Seating,Armchairs & Lounge Chairs,
+451,Rolling bed tray,prop_am_bedtray_01a,Sunday morning,Sunday morning,Kitchen & dining,79,furniture_bed_tray,1,Bedroom & Bathroom,Bedroom Accessories,Bedroom & Bathroom > Medical & Care Equipment
+452,Bathroom shelves,prop_am_bathroom_shelving_01a,Spa day,Spa day,Bedroom & bathroom,99,furniture_spa_shelves,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+453,Large bath mat,mint_mat_bathroom_large_01a,Spa day,Spa day,Bedroom & bathroom,24,furniture_bath_rug,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,Decor & Lighting > Rugs & Mats
+454,Folded towel set,prop_am_towel_pile_3h_01a,Spa day,Spa day,Bedroom & bathroom,29,furniture_towel_set,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+455,Candle set,prop_am_candles_01a,Spa day,Spa day,Bedroom & bathroom,14,furniture_spa_candles,1,Decor & Lighting,Decorative Accents & Sculptures,Bedroom & Bathroom > Bathroom Fixtures & Accessories
+456,Supper table,prop_am_table_dinner_01a,Tea room,Tea room,Kitchen & dining,239,furniture_supper_table,1,Kitchen & Dining,Dining Tables & Sets,
+457,Tea room loveseat,prop_am_sofa_18a_2s,Tea room,Tea room,Kitchen & dining,529,furniture_tea_sofa,1,Living & Seating,Sofas & Loveseats,
+458,Serving trolley,prop_am_trolley_servery_01a,Tea room,Tea room,Kitchen & dining,139,furniture_tea_trolley,1,Kitchen & Dining,Tableware & Serving,Kitchen & Dining > Vending & Commercial Equipment | Storage & Utility > General Storage & Utility
+459,Teapot,prop_am_teapot_01a,Tea room,Tea room,Kitchen & dining,24,furniture_teapot,1,Kitchen & Dining,Coffee & Tea,Kitchen & Dining > Tableware & Serving
+460,Cake stand,prop_am_cake_stand_01a,Tea room,Tea room,Kitchen & dining,29,furniture_cake_stand,1,Kitchen & Dining,Tableware & Serving,Kitchen & Dining > Vending & Commercial Equipment
+461,Jewelry counter,prop_am_jewel_counter_w_01a,Jewel box,Jewel box,Decor & lighting,499,furniture_gem_counter,1,Decor & Lighting,Display & Collectibles,
+462,Gem inspection lamp,prop_am_lamp_jewel_01a,Jewel box,Jewel box,Decor & lighting,79,furniture_gem_lamp,1,Decor & Lighting,Display & Collectibles,Decor & Lighting > Table & Accent Lamps
+463,Necklace bust,prop_am_jewel_bust_01a,Jewel box,Jewel box,Decor & lighting,25,furniture_necklace_bust,1,Decor & Lighting,Display & Collectibles,Bedroom & Bathroom > Bedroom Accessories
+464,Watch stand,gmt_acc_watch_display_stand_01,Jewel box,Jewel box,Decor & lighting,19,furniture_watch_stand,1,Decor & Lighting,Display & Collectibles,Bedroom & Bathroom > Bedroom Accessories
+465,Mini drawers,prop_am_drawers_mini_02a,Jewel box,Jewel box,Decor & lighting,39,furniture_gem_drawers,1,Decor & Lighting,Display & Collectibles,Office & Studio > Office Storage & Supplies
+466,Jumbo clock,prop_am_clock_digital_01a,Sunday morning 2,Sunday morning,Kitchen & dining,199,furniture_digital_clock,1,Decor & Lighting,Decorative Accents & Sculptures,Bedroom & Bathroom > Bedroom Accessories
+467,Ceramic jug,prop_am_jug_ceramic_01a,Tea room 2,Tea room,Kitchen & dining,19,furniture_ceramic_jug,1,Kitchen & Dining,Coffee & Tea,Kitchen & Dining > Tableware & Serving
+468,Listening loveseat,prop_am_sofa_31a_2s,Listening room,Listening room,Living & seating,579,furniture_listening_seat,1,Living & Seating,Sofas & Loveseats,
+469,VIP lounge table,mint_vip_lounge_table_sb01_clb1b_01a,Listening room,Listening room,Living & seating,219,furniture_vip_table,1,Living & Seating,Coffee & Side Tables,Kitchen & Dining > Home Bar & Drinks
+470,CD rack,prop_am_cd_storage_01a,Listening room,Listening room,Living & seating,35,furniture_disc_rack,1,Entertainment & Hobbies,Music & Instruments,Storage & Utility > General Storage & Utility
+471,Urn lamp,prop_am_light_table_urn_01a,Listening room,Listening room,Living & seating,69,furniture_urn_lamp,1,Decor & Lighting,Table & Accent Lamps,Decor & Lighting > Decorative Accents & Sculptures
+472,Shag rug,mint_rugfluffy_01a,Listening room,Listening room,Living & seating,119,furniture_shag_rug,1,Decor & Lighting,Rugs & Mats,
+473,Anthurium,veg_pot_anthurium_int_01,Conservatory,Conservatory,Outdoor & garden,35,furniture_anthurium,1,Outdoor & Garden,Plants & Flowers,
+474,Potted orchid,veg_pot_orchid_int_01,Conservatory,Conservatory,Outdoor & garden,39,furniture_orchid,1,Outdoor & Garden,Plants & Flowers,
+475,Spider plant,veg_pot_spider_med_01,Conservatory,Conservatory,Outdoor & garden,25,furniture_spider_plant,1,Outdoor & Garden,Plants & Flowers,
+476,Cast iron plant,veg_pot_aspidistra_int_01,Conservatory,Conservatory,Outdoor & garden,49,furniture_aspidistra,1,Outdoor & Garden,Plants & Flowers,
+477,Bromeliad,veg_pot_bromeliad_int_01,Conservatory,Conservatory,Outdoor & garden,29,furniture_bromeliad,1,Outdoor & Garden,Plants & Flowers,
+478,Chinese evergreen,veg_pot_aglaonema_med_01,Conservatory,Conservatory,Outdoor & garden,35,furniture_aglaonema,1,Outdoor & Garden,Plants & Flowers,
+479,Workshop table,prop_am_tool_table_01a,Woodshop,Workshop,Office & studio,179,furniture_joinery_table,1,Storage & Utility,Workshop & Tools,Office & Studio > Desks & Worktables
+480,Sawhorse,prop_am_tool_sawhorse_01a,Woodshop,Workshop,Office & studio,39,furniture_sawhorse,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment
+481,Table saw,prop_am_tool_tablesaw_01a,Woodshop,Workshop,Office & studio,379,furniture_table_saw,1,Storage & Utility,Workshop & Tools,
+482,Miter saw,prop_am_tool_mitresaw_01a,Woodshop,Workshop,Office & studio,239,furniture_miter_saw,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment
+483,Bench vise,prop_am_tool_bench_vice_01a,Woodshop,Workshop,Office & studio,69,furniture_bench_vise,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment
+484,Extension cord reel,prop_am_tool_powerreel_01a,Woodshop,Workshop,Office & studio,49,furniture_cord_reel,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment
+485,Fortune table,prop_am_table_spiritual_01a,Fortune parlor,Fortune parlor,Living & seating,179,furniture_oracle_table,1,Living & Seating,Coffee & Side Tables,
+486,Pew bench,prop_am_bench_pew_01a,Fortune parlor,Fortune parlor,Living & seating,259,furniture_pew,1,Living & Seating,Benches & Ottomans,
+487,Parlor lantern,prop_am_light_lantern_01b,Fortune parlor,Fortune parlor,Living & seating,49,furniture_glow_lantern,1,Decor & Lighting,Table & Accent Lamps,Decor & Lighting > Decorative Accents & Sculptures
+488,Crystal ball,prop_am_orn_crystal_ball_01a,Fortune parlor,Fortune parlor,Living & seating,35,furniture_crystal_ball,1,Decor & Lighting,Decorative Accents & Sculptures,Decor & Lighting > Display & Collectibles
+489,Singing bowl,prop_am_orn_spiritual_bowl_singing_01a,Fortune parlor,Fortune parlor,Living & seating,29,furniture_singing_bowl,1,Decor & Lighting,Decorative Accents & Sculptures,Entertainment & Hobbies > Music & Instruments
+490,Stuffed peacock,mint_peacock_taxidermy_01,Fortune parlor,Fortune parlor,Living & seating,399,furniture_peacock,1,Decor & Lighting,Decorative Accents & Sculptures,Decor & Lighting > Display & Collectibles
+491,Starter sofa,prop_am_sofa_13a_2s,Starter flat,Starter flat,Decor & lighting,249,furniture_starter_sofa,1,Living & Seating,Sofas & Loveseats,
+492,Plastic table,prop_am_table_plastic_01a,Starter flat,Starter flat,Decor & lighting,39,furniture_plastic_table,1,Kitchen & Dining,Dining Tables & Sets,Outdoor & Garden > Outdoor Tables
+493,Plastic cupboard,prop_am_cupboard_plastic_01a,Starter flat,Starter flat,Decor & lighting,69,furniture_plastic_cupboard,1,Storage & Utility,General Storage & Utility,
+494,Cylinder lamp,prop_am_light_table_cylinder_02a,Starter flat,Starter flat,Decor & lighting,25,furniture_cylinder_lamp,1,Decor & Lighting,Table & Accent Lamps,
+495,Rubber mat,mint_mat_rubber_01a,Starter flat,Starter flat,Decor & lighting,12,furniture_rubber_mat,1,Decor & Lighting,Rugs & Mats,Storage & Utility > Workshop & Tools
+496,Shop anvil,prop_am_tool_anvil_01a,Service bay,Service bay,Office & studio,199,furniture_shop_anvil,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment
+497,Wheel balancer,prop_am_wheel_balancer_01a,Service bay,Service bay,Office & studio,949,furniture_wheel_balancer,1,Storage & Utility,Garage & Auto Equipment,Storage & Utility > Workshop & Tools
+498,Plasma cutter cart,prop_am_trolley_cutterplasma_01a,Service bay,Service bay,Office & studio,379,furniture_plasma_cart,1,Storage & Utility,Workshop & Tools,Storage & Utility > Garage & Auto Equipment
+499,Axle stand,prop_am_axle_stand_01a,Service bay,Service bay,Office & studio,29,furniture_axle_stand,1,Storage & Utility,Garage & Auto Equipment,Storage & Utility > Workshop & Tools
+500,Motocross stand,prop_am_racing_stand_mxbike_01a,Service bay,Service bay,Office & studio,69,furniture_mx_stand,1,Storage & Utility,Garage & Auto Equipment,Entertainment & Hobbies > Fitness & Sports
+501,Motocross helmet,prop_am_helmet_motorbike_offroad_01a,Service bay,Service bay,Office & studio,149,furniture_mx_helmet,1,Storage & Utility,Garage & Auto Equipment,Entertainment & Hobbies > Fitness & Sports
+502,Metal prep table,prop_am_table_metal_01a,Test kitchen,Test kitchen,Kitchen & dining,169,furniture_prep_table,1,Kitchen & Dining,Dining Tables & Sets,Kitchen & Dining > Cookware & Prep
+503,Steel sink,mint_sink_steel_01a,Test kitchen,Test kitchen,Kitchen & dining,299,furniture_steel_sink,1,Kitchen & Dining,Kitchen Storage & Fixtures,
+504,Commercial grill,mint_grill_commercial_01a,Test kitchen,Test kitchen,Kitchen & dining,749,furniture_flat_grill,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Vending & Commercial Equipment
+505,Deep fryer,mint_fryer_commercial_01a,Test kitchen,Test kitchen,Kitchen & dining,549,furniture_deep_fryer,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Vending & Commercial Equipment
+506,Hot water urn,prop_am_kettle_urn_01a,Test kitchen,Test kitchen,Kitchen & dining,79,furniture_kettle_urn,1,Kitchen & Dining,Kitchen Appliances,Kitchen & Dining > Coffee & Tea
+507,Dish rack,prop_am_dishrack_01a,Test kitchen,Test kitchen,Kitchen & dining,19,furniture_dish_rack,1,Kitchen & Dining,Kitchen Storage & Fixtures,Kitchen & Dining > Tableware & Serving
+508,Ball return,mint_bowling_ball_dispenser_01a,Bowling night,Game night,Living & seating,899,furniture_ball_return,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Fitness & Sports
+509,Bowling ramp,prop_am_bowling_ramp_01a,Bowling night,Game night,Living & seating,149,furniture_bowling_ramp,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Fitness & Sports
+510,Bowling pin,prop_am_bowling_pin_01a,Bowling night,Game night,Living & seating,14,furniture_bowling_pin,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Fitness & Sports
+511,Den armchair,prop_am_sofa_20a_1s,Collector den,Gallery,Living & seating,329,furniture_den_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+512,Wood desk with drawers,prop_am_table_wood_03a,Collector den,Gallery,Living & seating,139,furniture_den_table,1,Office & Studio,Desks & Worktables,
+513,Utility shelving,prop_am_shelf_wood_modular_01a,Collector den,Gallery,Living & seating,115,furniture_modular_shelf,1,Storage & Utility,General Storage & Utility,Storage & Utility > Workshop & Tools
+514,Car book set,prop_am_books_cars_01a,Collector den,Gallery,Living & seating,35,furniture_motor_books,1,Office & Studio,Books & Reading Accessories,
+515,Model car,prop_am_orn_car_01a,Collector den,Gallery,Living & seating,39,furniture_model_car,1,Decor & Lighting,Display & Collectibles,Storage & Utility > Garage & Auto Equipment | Decor & Lighting > Decorative Accents & Sculptures
+516,Folded throw,prop_am_blanket_fold_01a,Collector den,Gallery,Living & seating,29,furniture_throw_blanket,1,Bedroom & Bathroom,Bedroom Accessories,
+517,Candelabra,prop_am_candelabra_01a,Accent lighting,Accent lighting,Decor & lighting,59,furniture_candelabra,1,Decor & Lighting,Decorative Accents & Sculptures,Kitchen & Dining > Tableware & Serving
+518,Bouillotte lamp,prop_am_light_table_bouillotte_01a,Accent lighting,Accent lighting,Decor & lighting,99,furniture_bouillotte,1,Decor & Lighting,Table & Accent Lamps,
+519,Cordless drum lamp,prop_am_light_table_cordless_drum_01a,Accent lighting,Accent lighting,Decor & lighting,45,furniture_drum_lamp,1,Decor & Lighting,Table & Accent Lamps,
+520,Vanity ring light,prop_am_light_table_vanity_01a,Accent lighting,Accent lighting,Decor & lighting,49,furniture_vanity_light,1,Decor & Lighting,Table & Accent Lamps,Bedroom & Bathroom > Salon & Spa Equipment
+521,Plastic shelving,prop_am_shelf_plastic_01a,Utility room,Utility,Office & studio,59,furniture_poly_shelves,1,Storage & Utility,General Storage & Utility,
+522,Step platform,prop_am_step_platform_01a,Utility room,Utility,Office & studio,39,furniture_step_platform,1,Storage & Utility,General Storage & Utility,Storage & Utility > Workshop & Tools
+523,Flatbed cart,prop_am_trolley_flatbed_01a,Utility room,Utility,Office & studio,89,furniture_flatbed_cart,1,Storage & Utility,General Storage & Utility,Storage & Utility > Workshop & Tools
+524,Pressure washer,prop_am_pressurewasher_electric_01a,Utility room,Utility,Office & studio,169,furniture_pressure_washer,1,Storage & Utility,Laundry & Cleaning,Storage & Utility > Garage & Auto Equipment
+525,Mop bucket,prop_am_mopbucket_01a,Utility room,Utility,Office & studio,29,furniture_mop_bucket,1,Storage & Utility,Laundry & Cleaning,Storage & Utility > Bins & Baskets
+526,Plastic basket,prop_am_basket_plastic_01a,Utility room,Utility,Office & studio,12,furniture_poly_basket,1,Storage & Utility,Bins & Baskets,Storage & Utility > Laundry & Cleaning
+527,Bonsai tree,veg_pot_bonsai_int_01,Window garden,Window garden,Outdoor & garden,69,furniture_bonsai,1,Outdoor & Garden,Plants & Flowers,Decor & Lighting > Decorative Accents & Sculptures
+528,Potted succulent,veg_pot_succulent_int_01,Window garden,Window garden,Outdoor & garden,15,furniture_succulent,1,Outdoor & Garden,Plants & Flowers,
+529,Philodendron,veg_pot_philodendron_int_01,Window garden,Window garden,Outdoor & garden,39,furniture_philodendron,1,Outdoor & Garden,Plants & Flowers,
+530,Potted parsley,veg_pot_parsley_int_01,Window garden,Window garden,Outdoor & garden,9,furniture_parsley,1,Outdoor & Garden,Plants & Flowers,Kitchen & Dining > Cookware & Prep
+531,Roses in a pitcher,veg_pot_roses_int_03,Window garden,Window garden,Outdoor & garden,35,furniture_roses,1,Outdoor & Garden,Plants & Flowers,Decor & Lighting > Decorative Accents & Sculptures
+532,Editing desk,prop_am_desk_office_08a,Photo studio,Photo studio,Office & studio,199,furniture_edit_desk,1,Office & Studio,Desks & Worktables,
+533,Editing chair,prop_am_chair_office_05a,Photo studio,Photo studio,Office & studio,129,furniture_edit_chair,1,Office & Studio,Office Chairs & Seating,Office & Studio > Art & Studio Equipment
+534,Equipment drawers,prop_am_cabinet_drawers_03a,Photo studio,Photo studio,Office & studio,99,furniture_gear_drawers,1,Office & Studio,Office Storage & Supplies,Office & Studio > Art & Studio Equipment | Storage & Utility > General Storage & Utility
+535,Film camera,prop_am_camera_analog_01a,Photo studio,Photo studio,Office & studio,149,furniture_film_camera,1,Office & Studio,Art & Studio Equipment,
+536,Studio reflector,prop_am_camera_reflector_01a,Photo studio,Photo studio,Office & studio,39,furniture_studio_reflector,1,Office & Studio,Art & Studio Equipment,
+537,Makeup case,prop_am_case_makeup_01a,Photo studio,Photo studio,Office & studio,45,furniture_makeup_case,1,Office & Studio,Art & Studio Equipment,Bedroom & Bathroom > Salon & Spa Equipment
+538,Game night table,prop_am_table_dining_04a,Game night,Game night,Living & seating,179,furniture_game_night_table,1,Entertainment & Hobbies,Games & Arcades,Kitchen & Dining > Dining Tables & Sets
+539,Game night chair,prop_am_chair_wood_09a,Game night,Game night,Living & seating,49,furniture_player_chair,1,Entertainment & Hobbies,Games & Arcades,Living & Seating > Chairs & Stools | Kitchen & Dining > Dining Chairs & Stools
+540,Cronyism board game,prop_am_boardgame_cronyism_01a,Game night,Game night,Living & seating,24,furniture_cronyism_game,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Kids & Toys
+541,Party game mat,prop_am_boardgame_twister_mat_01a,Game night,Game night,Living & seating,19,furniture_party_mat,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > Kids & Toys | Decor & Lighting > Rugs & Mats
+542,Candy bowl,prop_am_candy_bowl_01a,Game night,Game night,Living & seating,12,furniture_candy_bowl,1,Kitchen & Dining,Tableware & Serving,Entertainment & Hobbies > Games & Arcades
+543,Brass floor lamp,prop_am_light_floor_torchiere_01a,Game night,Game night,Living & seating,79,furniture_torchiere,1,Decor & Lighting,Floor & Standing Lamps,
+544,Carved console table,prop_am_table_console_03a,Record shop,Listening room,Living & seating,149,furniture_record_console,1,Living & Seating,Console & Entry Tables,
+545,Tufted listening chair,prop_am_chair_leather_02a,Record shop,Listening room,Living & seating,299,furniture_listening_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+546,Audio control box,prop_am_turntable_box_01a,Record shop,Listening room,Living & seating,69,furniture_turntable_case,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+547,Cassette boombox,prop_am_stereo_02a,Record shop,Listening room,Living & seating,159,furniture_shelf_stereo,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+548,Tape recorder,prop_am_tape_recorder_01a,Record shop,Listening room,Living & seating,59,furniture_tape_recorder,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+549,Bake sale table,mint_table_display_01a,Bake sale,Bake sale,Kitchen & dining,119,furniture_bake_table,1,Kitchen & Dining,Vending & Commercial Equipment,
+550,Cash register,prop_am_till_01a,Bake sale,Bake sale,Kitchen & dining,189,furniture_cash_register,1,Kitchen & Dining,Vending & Commercial Equipment,Office & Studio > Computers & Office Equipment
+551,Pastry display,prop_am_display_food_01a,Bake sale,Bake sale,Kitchen & dining,159,furniture_pastry_display,1,Kitchen & Dining,Vending & Commercial Equipment,Kitchen & Dining > Tableware & Serving
+552,Bread basket,prop_am_bread_basket_01a,Bake sale,Bake sale,Kitchen & dining,12,furniture_bread_basket,1,Kitchen & Dining,Tableware & Serving,Kitchen & Dining > Kitchen Storage & Fixtures
+553,Cake dome,prop_am_cake_dome_01a,Bake sale,Bake sale,Kitchen & dining,29,furniture_cake_dome,1,Kitchen & Dining,Tableware & Serving,Kitchen & Dining > Vending & Commercial Equipment
+554,Coffee carafe,prop_am_coffee_jug_01a,Bake sale,Bake sale,Kitchen & dining,19,furniture_coffee_carafe,1,Kitchen & Dining,Coffee & Tea,Kitchen & Dining > Tableware & Serving
+555,Library bookcase,prop_am_shelf_book_02a,Book club,Book club,Office & studio,219,furniture_book_club_case,1,Storage & Utility,General Storage & Utility,Office & Studio > Books & Reading Accessories
+556,Library armchair,prop_am_chair_arm_12a,Book club,Book club,Office & studio,329,furniture_book_club_chair,1,Living & Seating,Armchairs & Lounge Chairs,
+557,Library side table,prop_am_table_side_14a,Book club,Book club,Office & studio,89,furniture_book_club_table,1,Living & Seating,Coffee & Side Tables,
+558,Swing reading lamp,prop_am_light_table_task_swing_03a,Book club,Book club,Office & studio,45,furniture_reader_lamp,1,Decor & Lighting,Table & Accent Lamps,Office & Studio > Desks & Worktables | Office & Studio > Books & Reading Accessories
+559,Architecture books,prop_am_book_architecture_stack_01a,Book club,Book club,Office & studio,49,furniture_architecture_books,1,Office & Studio,Books & Reading Accessories,Office & Studio > Art & Studio Equipment
+560,Card index,prop_am_cardindex_01a,Book club,Book club,Office & studio,19,furniture_card_index,1,Office & Studio,Office Storage & Supplies,Office & Studio > Books & Reading Accessories
+561,Wine tasting table,prop_am_table_dining_09a,Tasting room,Tasting room,Living & seating,219,furniture_tasting_table,1,Kitchen & Dining,Dining Tables & Sets,Kitchen & Dining > Home Bar & Drinks
+562,Cellar chair,prop_am_chair_wood_15a,Tasting room,Tasting room,Living & seating,69,furniture_tasting_chair,1,Kitchen & Dining,Dining Chairs & Stools,Living & Seating > Chairs & Stools | Kitchen & Dining > Home Bar & Drinks
+563,Wine bottle set,prop_am_wine_row_01a,Tasting room,Tasting room,Living & seating,59,furniture_wine_row,1,Kitchen & Dining,Home Bar & Drinks,
+564,Sangria pitcher,prop_am_jug_sangria_01a,Tasting room,Tasting room,Living & seating,24,furniture_sangria,1,Kitchen & Dining,Home Bar & Drinks,Kitchen & Dining > Tableware & Serving
+565,Dinner candlestick,prop_am_candlestick_02a,Tasting room,Tasting room,Living & seating,15,furniture_dinner_candle,1,Decor & Lighting,Decorative Accents & Sculptures,Kitchen & Dining > Tableware & Serving
+566,Terrarium console,prop_am_table_console_06a,Animal room,Animal room,Decor & lighting,169,furniture_terrarium_stand,1,Pets & Animals,Pet Beds & Housing,Living & Seating > Console & Entry Tables | Decor & Lighting > Display & Collectibles
+567,Reptile terrarium,prop_am_terrarium_reptile_01a,Animal room,Animal room,Decor & lighting,129,furniture_reptile_tank,1,Pets & Animals,Pet Beds & Housing,Decor & Lighting > Display & Collectibles
+568,Snake enclosure rack,prop_am_rack_wood_snake_01a,Animal room,Animal room,Decor & lighting,259,furniture_snake_rack,1,Pets & Animals,Pet Beds & Housing,
+569,Round wire cage,prop_am_birdcage_02a,Animal room,Animal room,Decor & lighting,99,furniture_parrot_cage,1,Pets & Animals,Pet Beds & Housing,Decor & Lighting > Decorative Accents & Sculptures
+570,Pet crate,prop_am_cage_pet_01a,Animal room,Animal room,Decor & lighting,69,furniture_pet_crate,1,Pets & Animals,Pet Beds & Housing,
+571,Airport lounge bench,prop_am_bench_wait_03a,Departures,Departures,Office & studio,219,furniture_terminal_bench,1,Living & Seating,Benches & Ottomans,Office & Studio > Office Chairs & Seating
+572,Terminal coffee table,prop_am_table_coffee_27a,Departures,Departures,Office & studio,139,furniture_terminal_table,1,Living & Seating,Coffee & Side Tables,
+573,Lounge magazine stand,prop_am_magazine_rack_02a,Departures,Departures,Office & studio,59,furniture_terminal_rack,1,Office & Studio,Books & Reading Accessories,
+574,Airport luggage cart,prop_am_airport_trolley_02a,Departures,Departures,Office & studio,159,furniture_airport_cart,1,Storage & Utility,Entryway & Clothing Storage,Storage & Utility > General Storage & Utility
+575,Travel case,prop_am_luggage_04a,Departures,Departures,Office & studio,89,furniture_travel_case,1,Storage & Utility,Entryway & Clothing Storage,
+576,Travel guides,prop_am_book_travel_stack_01a,Departures,Departures,Office & studio,35,furniture_travel_guides,1,Office & Studio,Books & Reading Accessories,
+577,Studio headphones,prop_am_headphones_pro_01a,Record shop 2,Listening room,Living & seating,89,furniture_studio_headphones,1,Entertainment & Hobbies,Music & Instruments,Entertainment & Hobbies > TV & Audio
+578,Cellar bottle rack,prop_am_winerack_01a,Tasting room 2,Tasting room,Living & seating,99,furniture_cellar_rack,1,Kitchen & Dining,Home Bar & Drinks,Storage & Utility > General Storage & Utility
+579,Upright arcade,prop_am_arcade_game_02a,Penny arcade,Game night,Living & seating,1199,furniture_arcade_upright,1,Entertainment & Hobbies,Games & Arcades,Entertainment & Hobbies > TV & Audio
+580,Arcade stool,prop_am_chair_stool_03a,Penny arcade,Game night,Living & seating,59,furniture_arcade_stool,1,Entertainment & Hobbies,Games & Arcades,Living & Seating > Chairs & Stools
+581,Soda machine,prop_am_vending_soda_01a,Penny arcade,Game night,Living & seating,949,furniture_arcade_soda,1,Kitchen & Dining,Vending & Commercial Equipment,Entertainment & Hobbies > Games & Arcades
+582,Candy counter display,prop_am_candy_disp_01a,Penny arcade,Game night,Living & seating,89,furniture_arcade_candy,1,Entertainment & Hobbies,Games & Arcades,Kitchen & Dining > Vending & Commercial Equipment
+583,Prize showcase,prop_am_cabinet_display_04a,Penny arcade,Game night,Living & seating,369,furniture_arcade_prizes,1,Entertainment & Hobbies,Games & Arcades,Decor & Lighting > Display & Collectibles
+584,Prize teddy,prop_am_toy_teddy_01a,Penny arcade,Game night,Living & seating,19,furniture_arcade_bear,1,Entertainment & Hobbies,Kids & Toys,Entertainment & Hobbies > Games & Arcades
+585,Recovery bed,prop_am_bed_medical_01a,PandaMed suite,PandaMed suite,Bedroom & bathroom,1499,furniture_ward_bed,1,Bedroom & Bathroom,Medical & Care Equipment,Bedroom & Bathroom > Beds & Cribs
+586,Clinic cart,prop_am_cart_medical_02a,PandaMed suite,PandaMed suite,Bedroom & bathroom,349,furniture_ward_cart,1,Bedroom & Bathroom,Medical & Care Equipment,Storage & Utility > General Storage & Utility
+587,Waiting room chair,prop_am_chair_waiting_03a,PandaMed suite,PandaMed suite,Bedroom & bathroom,99,furniture_ward_visitor,1,Bedroom & Bathroom,Medical & Care Equipment,Office & Studio > Office Chairs & Seating
+588,Bedside monitor,prop_am_monitor_medical_01a,PandaMed suite,PandaMed suite,Bedroom & bathroom,379,furniture_ward_monitor,1,Bedroom & Bathroom,Medical & Care Equipment,
+589,Clinic supply bin,prop_am_storage_medical_01a,PandaMed suite,PandaMed suite,Bedroom & bathroom,29,furniture_ward_storage,1,Bedroom & Bathroom,Medical & Care Equipment,Storage & Utility > Bins & Baskets
+590,Clinic scale,prop_am_scale_medical_01a,PandaMed suite,PandaMed suite,Bedroom & bathroom,129,furniture_ward_scale,1,Bedroom & Bathroom,Medical & Care Equipment,Bedroom & Bathroom > Bathroom Fixtures & Accessories
+591,Night shift desk,prop_am_desk_office_05a,Late shift,Late shift,Bedroom & bathroom,269,furniture_night_office_desk,1,Office & Studio,Desks & Worktables,
+592,Overtime chair,prop_am_chair_office_08a,Late shift,Late shift,Bedroom & bathroom,169,furniture_night_office_chair,1,Office & Studio,Office Chairs & Seating,
+593,Archive drawers,prop_am_cabinet_filing_05a,Late shift,Late shift,Bedroom & bathroom,149,furniture_night_office_file,1,Office & Studio,Office Storage & Supplies,
+594,Fax machine,prop_am_fax_01a,Late shift,Late shift,Bedroom & bathroom,129,furniture_night_office_fax,1,Office & Studio,Computers & Office Equipment,
+595,Shift coat rack,prop_am_coatrack_02a,Late shift,Late shift,Bedroom & bathroom,69,furniture_night_office_rack,1,Storage & Utility,Entryway & Clothing Storage,Office & Studio > Office Storage & Supplies
+596,Coffee vending machine,prop_am_vending_coffee_01a,Late shift,Late shift,Bedroom & bathroom,1049,furniture_night_office_coffee,1,Kitchen & Dining,Vending & Commercial Equipment,Kitchen & Dining > Coffee & Tea
+597,Sunroom loveseat,prop_am_sofa_36a_2s,Sunroom,Sunroom,Living & seating,549,furniture_sunroom_loveseat,1,Living & Seating,Sofas & Loveseats,Outdoor & Garden > Patio & Pool Furniture
+598,Wicker lounge chair,prop_am_chair_wicker_04a,Sunroom,Sunroom,Living & seating,149,furniture_sunroom_wicker,1,Living & Seating,Armchairs & Lounge Chairs,Outdoor & Garden > Patio & Pool Furniture
+599,Sunroom coffee table,prop_am_table_coffee_17a,Sunroom,Sunroom,Living & seating,169,furniture_sunroom_coffee,1,Living & Seating,Coffee & Side Tables,Outdoor & Garden > Outdoor Tables
+600,Sunroom floor lamp,prop_am_light_floor_lamp_05a,Sunroom,Sunroom,Living & seating,89,furniture_sunroom_lamp,1,Decor & Lighting,Floor & Standing Lamps,
+601,Garden bird ornament,prop_am_garden_ornament_bird_02a,Sunroom,Sunroom,Living & seating,29,furniture_sunroom_bird,1,Outdoor & Garden,Garden Decor & Water Features,Decor & Lighting > Decorative Accents & Sculptures
+602,Sunroom fan,prop_am_fan_03a,Sunroom,Sunroom,Living & seating,59,furniture_sunroom_fan,1,Storage & Utility,Heating & Cooling,Outdoor & Garden > Outdoor Lighting & Heating
+603,Small bedside table,prop_am_table_side_small_05a,Bedside basics,Bedside basics,Bedroom & bathroom,49,furniture_bedside_perch,1,Living & Seating,Coffee & Side Tables,Bedroom & Bathroom > Nightstands & Vanities
+604,Box shade lamp,prop_am_light_table_box_02a,Bedside basics,Bedside basics,Bedroom & bathroom,29,furniture_bedside_box_light,1,Decor & Lighting,Table & Accent Lamps,Bedroom & Bathroom > Nightstands & Vanities
+605,Bedside radio,prop_am_radio_alarm_01b,Bedside basics,Bedside basics,Bedroom & bathroom,25,furniture_bedside_radio,1,Entertainment & Hobbies,TV & Audio,Bedroom & Bathroom > Bedroom Accessories
+606,Throw cushion,prop_am_cushion_03a,Bedside basics,Bedside basics,Bedroom & bathroom,15,furniture_bedside_cushion,1,Bedroom & Bathroom,Bedroom Accessories,
+607,Wicker catchall,prop_am_basket_wicker_01a,Bedside basics,Bedside basics,Bedroom & bathroom,19,furniture_bedside_basket,1,Storage & Utility,Bins & Baskets,Bedroom & Bathroom > Bedroom Accessories
+608,Self-care books,prop_am_book_selfcare_stack_01a,Bedside basics,Bedside basics,Bedroom & bathroom,29,furniture_bedside_books,1,Office & Studio,Books & Reading Accessories,Bedroom & Bathroom > Bedroom Accessories
+609,Student desk,prop_am_desk_cheap_02a,Study corner,Study,Office & studio,99,furniture_study_desk,1,Office & Studio,Desks & Worktables,
+610,Study chair,prop_am_chair_office_03a,Study corner,Study,Office & studio,89,furniture_study_chair,1,Office & Studio,Office Chairs & Seating,
+611,Study lamp,prop_am_light_table_task_02a,Study corner,Study,Office & studio,35,furniture_study_light,1,Decor & Lighting,Table & Accent Lamps,Office & Studio > Desks & Worktables
+612,Letter tray,prop_am_tray_filing_01a,Study corner,Study,Office & studio,12,furniture_study_tray,1,Office & Studio,Office Storage & Supplies,
+613,Student laptop,prop_am_laptop_02a,Study corner,Study,Office & studio,449,furniture_study_laptop,1,Office & Studio,Computers & Office Equipment,
+614,Desk wastebasket,prop_am_bin_paper_03a,Study corner,Study,Office & studio,15,furniture_study_bin,1,Office & Studio,Office Storage & Supplies,Storage & Utility > Bins & Baskets
+615,Countertop microwave,prop_am_microwave_04a,Kitchenette,Kitchen,Kitchen & dining,89,furniture_counter_microwave,1,Kitchen & Dining,Kitchen Appliances,
+616,Espresso machine,prop_am_coffee_machine_02a,Kitchenette,Kitchen,Kitchen & dining,89,furniture_counter_coffee,1,Kitchen & Dining,Coffee & Tea,Kitchen & Dining > Kitchen Appliances
+617,Manual citrus press,prop_am_juicer_manual_01a,Kitchenette,Kitchen,Kitchen & dining,25,furniture_counter_press,1,Kitchen & Dining,Cookware & Prep,Kitchen & Dining > Kitchen Appliances
+618,Six coffee mugs,prop_am_cup_mug_stack_01a,Kitchenette,Kitchen,Kitchen & dining,15,furniture_counter_mugs,1,Kitchen & Dining,Coffee & Tea,
+619,Paper towel roll,prop_am_kitchen_roll_02a,Kitchenette,Kitchen,Kitchen & dining,6,furniture_counter_roll,1,Kitchen & Dining,Kitchen Storage & Fixtures,Storage & Utility > Laundry & Cleaning
+620,Two-seat dining table,prop_am_table_dining_02b,Table for two,Table for two,Kitchen & dining,119,furniture_pair_table,1,Kitchen & Dining,Dining Tables & Sets,
+621,Wood dining chair,prop_am_chair_wood_17a,Table for two,Table for two,Kitchen & dining,49,furniture_pair_chair,1,Kitchen & Dining,Dining Chairs & Stools,Living & Seating > Chairs & Stools
+622,Wood serving tray,prop_am_tray_wood_01a,Table for two,Table for two,Kitchen & dining,19,furniture_pair_serving_tray,1,Kitchen & Dining,Tableware & Serving,
+623,Nesting bowls,prop_am_bowl_stack_01a,Table for two,Table for two,Kitchen & dining,19,furniture_pair_bowls,1,Kitchen & Dining,Tableware & Serving,
+624,Condiment caddy,prop_am_caddy_condiment_02a,Table for two,Table for two,Kitchen & dining,15,furniture_pair_caddy,1,Kitchen & Dining,Tableware & Serving,
+625,Dinner candle,prop_am_candle_03a,Table for two,Table for two,Kitchen & dining,9,furniture_pair_candle,1,Decor & Lighting,Decorative Accents & Sculptures,Kitchen & Dining > Tableware & Serving
+626,Rolling media drawers,prop_am_cabinet_drawers_04a,Home theater,Home theater,Living & seating,89,furniture_theater_cabinet,1,Entertainment & Hobbies,TV & Audio,Storage & Utility > General Storage & Utility
+627,Retro antenna TV,prop_am_tv_07a,Home theater,Home theater,Living & seating,59,furniture_theater_tv,1,Entertainment & Hobbies,TV & Audio,Decor & Lighting > Decorative Accents & Sculptures
+628,Tower speaker,prop_am_speaker_03a,Home theater,Home theater,Living & seating,159,furniture_theater_speaker,1,Entertainment & Hobbies,TV & Audio,Entertainment & Hobbies > Music & Instruments
+629,DVD player,prop_am_dvd_player_01a,Home theater,Home theater,Living & seating,49,furniture_theater_dvd_player,1,Entertainment & Hobbies,TV & Audio,
+630,DVD collection,prop_am_dvd_row_02a,Home theater,Home theater,Living & seating,35,furniture_theater_dvd_row,1,Entertainment & Hobbies,TV & Audio,Decor & Lighting > Display & Collectibles
+631,Cushioned movie chair,prop_am_chair_arm_08a,Home theater,Home theater,Living & seating,119,furniture_theater_seat,1,Living & Seating,Armchairs & Lounge Chairs,Entertainment & Hobbies > TV & Audio
+632,Cutting board,prop_am_chopping_board_02a,Meal prep,Meal prep,Kitchen & dining,19,furniture_prep_board,1,Kitchen & Dining,Cookware & Prep,
+633,Kitchen knife block,prop_am_knife_block_01a,Meal prep,Meal prep,Kitchen & dining,59,furniture_prep_block,1,Kitchen & Dining,Cookware & Prep,Kitchen & Dining > Kitchen Storage & Fixtures
+634,Herb jar,prop_am_jar_herb_01a,Meal prep,Meal prep,Kitchen & dining,8,furniture_prep_herb_jar,1,Kitchen & Dining,Cookware & Prep,Kitchen & Dining > Kitchen Storage & Fixtures
+635,Frying pan,prop_am_pan_01a,Meal prep,Meal prep,Kitchen & dining,29,furniture_prep_pan,1,Kitchen & Dining,Cookware & Prep,
+636,Dinner plate stack,prop_am_plate_stack_01a,Meal prep,Meal prep,Kitchen & dining,25,furniture_prep_plates,1,Kitchen & Dining,Cookware & Prep,Kitchen & Dining > Tableware & Serving
+637,Cooking utensil crock,prop_am_utensils_holder_01a,Meal prep,Meal prep,Kitchen & dining,15,furniture_prep_holder,1,Kitchen & Dining,Cookware & Prep,Kitchen & Dining > Kitchen Storage & Fixtures
+638,Bedroom chest of drawers,prop_am_drawers_unit_02a,Closet storage,Closet storage,Bedroom & bathroom,179,furniture_closet_drawers,1,Bedroom & Bathroom,Dressers & Wardrobes,
+639,Clothes hamper,prop_am_laundrybasket_02a,Closet storage,Closet storage,Bedroom & bathroom,25,furniture_closet_hamper,1,Storage & Utility,Laundry & Cleaning,Storage & Utility > Bins & Baskets
+640,Closet organizer tray,prop_am_storage_tub_03a,Closet storage,Closet storage,Bedroom & bathroom,19,furniture_closet_tub,1,Storage & Utility,Entryway & Clothing Storage,
+641,Shoe box,prop_am_shoe_box_generic_01a,Closet storage,Closet storage,Bedroom & bathroom,6,furniture_closet_shoes,1,Storage & Utility,Entryway & Clothing Storage,
+642,Dressing chair,prop_am_chair_modern_09a,Closet storage,Closet storage,Bedroom & bathroom,69,furniture_closet_chair,1,Bedroom & Bathroom,Nightstands & Vanities,Living & Seating > Armchairs & Lounge Chairs | Bedroom & Bathroom > Salon & Spa Equipment
+643,Practice stool,prop_am_chair_stool_08a,Jam session,Music room,Living & seating,49,furniture_jam_stool,1,Entertainment & Hobbies,Music & Instruments,Living & Seating > Chairs & Stools
+644,Acoustic guitar,prop_am_guitar_acoustic_01a,Jam session,Music room,Living & seating,149,furniture_jam_acoustic,1,Entertainment & Hobbies,Music & Instruments,
+645,Recording microphone,prop_am_mic_recording_01a,Jam session,Music room,Living & seating,89,furniture_jam_mic,1,Entertainment & Hobbies,Music & Instruments,Office & Studio > Art & Studio Equipment
+646,Practice keyboard,prop_am_piano_keyboard_02a,Jam session,Music room,Living & seating,199,furniture_jam_keys,1,Entertainment & Hobbies,Music & Instruments,
+647,Garment bag,prop_am_luggage_garment_01a,Backstage,Music room,Living & seating,39,furniture_closet_bag,1,Storage & Utility,Entryway & Clothing Storage,Office & Studio > Art & Studio Equipment
+648,Electric guitar,prop_am_guitar_electric_02a,Backstage,Music room,Living & seating,249,furniture_jam_electric,1,Entertainment & Hobbies,Music & Instruments,
+649,Practice headphones,prop_am_headphones_01a,Backstage,Music room,Living & seating,59,furniture_jam_phones,1,Entertainment & Hobbies,Music & Instruments,Entertainment & Hobbies > TV & Audio
+650,Courtside armchair,prop_am_chair_arm_06a,Fan lounge,Lounge,Living & seating,239,furniture_fan_seat,1,Living & Seating,Armchairs & Lounge Chairs,
+651,Trophy console,prop_am_table_console_05a,Fan lounge,Lounge,Living & seating,159,furniture_fan_table,1,Living & Seating,Console & Entry Tables,Entertainment & Hobbies > Fitness & Sports | Decor & Lighting > Display & Collectibles
+652,Golf bag,prop_am_golf_bag_01a,Fan lounge,Lounge,Living & seating,119,furniture_fan_golf,1,Entertainment & Hobbies,Fitness & Sports,
+653,Empty display case,prop_am_orn_basketball_signed_01a,Fan lounge,Lounge,Living & seating,29,furniture_fan_hoops,1,Entertainment & Hobbies,Fitness & Sports,Decor & Lighting > Display & Collectibles
+654,Signed football,prop_am_orn_football_signed_01a,Fan lounge,Lounge,Living & seating,79,furniture_fan_football,1,Entertainment & Hobbies,Fitness & Sports,Decor & Lighting > Display & Collectibles
+655,Championship trophy,prop_am_trophy_generic_03a,Fan lounge,Lounge,Living & seating,49,furniture_fan_prize,1,Entertainment & Hobbies,Fitness & Sports,Decor & Lighting > Display & Collectibles
+656,Bathroom stool,prop_am_chair_stool_11a,Guest bath,Guest bath,Bedroom & bathroom,39,furniture_bath_perch,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,Living & Seating > Chairs & Stools
+657,Rolled bath towel,prop_am_towel_roll_01a,Guest bath,Guest bath,Bedroom & bathroom,12,furniture_bath_roll,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+658,Tissue box,prop_am_tissue_box_02a,Guest bath,Guest bath,Bedroom & bathroom,5,furniture_bath_tissue,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+659,Hand soap bottle,prop_am_soap_bottle_02a,Guest bath,Guest bath,Bedroom & bathroom,8,furniture_bath_pump,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+660,Guest toiletries,prop_am_toiletries_row_01a,Guest bath,Guest bath,Bedroom & bathroom,25,furniture_bath_toiletries,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,
+661,Spare toilet rolls,prop_am_toiletroll_pack_01a,Guest bath,Guest bath,Bedroom & bathroom,12,furniture_bath_paper,1,Bedroom & Bathroom,Bathroom Fixtures & Accessories,

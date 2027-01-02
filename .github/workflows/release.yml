@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Fork version (MAJOR.MINOR.PATCH)
+        required: true
+        default: '9.0.0'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Resolve and validate release version
+        id: version
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '${{ inputs.version }}' }
+          if ($version -cnotmatch '^\d+\.\d+\.\d+$') { throw "Invalid version: $version" }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -cne "v$version") { throw "Release tags must be vMAJOR.MINOR.PATCH." }
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -and $env:GITHUB_REF -cne 'refs/heads/main') { throw 'Manual releases must run from main.' }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            git merge-base --is-ancestor $env:GITHUB_SHA origin/main
+            if ($LASTEXITCODE -ne 0) { throw 'Release tags must point to a commit on main.' }
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=v$version" >> $env:GITHUB_OUTPUT
+      - name: Check plugin staging offline
+        run: .\scripts\tests\build-pandamart.ps1
+      - name: Run Python checks
+        run: python -m unittest discover -s scripts/tests -p "test_*.py"
+      - name: Run Windows plugin, map and native-signature checks
+        run: |
+          cargo test --locked -p phonemod --lib vise --target x86_64-pc-windows-msvc
+          cargo test --locked -p phonemod --lib shopmap::tests --target x86_64-pc-windows-msvc
+          cargo test --locked -p modsig --lib --target x86_64-pc-windows-msvc
+      - name: Build and stage a fresh release
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP ('pandamart-release-' + [guid]::NewGuid().ToString('N'))
+          .\scripts\build-pandamart.ps1 -ReleaseDir $stage -CatalogDir .\assets
+          "PANDAMART_STAGE=$stage" >> $env:GITHUB_ENV
+      - name: Package and verify the ZIP
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "PandaMart-${{ steps.version.outputs.version }}.zip"
+          $notes = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          python .\scripts\package-release.py --release $env:PANDAMART_STAGE --output $zip --version '${{ steps.version.outputs.version }}' --notes-output $notes
+          "PANDAMART_ZIP=$zip" >> $env:GITHUB_ENV
+          "PANDAMART_NOTES=$notes" >> $env:GITHUB_ENV
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ steps.version.outputs.tag }}'
+          $title = 'PandaMart ${{ steps.version.outputs.version }}'
+          $releases = gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName
+          if ($LASTEXITCODE -ne 0) { throw 'Could not list GitHub releases.' }
+          $exists = @($releases | ConvertFrom-Json | Where-Object { $_.tagName -ceq $tag }).Count -gt 0
+          if ($exists) {
+            gh release edit $tag --repo $env:GITHUB_REPOSITORY --title $title --notes-file $env:PANDAMART_NOTES
+            if ($LASTEXITCODE -ne 0) { throw 'Release edit failed.' }
+            gh release upload $tag $env:PANDAMART_ZIP --repo $env:GITHUB_REPOSITORY --clobber
+          } else {
+            gh release create $tag $env:PANDAMART_ZIP --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title $title --notes-file $env:PANDAMART_NOTES
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Release publishing failed.' }
