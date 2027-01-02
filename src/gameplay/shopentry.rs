@@ -940,7 +940,8 @@ unsafe fn step(image: usize, handler: usize, s: &mut State, now: u64) {
             s.owned_at = now + 4000;
             let inventory = call(image + INVENTORY_ID_FROM_PED, &[me[0], me[1]])[0] as u32;
             for (i, w) in WAYS.iter().enumerate() {
-                let owned = if is_deed(w.key) {
+                let enabled = crate::shopfeatures::allowed(w.key);
+                let owned = enabled && if is_deed(w.key) {
                     owned(w.key)
                 } else {
                     call(image + COUNT_WITH_ITEMID, &[u64::from(inventory), u64::from(w.key), 0])[0] as i64 > 0 || crate::business::owns(w.key)

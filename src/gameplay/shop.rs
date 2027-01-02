@@ -672,7 +672,9 @@ fn work(original: usize) {
     if *SHOP_ON.get_or_init(|| larp_core::given::var("LARP_SHOP").as_deref() == Some("1")) {
         let image = IMAGE.load(Ordering::Relaxed);
         let now = STARTED.get_or_init(Instant::now).elapsed().as_millis() as u64;
-        crate::shopentry::tick(image, original);
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Garages) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Businesses) {
+            crate::shopentry::tick(image, original);
+        }
         // SAFETY: inside a script's call of a native, on its thread; the
         // natives these call are this image's (each module checks the build
         // before it acts; modsave's natives only read).
@@ -681,8 +683,8 @@ fn work(original: usize) {
             crate::shopmoney::tick(image);
             crate::shopbag::tick(image);
         }
-        crate::business::tick(image, original);
-        crate::shopempire::tick(image, original);
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Businesses) { crate::business::tick(image, original); }
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Empire) { crate::shopempire::tick(image, original); }
         crate::shopmap::tick(image);
         // SAFETY: as above.
         unsafe { crate::shopclock::tick(image, now) };
@@ -695,33 +697,33 @@ fn work(original: usize) {
         // New rooms from the title's props (shoprooms.rs).
         crate::shoprooms::tick(image, original);
         // Things to do at home: sleep, eat, shower, work out (shophome.rs).
-        crate::shophome::tick(image, original);
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) { crate::shophome::tick(image, original); }
         // The cash stash in the main home (shopstash.rs).
-        crate::shopstash::tick(image, original);
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) { crate::shopstash::tick(image, original); }
         // The homes' packs being bought (shoppacks.rs).
         // SAFETY: as above.
-        unsafe { crate::shoppacks::tick(image, original) };
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Garages) { unsafe { crate::shoppacks::tick(image, original) }; }
         // Pets being bought (shoppets.rs).
         // SAFETY: as above.
-        unsafe { crate::shoppets::tick(image, original) };
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Pets) { unsafe { crate::shoppets::tick(image, original) }; }
         // A yacht's crew being hired (shopyacht.rs).
         // SAFETY: as above.
-        unsafe { crate::shoprooms::yacht::buy_tick(image, original) };
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles) { unsafe { crate::shoprooms::yacht::buy_tick(image, original) }; }
         // The cruise ship being bought (shopcruise.rs).
         // SAFETY: as above.
-        unsafe { crate::shoprooms::cruise::buy_tick(image, original) };
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles) { unsafe { crate::shoprooms::cruise::buy_tick(image, original) }; }
         // Bodyguards: hire fees, wages, their lines (shopguards.rs).
-        if crate::shoprooms::guards::enabled() {
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Guards) && crate::shoprooms::guards::enabled() {
             crate::shoprooms::guards::tick(image, original);
         }
         // Bribes: their charges, the look-away kept (shopbribes.rs).
-        crate::shoprooms::bribes::tick(image, original);
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Bribes) { crate::shoprooms::bribes::tick(image, original); }
         // The parking lot: its purchase, its lines and Hold Y (shoplot.rs).
-        crate::shoprooms::lot::tick(image, original);
-        unsafe { crate::shopvalet::tick(image, original) };
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Garages) { crate::shoprooms::lot::tick(image, original); }
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles) { unsafe { crate::shopvalet::tick(image, original) }; }
         // Business and operation upgrades being bought (shopupgrades.rs).
         // SAFETY: as above.
-        unsafe { crate::business::upgrades::tick(image, original) };
+        if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Businesses) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Empire) { unsafe { crate::business::upgrades::tick(image, original) }; }
     }
     if !PROBE.load(Ordering::Relaxed) {
         return;
@@ -1036,6 +1038,7 @@ pub(crate) fn install(image: usize, host_player: Option<fn() -> [u64; 2]>) -> bo
         crate::shoprooms::install_gym(image);
         // PandaMart's numbers (pandamart.ini) before any row names a price.
         crate::shopconfig::init();
+        menu::set_phone_features(crate::shopfeatures::phone_tabs(), crate::shopfeatures::runtime(crate::shopfeatures::Feature::Empire));
         let mut list: Vec<Entry> = include_str!("vehicles.tsv")
             .lines()
             .filter_map(|l| {
@@ -1097,6 +1100,7 @@ pub(crate) fn install(image: usize, host_player: Option<fn() -> [u64; 2]>) -> bo
         list.extend(crate::business::upgrades::rows());
         // Navigation only. Keep all existing catalogue positions intact.
         list.push(Entry { key: waypoint::DESIGN_OFFICE, name: "Vice Seven lobby".into() });
+        list.retain(|entry| crate::shopfeatures::allowed(entry.key));
         tracing::info!("shop: on (LARP_SHOP), {} rows on the menu's Vehicles page: vehicles, garages, homes, businesses, the empire", list.len());
         larp_hle::settings::shop::offer(list);
         crate::modsave::install();
@@ -1631,6 +1635,10 @@ fn buy_tick() {
                 HOUSE_QUEUE.lock().unwrap_or_else(|e| e.into_inner()).pop().map(|key| (key, menu::live(key).offer_id))
             });
             if let Some((key, offer)) = wanted {
+                if !crate::shopfeatures::allowed(key) {
+                    menu::status("This feature is disabled in pandamart.ini.");
+                    return;
+                }
                 if crate::shopconcierge::is_ours(key) {
                     drop(guard);
                     if let Some(bid) = crate::shopconcierge::act(image, key, offer) {

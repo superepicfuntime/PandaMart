@@ -26,6 +26,20 @@ static STATUS: Mutex<(String, String)> = Mutex::new((String::new(), String::new(
 pub const PANDAMART: u32 = 0x504d_434f; // PMCO
 pub const CHAIRMAN: &str = "Chairman";
 
+static PHONE_FEATURES: AtomicU8 = AtomicU8::new(0x1f);
+
+pub fn set_phone_features(tabs: [bool; 4], empire: bool) {
+    let mask = tabs.iter().enumerate().fold(0, |mask, (i, &on)| mask | (u8::from(on) << i))
+        | (u8::from(empire) << 4);
+    if PHONE_FEATURES.swap(mask, Ordering::AcqRel) != mask { super::phoneapp::refresh(); }
+}
+
+pub(crate) fn phone_tab(tab: usize) -> bool {
+    tab < 4 && PHONE_FEATURES.load(Ordering::Acquire) & (1 << tab) != 0
+}
+
+pub(crate) fn phone_empire() -> bool { PHONE_FEATURES.load(Ordering::Acquire) & (1 << 4) != 0 }
+
 // One poll, including its time, in one atomic load. The ship only reads it
 // during a crossing, so a lost controller must not leave a direction held.
 static WALK: AtomicU64 = AtomicU64::new(0);

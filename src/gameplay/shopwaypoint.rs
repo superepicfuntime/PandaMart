@@ -97,6 +97,10 @@ fn parent(key: u32) -> Option<u32> {
     ROUTES.get()?.iter().find(|r| r.0 == key).map(|r| r.1)
 }
 
+pub(crate) fn feature(key: u32) -> Option<crate::shopfeatures::Feature> {
+    parent(key).and_then(crate::shopfeatures::feature)
+}
+
 pub(crate) fn is_ours(key: u32) -> bool {
     key == DESIGN_OFFICE || (key & 0xffff_0000 == BASE && parent(key).is_some())
 }

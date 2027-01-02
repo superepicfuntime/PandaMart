@@ -1,6 +1,6 @@
 //! Optional Luau bridge for vise-apps, which intercepts only Luau phone calls.
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU16, AtomicU64, Ordering};
 use std::collections::VecDeque;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::core::w;
@@ -27,7 +27,7 @@ struct State {
 }
 
 static STATE: Mutex<State> = Mutex::new(State { asked: false, ids: [None; 2], shell: VecDeque::new() });
-static LAST_MODE: AtomicU8 = AtomicU8::new(0);
+static LAST_MODE: AtomicU16 = AtomicU16::new(0);
 static SHELL_ACTIVE: AtomicBool = AtomicBool::new(false);
 static SHELL_READY: AtomicBool = AtomicBool::new(false);
 static SHELL_PAGE: AtomicU64 = AtomicU64::new(0);
@@ -70,7 +70,9 @@ pub(crate) fn event(name: &str, payload: &str) {
             if action == "open" {
                 SHELL_ACTIVE.store(true, Ordering::Release);
                 if let Some(app) = text_field(payload, "app").and_then(app) {
-                    STATE.lock().unwrap_or_else(|e| e.into_inner()).shell.push_back(("open", app));
+                    if app != "kea" || crate::shopfeatures::furniture() {
+                        STATE.lock().unwrap_or_else(|e| e.into_inner()).shell.push_back(("open", app));
+                    }
                 }
             }
             if action == "close" {
@@ -133,11 +135,13 @@ pub(crate) fn tick() {
     };
     if asked {
         let folder = folder_present();
-        let mode = if folder { "{\"folder\":true,\"shell\":true}" } else { "{\"folder\":false,\"shell\":true}" };
-        if !crate::viseplugin::emit_event("pandamart:phone:mode", mode) {
+        let furniture = crate::shopfeatures::furniture();
+        let tabs = crate::shopfeatures::phone_tabs().iter().enumerate().fold(0u16, |mask, (i, &on)| mask | (u16::from(on) << i));
+        let mode = format!("{{\"folder\":{folder},\"shell\":true,\"furniture\":{furniture},\"tabs\":{tabs}}}");
+        if !crate::viseplugin::emit_event("pandamart:phone:mode", &mode) {
             STATE.lock().unwrap_or_else(|e| e.into_inner()).asked = true;
         } else {
-            let mode = if folder { 3 } else { 4 };
+            let mode = if folder { 1 } else { 2 } | if furniture { 4 } else { 0 } | (tabs << 3);
             if LAST_MODE.swap(mode, Ordering::AcqRel) != mode {
                 tracing::info!("phone bridge: vise-apps {}; VISE phone shell enabled", if folder { "present; Luau owns both tiles" } else { "absent; native tiles remain active" });
             }

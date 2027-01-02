@@ -15,6 +15,7 @@ pub(crate) fn price() -> u32 {
 }
 
 pub(crate) fn owned() -> bool {
+    if !crate::shopfeatures::runtime(crate::shopfeatures::Feature::Medical) { return false; }
     let covered = COVERED.lock().unwrap_or_else(|e| e.into_inner());
     modsave::ready() && *covered
 }

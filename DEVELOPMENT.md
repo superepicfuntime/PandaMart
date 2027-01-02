@@ -87,16 +87,16 @@ DLL. The [Windows checks workflow](.github/workflows/check.yml) runs on pushes,
 pull requests and manual dispatch. The [release workflow](.github/workflows/release.yml)
 runs the same checks, builds from a fresh staging directory, verifies the ZIP
 contents and publishes `PandaMart-<version>.zip`. It runs when a `v*` tag is
-pushed or when manually dispatched from `main` with a version such as `9.0.1`.
+pushed or when manually dispatched from `main` with a version such as `9.0.2`.
 Tag releases must point to a commit on `main`.
 
-To publish 9.0.1 after the changes are on `main`:
+To publish 9.0.2 after the changes are on `main`:
 
 ```powershell
-gh workflow run release.yml -R superepicfuntime/PandaMart --ref main -f version=9.0.1
+gh workflow run release.yml -R superepicfuntime/PandaMart --ref main -f version=9.0.2
 ```
 
-Alternatively, push tag `v9.0.1` to the fork. The workflow creates or updates
+Alternatively, push tag `v9.0.2` to the fork. The workflow creates or updates
 the GitHub Release and uploads the verified ZIP; it does not publish a local
 debug DLL or a local staging artifact.
 
@@ -168,6 +168,15 @@ with game progress. Notifications are debounced for 150 ms, and the two-second
 fallback still runs when notifications are unavailable. Values are read from
 an in-memory snapshot; phone prices refresh after the native cost table is
 available, and Pandakea refreshes its store on the next furniture tick.
+
+The `[features]` section is separate from price settings: toggles are captured
+at startup and require a game restart. All features default to enabled; disabling
+one hides its catalog entries and blocks new purchases, while save restoration
+remains active. Empire depends on Businesses; Pandakea and furniture editing
+depend on Homes. Empty feature tabs are hidden. The feature keys are `homes`,
+`garages`, `businesses`, `empire`, `vehicles`, `furniture`, `pets`,
+`bodyguards`, `bribes`, `medical`, `concierge`, `rides`, and `arms_dealer`.
+`houses` is accepted as an alias for `homes`.
 
 The pause map uses one PandaMart root with area groups: Vice City, Vice Beach,
 West Vice-Dale, Leonard, Kelly, Mariana, Lummox, and Keys & islands. Empire

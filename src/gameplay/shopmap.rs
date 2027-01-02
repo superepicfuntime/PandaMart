@@ -821,26 +821,30 @@ unsafe fn step(image: usize, s: &mut State, now: u64) -> u64 {
         } else if now >= s.wanted_at {
             s.wanted_at = now + 2000;
             let mut wanted = Vec::new();
-            if s.homes_generation == Some(generation) {
+            if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) && s.homes_generation == Some(generation) {
                 wanted.extend(home_markers(&s.homes));
             }
-            wanted.extend(island_marker(crate::shopentry::owned));
-            wanted.extend(plot_markers(crate::shoprooms::house::pins()));
-            let native = native_garage_keys(image, &s.have);
-            if native != s.native_garages {
-                tracing::info!("shop map: {} native garage markers found; leaving their stock detail panels intact: {:08x?}", native.len(), native);
-                s.native_garages = native.clone();
+            if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) {
+                wanted.extend(island_marker(crate::shopentry::owned));
+                wanted.extend(plot_markers(crate::shoprooms::house::pins()));
             }
-            wanted.extend(garage_markers_without_native(crate::shopentry::owned, &native));
-            wanted.push(airfield_marker(crate::shoprooms::hangar::owned()));
-            wanted.push(gallery_marker(crate::shopentry::owned(crate::shoprooms::gallery::KEY)));
-            wanted.extend(crate::business::wanted_blips());
-            wanted.extend(crate::shopempire::wanted_blips());
-            if let Some(pin) = crate::shoprooms::lot::marked_bay() {
-                if let Some(name) = crate::shoprooms::lot::marked_name() {
-                    wanted.push(Marker::new(pin, &name, Status::Destination));
+            if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Garages) {
+                let native = native_garage_keys(image, &s.have);
+                if native != s.native_garages {
+                    tracing::info!("shop map: {} native garage markers found; leaving their stock detail panels intact: {:08x?}", native.len(), native);
+                    s.native_garages = native.clone();
+                }
+                wanted.extend(garage_markers_without_native(crate::shopentry::owned, &native));
+                wanted.push(airfield_marker(crate::shoprooms::hangar::owned()));
+                wanted.push(gallery_marker(crate::shopentry::owned(crate::shoprooms::gallery::KEY)));
+                if let Some(pin) = crate::shoprooms::lot::marked_bay() {
+                    if let Some(name) = crate::shoprooms::lot::marked_name() {
+                        wanted.push(Marker::new(pin, &name, Status::Destination));
+                    }
                 }
             }
+            if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Businesses) { wanted.extend(crate::business::wanted_blips()); }
+            if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Empire) { wanted.extend(crate::shopempire::wanted_blips()); }
             s.wanted = catalog(wanted);
             s.pickup_at = 0;
         }
@@ -848,8 +852,11 @@ unsafe fn step(image: usize, s: &mut State, now: u64) -> u64 {
             use crate::shoprooms::{dealer_truck, rides};
             s.pickup_at = now + 300;
             let pins = pickup_markers(
-                rides::pickup_marker(), rides::air_pickup_marker(), rides::landing_marker(),
-                dealer_truck::pickup_marker(), crate::shopvalet::pickup_marker(),
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Rides) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Medical) { rides::pickup_marker() } else { None },
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Rides) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Medical) { rides::air_pickup_marker() } else { None },
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Rides) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Medical) { rides::landing_marker() } else { None },
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Dealer) { dealer_truck::pickup_marker() } else { None },
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles) { crate::shopvalet::pickup_marker() } else { None },
             );
             update_pickups(s, pins);
         }

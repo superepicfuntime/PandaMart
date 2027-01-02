@@ -10,6 +10,7 @@ local apps = {
 }
 local mode: boolean? = nil
 local shell_enabled = false
+local furniture = true
 local ids: { [string]: number } = {}
 local acknowledged: { [string]: boolean } = {}
 local next_ask = 0
@@ -48,8 +49,9 @@ if not kit_ok then Kit = nil end
 local input_ok, Input = pcall(require, "ui_kit_input")
 if not input_ok then Input = nil end
 local target = { id = -1, entity = nil :: string?, previous = -1, warm = 0, lost = 0 }
+local mart_rows = { "Vehicles", "Properties", "Services", "Pets" }
 local shell_rows: { [string]: { string } } = {
-    mart = { "Vehicles", "Properties", "Services", "Pets" },
+    mart = mart_rows,
     kea = { "Living room", "Bedroom", "Kitchen", "Storage" },
 }
 local shell_titles: { [string]: string } = { mart = "PandaMart", kea = "Pandakea" }
@@ -120,6 +122,7 @@ end
 
 local function shell_select()
     if shell.app == nil or #shell.stack ~= 0 then return end
+    if shell_rows[shell.app][shell.selected] == nil then return end
     table.insert(shell.stack, shell.selected)
     shell_event("select")
 end
@@ -174,6 +177,7 @@ local function shell_input()
     if up or down then
         if #shell.stack == 0 then
             local count = #shell_rows[shell.app]
+            if count == 0 then return end
             shell.selected = if up then ((shell.selected - 2 + count) % count) + 1 else (shell.selected % count) + 1
             shell_event("move")
         end
@@ -856,6 +860,14 @@ vise.events.on(MODE, function(data: any)
     if type(data) == "table" and type(data.folder) == "boolean" then
         mode = data.folder
         shell_enabled = true
+        if type(data.furniture) == "boolean" then furniture = data.furniture end
+        if type(data.tabs) == "number" then
+            local rows = {}
+            for i, row in mart_rows do
+                if math.floor(data.tabs / (2 ^ (i - 1))) % 2 == 1 then table.insert(rows, row) end
+            end
+            shell_rows.mart = rows
+        end
         emit("pandamart:phone:shell", { action = "ready" })
         next_ask = elapsed + 5
     end
@@ -868,7 +880,7 @@ vise.events.on(ACK, function(data: any)
 end)
 
 vise.events.on("pandamart:phone:shell:open", function(data: any)
-    if shell_enabled and type(data) == "table" and type(data.app) == "string" and shell_rows[data.app] ~= nil then
+    if shell_enabled and type(data) == "table" and type(data.app) == "string" and (data.app ~= "kea" or furniture) and shell_rows[data.app] ~= nil then
         shell_open(data.app)
     end
 end)
@@ -937,6 +949,7 @@ vise.on_tick(function(dt: number)
     end
     if not mode then return end
     for _, app in apps do
+        if app.key == "kea" and not furniture then continue end
         if elapsed >= next_retry then register(app) end
         local id = ids[app.key]
         if type(id) == "number" then

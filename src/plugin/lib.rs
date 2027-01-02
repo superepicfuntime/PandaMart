@@ -25,6 +25,8 @@ mod shopcircle;
 mod shopconcierge;
 #[path = "../gameplay/shopconfig.rs"]
 mod shopconfig;
+#[path = "../gameplay/shopfeatures.rs"]
+mod shopfeatures;
 #[path = "../gameplay/shopempire.rs"]
 mod shopempire;
 #[path = "../gameplay/shopentry.rs"]

@@ -780,6 +780,7 @@ fn highlight(scene: &Scene, s: &Session, now: u64, waiting: bool) {
 /// # Safety
 /// Called on the live script callback alongside the gym animation.
 pub(super) unsafe fn frame(image: usize, now: u64) {
+    if !crate::shopfeatures::furniture() { return; }
     if now >= LIGHT_UNTIL.load(Ordering::Acquire) {
         return;
     }
@@ -840,6 +841,7 @@ pub(super) struct Editor {
 }
 impl Editor {
     fn publish_store(&mut self, pos: Point, inside: Option<u32>) -> Option<u32> {
+        if !crate::shopfeatures::runtime(crate::shopfeatures::Feature::Furniture) { return None; }
         let scene = &self.scene;
         let home = (scene.home != 0
             && modsave::ready()
@@ -2133,7 +2135,9 @@ pub(super) unsafe fn refresh(
         .room
         .and_then(|i| s.table.get(i))
         .filter(|r| r.home.is_some_and(regular));
-    unsafe { update(image, me, &mut s.editor, pos, now, inside, room, &s.props) };
+    if crate::shopfeatures::furniture() {
+        unsafe { update(image, me, &mut s.editor, pos, now, inside, room, &s.props) };
+    }
     // Reconcile stored map items on the next layout refresh. Keep tracking
     // applied hides after a room change until the old pivots are restored.
     if s.editor.scene.originals || s.editor.hidden.0.iter().any(Option::is_some) {

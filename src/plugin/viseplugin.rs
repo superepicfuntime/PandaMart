@@ -808,7 +808,7 @@ mod tests {
     fn plugin_version_matches_the_vmod_manifest() {
         let manifest = include_str!("../../vmod.json");
         assert!(manifest.contains(&format!("\"version\": \"{}\"", env!("CARGO_PKG_VERSION"))));
-        assert_eq!(env!("CARGO_PKG_VERSION"), "9.0.1");
+        assert_eq!(env!("CARGO_PKG_VERSION"), "9.0.2");
     }
 
     #[test]

@@ -923,6 +923,7 @@ impl Apps {
         // Poll both ids even after a launch so a second event can't
         // resurface on closing the first page.
         for (session, app) in [(&mut self.mart, PANDAMART), (&mut self.kea, PANDAKEA)] {
+            if app.name == PANDAKEA.name && !crate::shopfeatures::furniture() { continue; }
             session.observe_core(api, ticks);
             if now >= session.next {
                 let opened =
@@ -943,7 +944,8 @@ impl Apps {
         }
         let sample = api.snapshot();
         let home = sample.as_ref().map(|s| s.as_ref().is_ok_and(lifecycle::State::registered));
-        for (session, id) in [(&mut self.mart, bridge.ids[0]), (&mut self.kea, bridge.ids[1])] {
+        for (index, (session, id)) in [(&mut self.mart, bridge.ids[0]), (&mut self.kea, bridge.ids[1])].into_iter().enumerate() {
+            let id = if index == 1 && !crate::shopfeatures::furniture() { None } else { id };
             session.observe_core(api, ticks);
             session.next = now + 16;
             session.suspended = true;
@@ -957,7 +959,7 @@ impl Apps {
             }
         }
         let screen = if home == Some(true) { Screen::Home } else { self.screen(observed) };
-        let ids = bridge.ids;
+        let ids = [bridge.ids[0], if crate::shopfeatures::furniture() { bridge.ids[1] } else { None }];
         let active = (sample.is_some() || self.control.enabled) && menu::phone_page_open();
         self.control.sync(api, sample, screen, ids, None, active)
     }
@@ -1032,6 +1034,7 @@ fn poll_apps(apps: &mut Apps, now: u64, observed: Screen) -> (Screen, Option<u32
             {
                 if now >= apps.folder_icon_next {
                     for (i, app) in [PANDAMART, PANDAKEA].into_iter().enumerate() {
+                        if app.name == PANDAKEA.name && !crate::shopfeatures::furniture() { continue; }
                         if apps.folder_icons[i] { continue; }
                         match module.prepare_icon(app) {
                             Ok(()) => apps.folder_icons[i] = true,

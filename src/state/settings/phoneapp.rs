@@ -62,6 +62,20 @@ fn on_tab(groups: &[Group], tab: usize) -> Vec<usize> {
     shown
 }
 
+fn visible_tabs(visible: impl Fn(usize) -> bool) -> Vec<usize> {
+    (0..TABS.len()).filter(|&tab| visible(tab)).collect()
+}
+
+fn tab_at(current: usize, tabs: &[usize]) -> usize {
+    tabs.iter().copied().find(|&tab| tab >= current).or_else(|| tabs.first().copied()).unwrap_or(0)
+}
+
+fn next_tab(current: usize, tabs: &[usize], back: bool) -> usize {
+    if tabs.is_empty() { return 0; }
+    let at = tabs.iter().position(|&tab| tab == current).unwrap_or(0);
+    tabs[(at + if back { tabs.len() - 1 } else { 1 }) % tabs.len()]
+}
+
 fn root_rows(groups: &[Group], shown: &[usize]) -> Vec<Row> {
     shown.iter().map(|&i| &groups[i]).map(|g| Row {
         detail: Some(count_line(&g.name, g.items.len())),
@@ -966,6 +980,18 @@ mod navigation_tests {
     }
 
     #[test]
+    fn disabled_tabs_are_not_rendered_or_cycled_and_keep_their_original_indices() {
+        let tabs = visible_tabs(|tab| matches!(tab, 1 | 2));
+        assert_eq!(tabs, [1, 2]);
+        assert_eq!(tab_at(0, &tabs), 1);
+        assert_eq!(tab_at(3, &tabs), 1);
+        assert_eq!(next_tab(1, &tabs, true), 2);
+        assert_eq!(next_tab(2, &tabs, false), 1);
+        assert!(visible_tabs(|_| false).is_empty());
+        assert_eq!(next_tab(0, &[], false), 0);
+    }
+
+    #[test]
     fn properties_tab_opens_homes_first_then_garages_businesses_and_drugs() {
         let group = |name: &str| Group { name: name.into(), icon: ' ', items: vec![(1, name.into())] };
         let groups = [group("Cars"), group("Empire"), group("Garages"), group("Homes"), group("Businesses")];
@@ -1205,14 +1231,16 @@ fn act_on(act: u32) {
         let at_text;
         match a.level {
             Level::Home => {
+                let tabs = visible_tabs(shop::phone_tab);
+                a.tab = tab_at(a.tab, &tabs);
                 if act & PREV_PAGE != 0 {
-                    a.tab = (a.tab + TABS.len() - 1) % TABS.len();
+                    a.tab = next_tab(a.tab, &tabs, true);
                     a.home_at = 0;
                 } else if act & NEXT_PAGE != 0 {
-                    a.tab = (a.tab + 1) % TABS.len();
+                    a.tab = next_tab(a.tab, &tabs, false);
                     a.home_at = 0;
                 }
-                let shown = on_tab(&groups, a.tab);
+                let shown = if tabs.is_empty() { Vec::new() } else { on_tab(&groups, a.tab) };
                 let n = shown.len().max(1);
                 a.home_at = a.home_at.min(n - 1);
                 if act & (UP | DOWN | LEFT | RIGHT) != 0 {
@@ -1413,7 +1441,9 @@ fn redraw() {
         if a.lot.open { return Some(lotpage::page(a, cash, notice, notice_refused)); }
         let page = match a.level {
             Level::Home => {
-                let shown = on_tab(&groups, a.tab);
+                let tabs = visible_tabs(shop::phone_tab);
+                a.tab = tab_at(a.tab, &tabs);
+                let shown = if tabs.is_empty() { Vec::new() } else { on_tab(&groups, a.tab) };
                 let mut rows = root_rows(&groups, &shown);
                 // An empty tab says why; the Properties note explains the drug unlock.
                 let empty = rows.is_empty();
@@ -1423,7 +1453,14 @@ fn redraw() {
                 }
                 if !empty && (shown.len() <= 2 || matches!(TABS[a.tab].0, "Properties" | "Services")) {
                     let drugs = shown.iter().any(|&i| groups[i].name == "Empire");
-                    if let Some(line) = tab_line(TABS[a.tab].0, drugs) {
+                    let garages = shown.iter().any(|&i| groups[i].name == "Garages");
+                    let line = match TABS[a.tab].0 {
+                        "Properties" if !shop::phone_empire() => garages.then_some("Airfield: Garages."),
+                        "Properties" if !garages => if drugs { Some("Drugs: operations make stock as game time passes.") } else { Some("Own a business to unlock Drugs.") },
+                        "Services" if shown.len() < TABS[a.tab].1.len() => None,
+                        _ => tab_line(TABS[a.tab].0, drugs),
+                    };
+                    if let Some(line) = line {
                         rows.push(Row { detail: Some(tr(line)), ..Row::of(RowKind::Note, None, "") });
                     }
                 }
@@ -1440,9 +1477,9 @@ fn redraw() {
                     notice,
                     notice_refused,
                     money: cash,
-                    tabs: TABS.iter().map(|t| tr(t.0)).collect(),
-                    tab_icons: TABS.iter().map(|t| category_icon(t.0).unwrap_or(' ')).collect(),
-                    tab: a.tab,
+                    tabs: tabs.iter().map(|&tab| tr(TABS[tab].0)).collect(),
+                    tab_icons: tabs.iter().map(|&tab| category_icon(TABS[tab].0).unwrap_or(' ')).collect(),
+                    tab: tabs.iter().position(|&tab| tab == a.tab).unwrap_or(0),
                     ..Page::default()
                 }
             }

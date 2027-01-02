@@ -1,5 +1,12 @@
 # PandaMart changelog
 
+## 9.0.2
+
+- Add per-feature INI toggles for homes, garages, businesses, Empire, vehicles,
+  furniture, pets, bodyguards, bribes, medical cover, concierge, private rides,
+  and the arms dealer. Disabled features hide their phone entries and empty
+  tabs; Pandakea requires Homes. Saves and ownership are preserved.
+
 ## 9.0.1
 
 - Reload `pandamart.ini` while playing: poll every two seconds and wake on

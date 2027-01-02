@@ -474,6 +474,7 @@ fn wanted(s: &Rooms, pos: [f32; 3], slots: &mut [Option<usize>;5]) -> Vec<usize>
     POSTS
         .iter()
         .enumerate()
+        .filter(|(_, p)| if p.is_pet() { crate::shopfeatures::runtime(crate::shopfeatures::Feature::Pets) } else if p.home == CRUISE { crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles) } else { crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) })
         .filter(|(_, p)| match p.when {
             // Once he is inside, not while the door's room loads (run 741: the
             // condo's two made 0.6 s before it was entered were not drawn).

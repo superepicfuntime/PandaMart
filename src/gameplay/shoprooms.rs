@@ -3216,10 +3216,11 @@ static SHIP_READS: std::sync::OnceLock<ShipReads> = std::sync::OnceLock::new();
 /// # Safety
 /// On the original game script thread, after its native handler returns.
 pub(crate) unsafe fn ship_poll(handler: usize) {
-    let until = SHIP_UNTIL.load(Ordering::Relaxed);
-    let courier = islandcouriers::active();
-    let extra = STOP_READS_UNTIL.load(Ordering::Relaxed);
-    let exhibits = gallery::visible();
+    let vehicles = crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles);
+    let until = if vehicles { SHIP_UNTIL.load(Ordering::Relaxed) } else { 0 };
+    let courier = crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) && islandcouriers::active();
+    let extra = if vehicles { STOP_READS_UNTIL.load(Ordering::Relaxed) } else { 0 };
+    let exhibits = crate::shopfeatures::runtime(crate::shopfeatures::Feature::Garages) && gallery::visible();
     if until == 0 && extra == 0 && !courier && !exhibits { return; }
     let Some(reads) = SHIP_READS.get() else { return };
     let image = reads.image;
@@ -3245,7 +3246,7 @@ pub(crate) unsafe fn ship_poll(handler: usize) {
     if courier && regular {
         unsafe { islandcouriers::frame(image, now) };
     }
-    if now <= until || (!voyage_only && now <= extra) {
+    if vehicles && (now <= until || (!voyage_only && now <= extra)) {
         unsafe { stretch::rig_frame(image, now, true) };
     } else if until != 0 {
         // A new voyage may already have refreshed the deadline.
@@ -3276,14 +3277,14 @@ pub(crate) fn tick(image: usize, handler: usize) {
     }
     // The cruise ship rig's ship follows its boat on every call (shopstretch.rs).
     // SAFETY: on the hook's script thread inside a native call.
-    unsafe { stretch::rig_frame(image, now, false) };
+    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles) { unsafe { stretch::rig_frame(image, now, false) }; }
     // The hands animate faster than the 100 ms room scan.
     // SAFETY: the same live script callback as the ship rig.
-    unsafe { furniture::frame(image, now) };
+    if crate::shopfeatures::furniture() { unsafe { furniture::frame(image, now) }; }
     unsafe { gymmotion::frame(image, now) };
-    unsafe { gallery::frame(image, true) };
-    unsafe { architect::frame(image) };
-    unsafe { islandcouriers::frame(image, now) };
+    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Garages) { unsafe { gallery::frame(image, true) }; }
+    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) { unsafe { architect::frame(image) }; }
+    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) { unsafe { islandcouriers::frame(image, now) }; }
     // The lot test's walk (shoplottest.rs; nothing without LARP_LOT_TEST).
     // SAFETY: as above.
     unsafe { lottest::frame(image, now) };
@@ -4057,7 +4058,7 @@ unsafe fn step(image: usize, handler: usize, s: &mut Rooms, now: u64) -> bool {
         }
         let me = [me[0], me[1]];
         WORLD.store(true, Ordering::Relaxed);
-        if now < s.next_scan && s.editor.active() {
+        if now < s.next_scan && s.editor.active() && crate::shopfeatures::furniture() {
             let pos = unplace(&call(image + GET_ENTITY_COORDS, &[me[0], me[1], 1]));
             furniture::refresh(image, me, s, pos, now, crate::shopentry::inside_home());
             return needs_maker(s, now);
@@ -4978,7 +4979,7 @@ unsafe fn step(image: usize, handler: usize, s: &mut Rooms, now: u64) -> bool {
                 shots(image, me, s, world);
                 roadwalk::overview(image, s, world);
                 stretch::tick(image, me, s, now, world);
-                s.island.tick(image, pos, now);
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) { s.island.tick(image, pos, now); }
                 grass::tick(image, now);
                 plots::hide_plants(image);
                 if crate::shopisland::listed() {
@@ -4987,33 +4988,39 @@ unsafe fn step(image: usize, handler: usize, s: &mut Rooms, now: u64) -> bool {
                     islandgym::tick(image, pos, s, now);
                     islandpiles::tick(image, pos, s, now);
                 }
-                s.palmer.tick(image, me, pos, now);
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) { s.palmer.tick(image, me, pos, now); }
                 lottest::tick(image, me, s, now, world);
                 plots::tick(image, me, s, world);
                 lottest::delivery::tick(image, me, now);
-                yacht::tick(image, me, s, now);
-                cruise::tick(image, me, s, now);
-                staff::tick(image, me, s, now);
-                fitness::tick(image, me, now);
-                bribes::makers(image, s, now, pos);
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles) {
+                    yacht::tick(image, me, s, now);
+                    cruise::tick(image, me, s, now);
+                }
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Pets) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Vehicles) { staff::tick(image, me, s, now); }
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) { fitness::tick(image, me, now); }
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Bribes) { bribes::makers(image, s, now, pos); }
                 if s.handoff.is_some() { studio::check_handoff(image, me, s, pos, world); }
                 crate::shophome::fades(image, now);
                 bed_camera(image, s);
                 architect::Office::camera(image, s);
                 camera::keep(image, s, now);
                 cruise::tests(world);
-                if guards::enabled() {
+                if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Guards) && guards::enabled() {
                     guards::maker_tick(image, me, s, now, world);
                 }
                 if let Some(native) = s.maker.as_ref().map(|m| m.native) {
-                    lot::maker_tick(image, native, me, now);
-                    rescue::tick(image, native, me, now);
-                    rides::tick(image, native, me, now);
-                    let open = dealer_truck::tick(image, native, me, now);
-                    dealer::tick(image, native, me, now, open);
-                    hangar::tick(image, native, me, now);
-                    gallery::tick(image, native, me, pos, s, now);
-                    social::tick(image, me, s, now, pos);
+                    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Garages) { lot::maker_tick(image, native, me, now); }
+                    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Medical) { rescue::tick(image, native, me, now); }
+                    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Rides) || crate::shopfeatures::runtime(crate::shopfeatures::Feature::Medical) { rides::tick(image, native, me, now); }
+                    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Dealer) {
+                        let open = dealer_truck::tick(image, native, me, now);
+                        dealer::tick(image, native, me, now, open);
+                    }
+                    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Garages) {
+                        hangar::tick(image, native, me, now);
+                        gallery::tick(image, native, me, pos, s, now);
+                    }
+                    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Concierge) { social::tick(image, me, s, now, pos); }
                 }
             }
             let asked: Vec<Extra> = std::mem::take(&mut *TEST_PROPS.lock().unwrap_or_else(|e| e.into_inner()));

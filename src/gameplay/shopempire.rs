@@ -302,7 +302,7 @@ pub(crate) fn is_ours(key: u32) -> bool {
 }
 
 fn off_by_switch() -> bool {
-    std::env::var("LARP_EMPIRE").as_deref() == Ok("0")
+    std::env::var("LARP_EMPIRE").as_deref() == Ok("0") || !crate::shopfeatures::runtime(crate::shopfeatures::Feature::Empire) || !crate::shopfeatures::runtime(crate::shopfeatures::Feature::Businesses)
 }
 
 /// The empire's rows for the shop's list: a summary, then per operation

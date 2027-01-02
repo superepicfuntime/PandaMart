@@ -170,6 +170,7 @@ pub(crate) fn live() -> Vec<(u32, menu::Live)> {
 }
 
 pub(crate) fn ask(key: u32) {
+    if !crate::shopfeatures::runtime(crate::shopfeatures::Feature::Rides) { return; }
     request(key, false);
 }
 
@@ -177,6 +178,7 @@ pub(crate) fn ask(key: u32) {
 /// existing car, helicopter or medical extraction. The service page still
 /// offers its normal explicit cancellation, including before dispatch.
 pub(crate) fn reserve() {
+    if !crate::shopfeatures::runtime(crate::shopfeatures::Feature::Rides) { return; }
     request(CAR, true);
 }
 

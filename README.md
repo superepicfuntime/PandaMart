@@ -1,6 +1,6 @@
 # PandaMart
 
-Current fork version: **9.0.1**. The previous fork release was **9.0.0**.
+Current fork version: **9.0.2**. The previous fork release was **9.0.1**.
 See [the changelog](CHANGELOG.md).
 
 PandaMart is a Windows GTA VI mod with two VISE phone apps: **PandaMart**
@@ -61,6 +61,15 @@ after a save; edits to `pandamart.ini` are checked periodically and when
 Windows reports a file change. Reopen the affected phone page if needed.
 If the file is unreadable or over 1 MB, the last valid values stay active;
 deleting it restores defaults.
+
+Use `[features]` in `pandamart.ini` to disable individual features. All are
+enabled by default: `homes`, `garages`, `businesses`, `empire`, `vehicles`,
+`furniture`, `pets`, `bodyguards`, `bribes`, `medical`, `concierge`, `rides`,
+and `arms_dealer`.
+Set a value to `0` and restart the game. Empire requires Businesses to be
+enabled; Pandakea and furniture editing require Homes. `houses` is an alias for
+`homes`. Disabling a feature hides its phone entries and, when no features
+remain on a tab, that tab too. It does not delete saves or ownership.
 
 ## Phone apps
 

@@ -385,6 +385,7 @@ pub(crate) fn install() {
     // default Buy button, including on actions with no vehicle selected.
     let mut initial = Vec::new();
     for e in menu::catalog() {
+        if !crate::shopfeatures::allowed(e.key) { continue; }
         if e.key == crate::shopvalet::SUBMERSIBLE {
             initial.push((e.key, unavailable_hull()));
         }
@@ -640,7 +641,7 @@ pub(crate) fn install() {
     initial.extend(manager);
     let (pets, pet_hidden) = crate::shoppets::live();
     initial.extend(pets);
-    initial.extend(crate::shopconcierge::loading());
+    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Concierge) { initial.extend(crate::shopconcierge::loading()); }
     menu::set_hidden_part("pets", pet_hidden);
     menu::set_hidden_part("vehicle_manager", hidden);
     menu::set_hidden_part("unavailable", vec![crate::shopvalet::SUBMERSIBLE]);
@@ -1223,7 +1224,7 @@ fn live_tick(image: usize, handler: usize, now: u64) {
                 lines.push(format!("Garage spots: {spots}."));
                 lines.push(format!("Vehicles parked: {parked}."));
             }
-            menu::Live { edit_furniture: homes.contains(&e.key), tag: Some("Owned".into()), lines, button: Some("Owned".into()), disabled: true, price: Some("Owned".into()), ..Default::default() }
+            menu::Live { edit_furniture: crate::shopfeatures::furniture() && homes.contains(&e.key), tag: Some("Owned".into()), lines, button: Some("Owned".into()), disabled: true, price: Some("Owned".into()), ..Default::default() }
         } else {
             // (A yacht's text says how to have it brought: not twice, run 1091.)
             let mut lines = vec![if n > 1 { format!("You own {n} of these.") } else { "You own one of these.".to_owned() }];
@@ -1242,8 +1243,8 @@ fn live_tick(image: usize, handler: usize, now: u64) {
         live.push((e.key, l));
     }
     menu::set_hidden_part("valet", valet_hidden);
-    live.extend(crate::shoprooms::rides::live());
-    live.push((crate::shoprooms::dealer::KEY, crate::shoprooms::dealer_truck::live()));
+    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Rides) { live.extend(crate::shoprooms::rides::live()); }
+    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Dealer) { live.push((crate::shoprooms::dealer::KEY, crate::shoprooms::dealer_truck::live())); }
     let (stores, company) = businesses.map_or_else(
         || (Vec::new(), crate::business::company_live(None)),
         |accounts| (accounts.stores, accounts.company),
@@ -1268,7 +1269,9 @@ fn live_tick(image: usize, handler: usize, now: u64) {
     let balance = MONEY.load(Ordering::Relaxed) as i64;
     // SAFETY: on the script thread, as for the inventory read above.
     let clock = unsafe { crate::shopclock::now(image) };
-    live.extend(crate::shopconcierge::refresh(&clock, balance, &owned, &homes, &stores, view.as_ref()));
+    if crate::shopfeatures::runtime(crate::shopfeatures::Feature::Concierge) {
+        live.extend(crate::shopconcierge::refresh(&clock, balance, &owned, &homes, &stores, view.as_ref()));
+    }
     for (key, owned, takings) in stores {
         if owned {
             live.push((

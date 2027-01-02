@@ -22,16 +22,14 @@ pub(crate) const UPGRADES: [(u32, &str, K); 5] = [
     (GYM, "Workout area", K::ISLAND_GYM),
 ];
 
-pub(crate) const fn listed() -> bool {
-    true
-}
+pub(crate) fn listed() -> bool { crate::shopfeatures::runtime(crate::shopfeatures::Feature::Homes) }
 
 pub(crate) fn upgrade(key: u32) -> Option<(&'static str, K)> {
     UPGRADES.iter().find(|row| row.0 == key).map(|&(_, label, price)| (label, price))
 }
 
 pub(crate) fn has(key: u32) -> bool {
-    listed() && shopentry::owned(KEY) && (key == KEY || (upgrade(key).is_some() && shopentry::owned(key)))
+    shopentry::owned(KEY) && (key == KEY || (upgrade(key).is_some() && shopentry::owned(key)))
 }
 
 // Check the deed both before starting payment and before granting the purchase.

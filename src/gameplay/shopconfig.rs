@@ -61,6 +61,7 @@ macro_rules! tunables {
 
 /// The sections in the file's order, with the lines above their keys.
 pub(crate) const SECTIONS: &[(&str, &str)] = &[
+    ("features", "Feature toggles. 1 enables a feature; 0 disables it. Restart the game after changing these."),
     ("vehicles", "Set each model to a price in whole dollars from 0 to 1000000000. Use 0 for free.\nReplace default with a number to override the game price or unsold_vehicle.\nFor Yakuruna and Dibnah, default uses the price in [yachts]."),
     ("homes", "Homes. The price of each home PandaMart sells."),
     ("garages", "Prices for all garages, Northern Airfield and the Vice Dock parking lot."),
@@ -90,6 +91,19 @@ pub(crate) const SECTIONS: &[(&str, &str)] = &[
 ];
 
 tunables! {
+    FEATURE_HOMES: "features" "homes" 1 [0, 1] 0 "1 or 0" "Homes and home-related services.";
+    FEATURE_GARAGES: "features" "garages" 1 [0, 1] 0 "1 or 0" "Garages, the motor gallery, airfield and parking lot.";
+    FEATURE_BUSINESSES: "features" "businesses" 1 [0, 1] 0 "1 or 0" "Businesses and PandaMart ownership.";
+    FEATURE_EMPIRE: "features" "empire" 1 [0, 1] 0 "1 or 0" "Empire operations and buyers. Requires businesses and a business owned.";
+    FEATURE_VEHICLES: "features" "vehicles" 1 [0, 1] 0 "1 or 0" "Vehicle sales, yachts, the cruise ship and valet.";
+    FEATURE_FURNITURE: "features" "furniture" 1 [0, 1] 0 "1 or 0" "Pandakea and furniture editing. Requires homes.";
+    FEATURE_PETS: "features" "pets" 1 [0, 1] 0 "1 or 0" "Pets and pet services.";
+    FEATURE_GUARDS: "features" "bodyguards" 1 [0, 1] 0 "1 or 0" "Bodyguards and private security.";
+    FEATURE_BRIBES: "features" "bribes" 1 [0, 1] 0 "1 or 0" "Bribes and police services.";
+    FEATURE_MEDICAL: "features" "medical" 1 [0, 1] 0 "1 or 0" "PandaMed Platinum.";
+    FEATURE_CONCIERGE: "features" "concierge" 1 [0, 1] 0 "1 or 0" "Private concierge services.";
+    FEATURE_RIDES: "features" "rides" 1 [0, 1] 0 "1 or 0" "Private road and air rides.";
+    FEATURE_DEALER: "features" "arms_dealer" 1 [0, 1] 0 "1 or 0" "Arms & Atelier dealer services.";
     UNSOLD_VEHICLE: "vehicles" "unsold_vehicle" 5_400 [0, MONEY] 0 "dollars" "A vehicle the game never sells (helicopters, planes, service vehicles). Built in: the Sultan's price.";
 
     HOME_LEONIDA_KEYS_TRAILER: "homes" "leonida_keys_trailer" 45_000 [0, MONEY] 0 "dollars" "Leonida Keys Trailer.";
@@ -1190,6 +1204,7 @@ pub(crate) fn parse(text: &str) -> Read {
     let mut faults = Vec::new();
     let mut seen: Vec<Option<usize>> = vec![None; TABLE.len()];
     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+    let mut section = String::new();
     for (n, raw) in text.split('\n').enumerate() {
         let n = n + 1;
         let line = raw.trim_end_matches('\r');
@@ -1200,6 +1215,8 @@ pub(crate) fn parse(text: &str) -> Read {
         if body.starts_with('[') {
             if !body.ends_with(']') {
                 faults.push(format!("line {n}: '{}' is not a section like [homes]; skipped", quoted(body)));
+            } else {
+                section = body[1..body.len() - 1].trim().to_ascii_lowercase();
             }
             continue;
         }
@@ -1207,7 +1224,8 @@ pub(crate) fn parse(text: &str) -> Read {
             faults.push(format!("line {n}: '{}' is not a 'key = number' line; skipped", quoted(body)));
             continue;
         };
-        let key = key.trim().to_ascii_lowercase();
+        let mut key = key.trim().to_ascii_lowercase();
+        if section == "features" && key == "houses" { key = "homes".to_owned(); }
         let dealer = key.strip_prefix("dealer_").filter(|s| s.len() == 8)
             .and_then(|s| u32::from_str_radix(s, 16).ok())
             .filter(|id| crate::shoprooms::dealer::catalog().any(|item| item.id == *id));
@@ -1235,7 +1253,7 @@ pub(crate) fn parse(text: &str) -> Read {
             }
             continue;
         }
-        let Some(i) = TABLE.iter().position(|t| t.key == key) else {
+        let Some(i) = TABLE.iter().position(|t| t.key == key && (t.section != "features" || section == "features") && (section != "features" || t.section == "features")) else {
             faults.push(format!("line {n}: '{}' is not a key PandaMart knows; skipped", quoted(key.as_str())));
             continue;
         };
@@ -1409,6 +1427,29 @@ pub(crate) fn refresh() -> bool {
 
 pub(crate) fn revision() -> u64 { REVISION.load(Ordering::Acquire) }
 
+pub(crate) fn feature(key: &str) -> bool {
+    let feature = match key {
+        "homes" | "houses" => K::FEATURE_HOMES, "garages" => K::FEATURE_GARAGES, "businesses" => K::FEATURE_BUSINESSES,
+        "empire" => K::FEATURE_EMPIRE, "vehicles" => K::FEATURE_VEHICLES, "furniture" => K::FEATURE_FURNITURE,
+        "pets" => K::FEATURE_PETS, "bodyguards" => K::FEATURE_GUARDS, "bribes" => K::FEATURE_BRIBES,
+        "medical" => K::FEATURE_MEDICAL, "concierge" => K::FEATURE_CONCIERGE,
+        "rides" => K::FEATURE_RIDES, "arms_dealer" => K::FEATURE_DEALER, _ => return true,
+    };
+    get(feature) != 0.0
+}
+
+#[cfg(test)]
+pub(crate) fn feature_in(text: &str, key: &str) -> bool {
+    let feature = match key {
+        "homes" | "houses" => K::FEATURE_HOMES, "garages" => K::FEATURE_GARAGES, "businesses" => K::FEATURE_BUSINESSES,
+        "empire" => K::FEATURE_EMPIRE, "vehicles" => K::FEATURE_VEHICLES, "furniture" => K::FEATURE_FURNITURE,
+        "pets" => K::FEATURE_PETS, "bodyguards" => K::FEATURE_GUARDS, "bribes" => K::FEATURE_BRIBES,
+        "medical" => K::FEATURE_MEDICAL, "concierge" => K::FEATURE_CONCIERGE,
+        "rides" => K::FEATURE_RIDES, "arms_dealer" => K::FEATURE_DEALER, _ => return true,
+    };
+    parse(text).values[feature as usize] != 0.0
+}
+
 /// The value of `k`.
 pub(crate) fn get(k: K) -> f64 {
     debug_assert_eq!(TABLE[k as usize].id, k);
@@ -1512,7 +1553,10 @@ mod tests {
     fn the_shipped_file_is_the_default_file() {
         // src/gameplay/pandamart.ini is what the play folder ships.
         let shipped = include_str!("pandamart.ini");
-        assert!(shipped.replace("\r\n", "\n") == default_file(), "src/gameplay/pandamart.ini is not the default file: write it again");
+        let shipped = shipped.replace("\r\n", "\n");
+        let expected = default_file();
+        let mismatch = shipped.lines().zip(expected.lines()).enumerate().find(|(_, (a, b))| a != b);
+        assert!(shipped == expected, "first mismatch: {mismatch:?}; lengths {} / {}", shipped.len(), expected.len());
     }
 
     #[test]

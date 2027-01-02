@@ -338,6 +338,7 @@ fn percent(price: u32, rate: u32) -> u32 {
     (u64::from(price) * u64::from(rate)).div_ceil(100) as u32
 }
 pub(crate) fn deal(price: u32) -> u32 {
+    if !crate::shopfeatures::runtime(crate::shopfeatures::Feature::Concierge) { return price; }
     percent(price, 100 - with_desk(|d| d.circle.discount()))
 }
 

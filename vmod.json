@@ -2,7 +2,7 @@
   "schema": "vise.vmod.v1",
   "id": "pandamart",
   "name": "PandaMart",
-  "version": "9.0.1",
+  "version": "9.0.2",
   "author": "Leering, SuperEpicFuntime",
   "min_vise_version": "0.9.8",
   "depends": []
