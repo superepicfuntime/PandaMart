@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: PandaMart and VISE versions
-      placeholder: PandaMart 9.0.0, VISE 1.2.6
+      placeholder: PandaMart 9.0.1, VISE 1.2.6
     validations:
       required: true
   - type: input

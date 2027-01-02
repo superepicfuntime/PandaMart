@@ -76,7 +76,9 @@ package aliases retain `larp` for compatibility and do not imply launcher suppor
 - Luau-only edits do not require Cargo or a game restart: copy
   `src/plugin/pandamart_phone_bridge.luau` to VISE's configured `scripts/`
   folder and reload that script through VISE. Restart the game after changing
-  native Rust code, `pandamart.ini`, or an environment setting. Back up the
+  native Rust code or an environment setting. `pandamart.ini` reloads while
+  playing; check it with `cargo test --locked -p phonemod --lib shopconfig --target x86_64-pc-windows-msvc`.
+  Back up the
   existing `phonemod.asi` before manually testing a debug DLL; never overwrite
   player settings or saves.
 - When diagnosing a slow build, use `cargo check --timings` or
@@ -93,6 +95,9 @@ package aliases retain `larp` for compatibility and do not imply launcher suppor
   tracked `assets/` source; an explicit override such as `PANDAMART_CATALOG`
   can select a trusted external catalog. The manifest hashes all staged files
   on every run.
+- Follow the [Moonpool Mod Manager guide](docs/MOONPOOL.md) for deployment.
+  The local dev mod is displayed as `~ Panda Mart Fork Dev`; if `Panda Mart`
+  is enabled, ask before disabling it or switching deployment.
 - Keep published builds separate: preserve `--locked`, the Windows target and
   release-profile settings (including fat LTO); do not publish local debug
   builds or staging artifacts. The maintainer may request a commit and push.

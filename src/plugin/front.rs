@@ -191,6 +191,11 @@ fn dll_dir(module: usize) -> Option<PathBuf> {
     larp_hle::runtime::image_path(module).and_then(|p| p.parent().map(Path::to_path_buf))
 }
 
+fn settings_path(dir: &Path, key: &str, name: &str) -> Option<PathBuf> {
+    let path = dir.join(name);
+    (key == "LARP_PANDAMART_INI" || path.exists()).then_some(path)
+}
+
 /// `phonemod.ini` in the plugin's settings folder: `NAME=value` lines for
 /// the mod's switches (`LARP_*`, `PHONEMOD_*`; `#` starts a comment). A name
 /// already set in the environment keeps its value. The shop is on unless the
@@ -203,8 +208,7 @@ fn apply_settings(dir: &Path) {
         "PHONEMOD_CRUISE_WALKWAYS", "PHONEMOD_CRUISE_CAR", "PHONEMOD_CRUISE_FORE",
     ].into_iter().map(|key| (key.to_owned(), "1".to_owned())).collect();
     for (key, name) in [("LARP_SHOP_PICTURES", "catalog"), ("LARP_PANDAMART_INI", "pandamart.ini")] {
-        let path = dir.join(name);
-        if path.exists() { pairs.push((key.into(), path.to_string_lossy().into_owned())); }
+        if let Some(path) = settings_path(dir, key, name) { pairs.push((key.into(), path.to_string_lossy().into_owned())); }
     }
     if let Ok(text) = std::fs::read_to_string(dir.join("phonemod.ini")) {
         for line in text.lines() {
@@ -440,6 +444,15 @@ fn run(dir: &Path) {
 #[cfg(all(test, windows))]
 mod tests {
     use super::*;
+
+    #[test]
+    fn missing_ini_still_watches_the_plugin_directory() {
+        let root = std::env::temp_dir().join(format!("pandamart-settings-path-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        assert_eq!(settings_path(&root, "LARP_PANDAMART_INI", "pandamart.ini"), Some(root.join("pandamart.ini")));
+        assert_eq!(settings_path(&root, "LARP_SHOP_PICTURES", "catalog"), None);
+        std::fs::remove_dir_all(root).unwrap();
+    }
 
     /// A copy that VISE has not called: without VISE the player is told to
     /// install it, with the file outside VISE's plugins folder where it

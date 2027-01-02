@@ -724,6 +724,12 @@ pub(crate) fn tick(image: usize, handler: usize) {
     if image == 0 {
         return;
     }
+    if crate::shopconfig::refresh() {
+        PRICED.store(false, Ordering::Relaxed);
+        NEXT_MS.store(0, Ordering::Relaxed);
+        LIVE_NEXT_MS.store(0, Ordering::Relaxed);
+        menu::refresh_phone_prices();
+    }
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     let now = START.get_or_init(std::time::Instant::now).elapsed().as_millis() as u64;
     crate::shopphonepage::tick(image);

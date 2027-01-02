@@ -1,5 +1,12 @@
 # PandaMart changelog
 
+## 9.0.1
+
+- Reload `pandamart.ini` while playing: poll every two seconds and wake on
+  Windows file notifications, keeping the last valid settings on read errors.
+- Preserve the selected phone listing when prices reorder it, and refresh
+  Pandakea prices without a restart.
+
 ## 9.0.0
 
 This is the first release from the Windows-only fork's `main` branch.

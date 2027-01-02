@@ -5,7 +5,8 @@
 //! meeting place.
 
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, Ordering};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock, RwLock};
+use std::collections::BTreeMap;
 
 /// A vehicle that can be bought: its item's key in the title's item
 /// database and the name shown.
@@ -344,36 +345,42 @@ pub fn money_now() -> Option<i64> {
     *MONEY.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-static DETAILS: Mutex<Vec<Detail>> = Mutex::new(Vec::new());
+static DETAILS: RwLock<Option<Arc<Vec<Detail>>>> = RwLock::new(None);
 /// Prices in dollars by key, as the title's cost table has them.
-static PRICES: Mutex<Vec<(u32, u64)>> = Mutex::new(Vec::new());
+static PRICES: RwLock<BTreeMap<u32, u64>> = RwLock::new(BTreeMap::new());
 
 /// The phone app's groups and lines for the entries (once, at the start;
 /// an entry with none is listed under "Other").
 pub fn describe(list: Vec<Detail>) {
-    *DETAILS.lock().unwrap_or_else(|e| e.into_inner()) = list;
+    *DETAILS.write().unwrap_or_else(|e| e.into_inner()) = Some(Arc::new(list));
 }
 
-pub(super) fn details() -> Vec<Detail> {
-    DETAILS.lock().unwrap_or_else(|e| e.into_inner()).clone()
+pub(super) fn details() -> Arc<Vec<Detail>> {
+    static EMPTY: OnceLock<Arc<Vec<Detail>>> = OnceLock::new();
+    DETAILS.read().unwrap_or_else(|e| e.into_inner()).as_ref().cloned()
+        .unwrap_or_else(|| EMPTY.get_or_init(|| Arc::new(Vec::new())).clone())
 }
 
 /// Entries' prices (dollars), read from the title by the application.
 pub fn set_prices(list: Vec<(u32, u64)>) {
     {
-        let mut prices = PRICES.lock().unwrap_or_else(|e| e.into_inner());
-        for (key, price) in list {
-            match prices.iter_mut().find(|(k, _)| *k == key) {
-                Some(slot) => slot.1 = price,
-                None => prices.push((key, price)),
-            }
-        }
+        let mut prices = PRICES.write().unwrap_or_else(|e| e.into_inner());
+        prices.extend(list);
     }
     super::phoneapp::refresh();
 }
 
+pub fn refresh_phone_prices() {
+    super::phoneapp::refresh_pandakea();
+}
+
 pub fn price(key: u32) -> Option<u64> {
-    PRICES.lock().unwrap_or_else(|e| e.into_inner()).iter().find(|(k, _)| *k == key).map(|p| p.1)
+    PRICES.read().unwrap_or_else(|e| e.into_inner()).get(&key).copied()
+}
+
+pub(super) fn prices(keys: impl Iterator<Item = u32>) -> BTreeMap<u32, u64> {
+    let prices = PRICES.read().unwrap_or_else(|e| e.into_inner());
+    keys.filter_map(|key| prices.get(&key).map(|&price| (key, price))).collect()
 }
 
 pub(super) fn status_text() -> String {

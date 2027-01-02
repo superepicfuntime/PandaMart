@@ -49,6 +49,7 @@ Run focused VISE bridge and native-map tests:
 ```powershell
 cargo test --locked -p phonemod --lib vise --target x86_64-pc-windows-msvc
 cargo test --locked -p phonemod --lib shopmap::tests --target x86_64-pc-windows-msvc
+cargo test --locked -p phonemod --lib shopconfig --target x86_64-pc-windows-msvc
 cargo test --locked -p modsig --lib --target x86_64-pc-windows-msvc
 ```
 
@@ -86,16 +87,16 @@ DLL. The [Windows checks workflow](.github/workflows/check.yml) runs on pushes,
 pull requests and manual dispatch. The [release workflow](.github/workflows/release.yml)
 runs the same checks, builds from a fresh staging directory, verifies the ZIP
 contents and publishes `PandaMart-<version>.zip`. It runs when a `v*` tag is
-pushed or when manually dispatched from `main` with a version such as `9.0.0`.
+pushed or when manually dispatched from `main` with a version such as `9.0.1`.
 Tag releases must point to a commit on `main`.
 
-To publish 9.0.0 after the changes are on `main`:
+To publish 9.0.1 after the changes are on `main`:
 
 ```powershell
-gh workflow run release.yml -R superepicfuntime/PandaMart --ref main -f version=9.0.0
+gh workflow run release.yml -R superepicfuntime/PandaMart --ref main -f version=9.0.1
 ```
 
-Alternatively, push tag `v9.0.0` to the fork. The workflow creates or updates
+Alternatively, push tag `v9.0.1` to the fork. The workflow creates or updates
 the GitHub Release and uploads the verified ZIP; it does not publish a local
 debug DLL or a local staging artifact.
 
@@ -159,7 +160,14 @@ preserve `plugins/` at its root.
 Luau-only changes do not require rebuilding the Rust DLL or restarting the
 game: copy `src/plugin/pandamart_phone_bridge.luau` to VISE's configured
 `scripts/` folder and reload that script through VISE. Restart the game when
-changing native Rust code, `pandamart.ini`, or an environment setting.
+changing native Rust code or an environment setting. `pandamart.ini` is
+polled every two seconds and checked on the next 50 ms poll when Windows reports a
+change in its folder. Unreadable files or files over 1 MB keep the last
+valid settings; deleting the file restores defaults. Settings are not saved
+with game progress. Notifications are debounced for 150 ms, and the two-second
+fallback still runs when notifications are unavailable. Values are read from
+an in-memory snapshot; phone prices refresh after the native cost table is
+available, and Pandakea refreshes its store on the next furniture tick.
 
 The pause map uses one PandaMart root with area groups: Vice City, Vice Beach,
 West Vice-Dale, Leonard, Kelly, Mariana, Lummox, and Keys & islands. Empire

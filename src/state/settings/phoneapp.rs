@@ -90,6 +90,7 @@ struct App {
     home_at: usize,
     /// On a group's list: the selected product.
     list_at: usize,
+    list_key: Option<u32>,
     item_at: usize,
     group: usize,
     item: u32,
@@ -117,7 +118,7 @@ impl Default for App {
     fn default() -> Self {
         Self {
             lot: lotpage::Browser::default(), plot: plotpage::Cursor::default(), pandakea: None,
-            open: false, level: Level::Home, tab: 0, home_at: 0, list_at: 0, item_at: 0, group: 0,
+            open: false, level: Level::Home, tab: 0, home_at: 0, list_at: 0, list_key: None, item_at: 0, group: 0,
             item: 0, gallery: 0, acquisition: None, came_from: Vec::new(), by_price: true, held: 0, repeat: None,
             notice: None, notice_refused: false, status_seen: 0, icon: false, selected: false,
         }
@@ -212,9 +213,10 @@ fn category_icon(name: &str) -> Option<char> {
 /// entry's page).
 fn groups(by_price: bool) -> Vec<Group> {
     let details = shop::details();
+    let by_key: std::collections::HashMap<_, _> = details.iter().map(|d| (d.key, d)).collect();
     let mut groups: Vec<Group> = Vec::new();
     for e in shop::listed() {
-        let d = details.iter().find(|d| d.key == e.key);
+        let d = by_key.get(&e.key).copied();
         if d.is_some_and(|d| d.parent.is_some()) {
             continue;
         }
@@ -244,9 +246,10 @@ fn groups(by_price: bool) -> Vec<Group> {
 
 fn sort_items(items: &mut [(u32, String)], by_price: bool) {
     if by_price {
-        items.sort_by_key(|i| (shop::price(i.0).unwrap_or(u64::MAX), i.1.to_lowercase()));
+        let prices = shop::prices(items.iter().map(|i| i.0));
+        items.sort_by_cached_key(|i| (prices.get(&i.0).copied().unwrap_or(u64::MAX), i.1.to_lowercase()));
     } else {
-        items.sort_by(|a, b| a.1.to_lowercase().cmp(&b.1.to_lowercase()));
+        items.sort_by_cached_key(|i| i.1.to_lowercase());
     }
 }
 
@@ -801,6 +804,16 @@ pub(super) fn poll(_phone: bool) -> Option<bool> {
 }
 
 impl App {
+    fn sync_list(&mut self, groups: &[Group]) {
+        if self.level != Level::List { return; }
+        let Some(g) = groups.get(self.group) else { return; };
+        self.list_at = self.list_at.min(g.items.len().saturating_sub(1));
+        if let Some(key) = self.list_key {
+            if let Some(at) = g.items.iter().position(|(id, _)| *id == key) { self.list_at = at; }
+        }
+        self.list_key = g.items.get(self.list_at).map(|(key, _)| *key);
+    }
+
     fn pressed(&mut self, held: u32) -> u32 {
         held & !std::mem::replace(&mut self.held, held)
     }
@@ -1069,6 +1082,22 @@ mod navigation_tests {
         assert_eq!(app.navigate(DOWN | CONFIRM, CONFIRM, now + FAST_AFTER), CONFIRM);
         assert_eq!(app.navigate(DOWN, 0, now + FAST_AFTER + REPEAT_EVERY), 0);
     }
+
+    #[test]
+    fn price_reordering_keeps_the_selected_listing() {
+        let mut app = App { level: Level::List, list_at: 1, ..App::default() };
+        let mut groups = vec![Group { name: "Cars".into(), icon: ' ', items: vec![(1, "A".into()), (2, "B".into()), (3, "C".into())] }];
+        app.sync_list(&groups);
+        assert_eq!(app.list_key, Some(2));
+        groups[0].items = vec![(3, "C".into()), (1, "A".into()), (2, "B".into())];
+        app.sync_list(&groups);
+        assert_eq!(app.list_at, 2);
+        assert_eq!(app.list_key, Some(2));
+        app.list_key = None;
+        app.list_at = 0;
+        app.sync_list(&groups);
+        assert_eq!(app.list_key, Some(3));
+    }
 }
 
 /// Apply semantic shell input while the app is open.
@@ -1111,6 +1140,7 @@ pub(super) fn shell_action(action: &str) {
                 } else if a.level == Level::List {
                     a.by_price = !a.by_price;
                     a.list_at = 0;
+                    a.list_key = None;
                 }
             }
         });
@@ -1171,6 +1201,7 @@ fn act_on(act: u32) {
     with(|a| {
         // Ownership can change between reading the pad and building the list.
         if !a.open || shop::vise_blocked() || plotpage::act(a, act) || lotpage::act(a, act) { return; }
+        a.sync_list(&groups);
         let at_text;
         match a.level {
             Level::Home => {
@@ -1190,6 +1221,7 @@ fn act_on(act: u32) {
                 } else if act & CONFIRM != 0 && a.home_at < shown.len() {
                     a.group = shown[a.home_at];
                     a.list_at = 0;
+                    a.list_key = None;
                     a.level = Level::List;
                 } else if act & BACK != 0 {
                     close_now = true;
@@ -1207,6 +1239,7 @@ fn act_on(act: u32) {
                 a.list_at = a.list_at.min(n - 1);
                 if act & (UP | DOWN | LEFT | RIGHT) != 0 {
                     a.list_at = list_move(a.list_at, n, act);
+                    a.list_key = None;
                 } else if act & CONFIRM != 0 {
                     if let Some(&(key, _)) = g.items.get(a.list_at) {
                         a.item = key;
@@ -1286,6 +1319,7 @@ fn act_on(act: u32) {
         // Report the selection after changing levels. A newly opened list
         // already has its first item selected, even if no arrow was pressed.
         let at_text = if a.level == Level::List {
+            a.sync_list(&groups);
             groups.get(a.group).and_then(|g| g.items.get(a.list_at)).map_or(at_text, |i| i.1.clone())
         } else {
             at_text
@@ -1351,6 +1385,7 @@ fn redraw() {
     let details = shop::details();
     let cash = shop::money_now().map(|m| money(m.max(0) as u64));
     let page = with(|a| {
+        a.sync_list(&groups);
         if a.notice.as_ref().is_some_and(|(_, at)| at.elapsed() > NOTICE_FOR) {
             a.notice = None;
         }

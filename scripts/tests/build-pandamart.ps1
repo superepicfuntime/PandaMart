@@ -25,8 +25,8 @@ try {
     [void][IO.Directory]::CreateDirectory((Split-Path -Parent $script))
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot '..\build-pandamart.ps1') -Destination $script
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot '..\pack-catalog.py') -Destination (Join-Path $fixture 'scripts\pack-catalog.py')
-    $manifest = '{"schema":"vise.vmod.v1","id":"pandamart","name":"PandaMart","version":"9.0.0","author":"Leering, SuperEpicFuntime","min_vise_version":"0.9.8","depends":[]}'
-    Set-FixtureFile 'Cargo.toml' "[workspace.package]`nversion = `"9.0.0`""
+    $manifest = '{"schema":"vise.vmod.v1","id":"pandamart","name":"PandaMart","version":"9.0.1","author":"Leering, SuperEpicFuntime","min_vise_version":"0.9.8","depends":[]}'
+    Set-FixtureFile 'Cargo.toml' "[workspace.package]`nversion = `"9.0.1`""
     Set-FixtureFile 'vmod.json' $manifest
     Set-FixtureFile 'src/gameplay/pandamart.ini' 'new pandamart settings'
     Set-FixtureFile 'src/plugin/phonemod.ini' 'new phonemod settings'
@@ -59,7 +59,7 @@ try {
     if ([IO.File]::ReadAllText((Join-Path $plugins 'catalog\user.txt')) -ne 'keep user file') { throw 'Unrelated catalog file was changed.' }
     $vmod = Join-Path $release 'vmod.json'
     $data = Get-Content -Raw -LiteralPath $vmod | ConvertFrom-Json
-    if ($data.schema -cne 'vise.vmod.v1' -or $data.version -cne '9.0.0' -or $data.min_vise_version -cne '0.9.8' -or @($data.depends).Count -ne 0) { throw 'Wrong VISE metadata.' }
+    if ($data.schema -cne 'vise.vmod.v1' -or $data.version -cne '9.0.1' -or $data.min_vise_version -cne '0.9.8' -or @($data.depends).Count -ne 0) { throw 'Wrong VISE metadata.' }
     $payload = @(Get-ChildItem -LiteralPath $release -Recurse -File | Where-Object { $_.FullName -cne $vmod })
     if (@($data.files.PSObject.Properties).Count -ne $payload.Count) { throw 'Wrong VISE payload count.' }
     foreach ($file in $payload) {
@@ -81,7 +81,7 @@ try {
     Assert-Failure 'Catalog has no PNG files' { & $script -TargetDir $target -ReleaseDir $release -CatalogDir (Join-Path $fixture 'empty') -SkipBuild }
     Assert-Failure 'Catalog directory not found' { & $script -TargetDir $target -ReleaseDir $release -CatalogDir (Join-Path $fixture 'missing') -SkipBuild }
     Assert-Failure 'Missing required file' { & $script -TargetDir (Join-Path $fixture 'missing') -ReleaseDir $release -CatalogDir $catalog -SkipBuild }
-    Set-FixtureFile 'vmod.json' ($manifest -replace '9\.0\.0', '9.0.1')
+    Set-FixtureFile 'vmod.json' ($manifest -replace '9\.0\.1', '9.0.2')
     Assert-Failure 'vmod version differs from' { & $script -TargetDir $target -ReleaseDir $release -CatalogDir $catalog -SkipBuild }
     Set-FixtureFile 'vmod.json' $manifest
 

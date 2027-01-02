@@ -1,6 +1,6 @@
 # PandaMart
 
-Current fork version: **9.0.0**. The previous fork release was **8.1.0**.
+Current fork version: **9.0.1**. The previous fork release was **9.0.0**.
 See [the changelog](CHANGELOG.md).
 
 PandaMart is a Windows GTA VI mod with two VISE phone apps: **PandaMart**
@@ -53,11 +53,14 @@ for vise-apps. Copy that script to VISE's `scripts/` folder (or the configured
 `scripts_dir`). The [source manifest](vmod.json) is separate from the generated
 release manifest.
 
-Restart the game after installing or changing settings. Do not replace your
+Restart the game after installing or changing environment settings. Do not replace your
 personal `pandamart.ini` or `phonemod.ini` with defaults when updating unless
 you want to reset them. Keep `phonemod-saves` and other existing save data.
 Catalog prices and their compact phone labels follow the configured values
-after restart; edits to `pandamart.ini` are not hot-reloaded.
+after a save; edits to `pandamart.ini` are checked periodically and when
+Windows reports a file change. Reopen the affected phone page if needed.
+If the file is unreadable or over 1 MB, the last valid values stay active;
+deleting it restores defaults.
 
 ## Phone apps
 

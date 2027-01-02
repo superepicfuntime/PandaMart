@@ -836,7 +836,7 @@ pub(super) struct Editor {
     reopen: u64,
     // Destination, current save and saved placements. A scene rebuild
     // also invalidates this when upgrades add or remove fixtures.
-    store_stamp: Option<(Option<u32>, u64, u64)>,
+    store_stamp: Option<(Option<u32>, u64, u64, u64)>,
 }
 impl Editor {
     fn publish_store(&mut self, pos: Point, inside: Option<u32>) -> Option<u32> {
@@ -852,7 +852,7 @@ impl Editor {
             && super::gym_set_live().is_none())
         .then_some(scene.home);
         let generation = layout::generation();
-        let stamp = (home, generation, scene.revision);
+        let stamp = (home, generation, scene.revision, crate::shopconfig::revision());
         if self.store_stamp != Some(stamp) {
             input::publish_store(scene.store(home), generation, scene.revision);
             self.store_stamp = Some(stamp);

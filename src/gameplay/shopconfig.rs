@@ -5,19 +5,23 @@
 //! so the file and the code cannot differ.
 //!
 //! The plugin looks for `pandamart.ini` beside its settings and catalog, or
-//! at the path named by `LARP_PANDAMART_INI`. It is read once, at the first
-//! number asked for. With no file, every number is the built-in one and
-//! nothing is written.
+//! at the path named by `LARP_PANDAMART_INI`. It is read at startup and
+//! periodically; Windows file notifications wake an immediate check. With no
+//! file, every number is the built-in one and nothing is written.
 //!
 //! Each number is clamped to its range; a line that cannot be read (an
 //! unknown key, a value that is not a number) is skipped with one log line
 //! and the built-in number is used. Nothing here is saved: the mod's state
-//! file keeps ownership and progress only, so a change applies from the next
-//! start and never touches a save.
+//! file keeps ownership and progress only, so a change never touches a save.
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
+use std::sync::atomic::{AtomicU64, Ordering};
+
+#[cfg(windows)]
+#[path = "shopconfig_watch.rs"]
+mod watcher;
 
 /// The settings file's name.
 pub(crate) const FILE_NAME: &str = "pandamart.ini";
@@ -1164,11 +1168,15 @@ fn models() -> &'static BTreeMap<&'static str, u32> {
 }
 
 pub(crate) fn dealer_price(key: u32, default: u32) -> u32 {
-    VALUES.get_or_init(load).dealer_prices.get(&key).copied().unwrap_or(default)
+    #[cfg(windows)]
+    if !cfg!(test) { return watcher::dealer_price(key).unwrap_or(default); }
+    values().dealer_prices.get(&key).copied().unwrap_or(default)
 }
 
 pub(crate) fn vehicle_price(key: u32) -> Option<u32> {
-    VALUES.get_or_init(load).vehicle_prices.get(&key).copied()
+    #[cfg(windows)]
+    if !cfg!(test) { return watcher::vehicle_price(key); }
+    values().vehicle_prices.get(&key).copied()
 }
 
 /// Reads the file's text. Never fails: what it cannot use is a fault and the
@@ -1271,12 +1279,12 @@ pub(crate) fn default_file() -> String {
     let mut s = String::new();
     s.push_str("# PandaMart's numbers.\n");
     s.push_str("#\n");
-    s.push_str("# To change a number, edit it after the = sign. Save the file, then start the game again.\n");
+    s.push_str("# To change a number, edit it after the = sign and save the file. Changes apply while the game runs.\n");
     s.push_str("# Money is in whole dollars. Write 850000, not $850,000 (both are read). 0 makes a price free.\n");
     s.push_str("# A number outside its range is set to the nearest end of the range.\n");
     s.push_str("# If a line cannot be read, PandaMart uses its own number for that key. The game's log names the line.\n");
     s.push_str("# To go back to PandaMart's own numbers, delete this file.\n");
-    s.push_str("# The numbers apply to the next start. Things you own stay yours.\n");
+    s.push_str("# New purchases use the updated numbers. Things you own stay yours.\n");
     for (section, about) in SECTIONS {
         s.push_str(&format!("\n\n[{section}]\n"));
         for l in about.lines() {
@@ -1312,29 +1320,36 @@ pub(crate) fn path() -> Option<PathBuf> {
 /// The most fault lines logged; the rest are counted.
 const FAULTS_LOGGED: usize = 40;
 
-/// The file read (or the built-in numbers), logged.
-#[cfg(not(test))]
+fn read_file(path: &std::path::Path) -> std::io::Result<Vec<u8>> {
+    use std::io::{Error, ErrorKind, Read};
+    let file = match std::fs::File::open(path) {
+        Ok(file) => file,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(error) => return Err(error),
+    };
+    if file.metadata()?.len() > 1 << 20 { return Err(Error::new(ErrorKind::InvalidData, "more than 1 MB")); }
+    let mut bytes = Vec::new();
+    file.take((1 << 20) + 1).read_to_end(&mut bytes)?;
+    if bytes.len() > 1 << 20 { return Err(Error::new(ErrorKind::InvalidData, "more than 1 MB")); }
+    Ok(bytes)
+}
+
+fn same_settings(a: &Read, b: &Read) -> bool {
+    a.values == b.values && a.vehicle_prices == b.vehicle_prices && a.dealer_prices == b.dealer_prices
+}
+
+#[cfg(not(windows))]
 fn load() -> Read {
-    let Some(path) = path() else {
-        tracing::info!("config: no folder for {FILE_NAME}; PandaMart uses its own numbers");
-        return parse("");
-    };
-    let bytes = match std::fs::read(&path) {
-        Ok(b) => b,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            tracing::info!("config: no {} ({}); PandaMart uses its own numbers", FILE_NAME, path.display());
-            return parse("");
-        }
-        Err(e) => {
-            tracing::warn!("config: {} cannot be read ({e}); PandaMart uses its own numbers", path.display());
-            return parse("");
-        }
-    };
-    if bytes.len() > 1 << 20 {
-        tracing::warn!("config: {} is {} bytes, more than 1 MB; not read; PandaMart uses its own numbers", path.display(), bytes.len());
-        return parse("");
+    if cfg!(test) { return parse(""); }
+    let Some(path) = path() else { return parse(""); };
+    match read_file(&path) {
+        Ok(bytes) => log_read(&path, &bytes),
+        Err(error) => { tracing::warn!("config: {}: {error}; using defaults", path.display()); parse("") }
     }
-    let read = parse(&String::from_utf8_lossy(&bytes));
+}
+
+fn log_read(path: &std::path::Path, bytes: &[u8]) -> Read {
+    let read = parse(&String::from_utf8_lossy(bytes));
     for f in read.faults.iter().take(FAULTS_LOGGED) {
         tracing::warn!("config: {f}");
     }
@@ -1361,23 +1376,45 @@ fn load() -> Read {
     read
 }
 
-#[cfg(test)]
-fn load() -> Read {
-    parse("")
-}
+#[cfg(not(windows))]
+static VALUES: OnceLock<Arc<Read>> = OnceLock::new();
+static TEST_VALUES: OnceLock<Arc<Read>> = OnceLock::new();
+static REVISION: AtomicU64 = AtomicU64::new(0);
 
-static VALUES: OnceLock<Read> = OnceLock::new();
+fn values() -> Arc<Read> {
+    if cfg!(test) { return TEST_VALUES.get_or_init(|| Arc::new(parse(""))).clone(); }
+    #[cfg(windows)]
+    { return watcher::values(); }
+    #[cfg(not(windows))]
+    VALUES.get_or_init(|| Arc::new(load())).clone()
+}
 
 /// Reads the file now if it is not read yet (the shop's start calls this,
 /// so the log shows it in order).
 pub(crate) fn init() {
-    let _ = VALUES.get_or_init(load);
+    if cfg!(test) { return; }
+    #[cfg(windows)]
+    watcher::init(path());
+    let _ = values();
 }
+
+pub(crate) fn refresh() -> bool {
+    #[cfg(windows)]
+    if !cfg!(test) && watcher::refresh() {
+        REVISION.fetch_add(1, Ordering::Release);
+        return true;
+    }
+    false
+}
+
+pub(crate) fn revision() -> u64 { REVISION.load(Ordering::Acquire) }
 
 /// The value of `k`.
 pub(crate) fn get(k: K) -> f64 {
     debug_assert_eq!(TABLE[k as usize].id, k);
-    VALUES.get_or_init(load).values.get(k as usize).copied().unwrap_or(TABLE[k as usize].default)
+    #[cfg(windows)]
+    if !cfg!(test) { return watcher::get(k).unwrap_or(TABLE[k as usize].default); }
+    values().values.get(k as usize).copied().unwrap_or(TABLE[k as usize].default)
 }
 
 /// A whole number (money, counts, minutes).

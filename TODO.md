@@ -14,6 +14,7 @@ Open in-game checks and VISE limitations are listed here; future work is under
 - [ ] Review the remaining flagged solid vehicle photos at the fixed frame-3243 angle: Nimbus, Shamal, Valkyrie, and Cargobob. Boats are deferred; keep accepted photos unchanged.
     - [x] Capture 146 of 147 catalog vehicles at the fixed 120-degree hangar framing; Submersible is unavailable in the current game build.
     - [x] Preserve the 121 accepted originals and retake the 18 non-boat photos the maintainer flagged. The retakes improved dark ground vehicles and removed recurring location labels.
+- [ ] Verify live INI edits in-game: prices refresh after saving or replacing `pandamart.ini`; deleting it restores defaults. Also check that reordering prices keeps the selected listing.
 
 ### VISE limitations
 
